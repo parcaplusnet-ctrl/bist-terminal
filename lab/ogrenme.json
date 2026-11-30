@@ -46,5 +46,11 @@
   "tarih": "27.11",
   "bulgu": "Özellik laboratuvarı: tur 18, 616 özellik ölçüldü (558 test, 8 kullanılıyor, 29 elendi, 21 az örnek); kullanılıyor olanlar hep \"geniş alım günü\" kombinasyonları, bugün hiçbir hisse bunları taşımadığı için lab puanı üreten hisse yok.",
   "degisiklik": "3 yeni özellik önerildi: mfi_dip_obv_artan (fark +1,5, ileri test +15,0, durum test), sessiz_trend_devam (fark -10,0, elendi), genis_satis_guclu_kapanis (fark -1,7, getiri farkı -0,235, test)."
+ },
+ {
+  "no": 9,
+  "tarih": "30.11",
+  "bulgu": "Özellik laboratuvarı: tur 20, 640 özellik ölçüldü, 9 kullanılıyor, 29 elendi. En iyi yeni kombinasyon: günlük değişim +%5-%9,5 + hisselerin %75+ yükseldiği gün (+%5 oranı %33). Bugün lab puanı alan hisse: 0.",
+  "degisim": "Yeni öneriler: hacimsiz_tepe_kirilimi (fark %+3,4, getiri farkı +0,10, 6566 örnek), iki_gun_hacimli_yukselis (fark %+4,4, getiri farkı +0,10, 35721 örnek); ikisi de test aşamasında."
  }
 ]

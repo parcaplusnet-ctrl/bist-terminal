@@ -306,5 +306,33 @@
    "ornek": 4897,
    "durum": "test"
   }
+ },
+ {
+  "id": "hacimsiz_tepe_kirilimi",
+  "aciklama": "20 günün en yükseğinde kapanış ama hacim ortalamanın altında (hacimsiz kırılım)",
+  "kod": "ek(\"hacimsiz_tepe_kirilimi\", \"20 günün en yükseğinde kapanış ama hacim ortalamanın altında (hacimsiz kırılım)\", lambda d: (d.yeni_tepe20 > 0) & (d.rv < 1.0))",
+  "tarih": "30.11",
+  "ilk_olcum": {
+   "oran": 0.2665,
+   "stop": 0.4146,
+   "fark": 0.0341,
+   "getiri_fark": 0.103,
+   "ornek": 6566,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "iki_gun_hacimli_yukselis",
+  "aciklama": "Üst üste iki gün hem fiyat hem hacim artışı (hacim ortalamanın 1,2 katı üstü, ikinci gün de 1 katı üstü)",
+  "kod": "ek(\"iki_gun_hacimli_yukselis\", \"Üst üste iki gün hem fiyat hem hacim artışı (hacim ortalamanın 1,2 katı üstü, ikinci gün de 1 katı üstü)\", lambda d: (d.rv >= 1.2) & (d.rv.shift(1) >= 1.0) & (d.ret1 > 0) & (d.ret1.shift(1) > 0))",
+  "tarih": "30.11",
+  "ilk_olcum": {
+   "oran": 0.2764,
+   "stop": 0.4326,
+   "fark": 0.044,
+   "getiri_fark": 0.098,
+   "ornek": 35721,
+   "durum": "test"
+  }
  }
 ]
