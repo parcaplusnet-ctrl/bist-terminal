@@ -334,5 +334,47 @@
    "ornek": 35721,
    "durum": "test"
   }
+ },
+ {
+  "id": "endeks_dususunde_guclu",
+  "aciklama": "BIST 100 düşerken hisse +%2 ve üstü yükselip gün yükseğine yakın kapattı (göreli güç)",
+  "kod": "ek(\"endeks_dususunde_guclu\", \"BIST 100 düşerken hisse +%2 ve üstü yükselip gün yükseğine yakın kapattı (göreli güç)\", lambda d: (d.xu1 < 0) & (d.ret1 >= 0.02) & (d.clpos >= 0.7), kaynak=\"P\")",
+  "tarih": "01.12",
+  "ilk_olcum": {
+   "oran": 0.2705,
+   "stop": 0.5192,
+   "fark": 0.0383,
+   "getiri_fark": -0.189,
+   "ornek": 20346,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "sikisma_hacimli_cikis",
+  "aciklama": "Dün Bollinger sıkışmasındaydı, bugün hacim 1,5 katı ve +%2 yükseliş",
+  "kod": "ek(\"sikisma_hacimli_cikis\", \"Dün Bollinger sıkışmasındaydı, bugün hacim 1,5 katı ve +%2 yükseliş\", lambda d: (d.bbw_min120.shift(1) > 0) & (d.rv >= 1.5) & (d.ret1 >= 0.02))",
+  "tarih": "01.12",
+  "ilk_olcum": {
+   "oran": 0.2894,
+   "stop": 0.4242,
+   "fark": 0.0572,
+   "getiri_fark": 0.19,
+   "ornek": 2018,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "dipte_para_girisi",
+  "aciklama": "Fiyat EMA20'nin %5+ altında iken CMF eksiden artıya döndü",
+  "kod": "ek(\"dipte_para_girisi\", \"Fiyat EMA20'nin %5+ altında iken CMF eksiden artıya döndü\", lambda d: (d.ema20 >= 0.05) & (d.cmf > 0) & (d.cmf.shift(3) < 0))",
+  "tarih": "01.12",
+  "ilk_olcum": {
+   "oran": 0.2356,
+   "stop": 0.5169,
+   "fark": 0.0034,
+   "getiri_fark": -0.357,
+   "ornek": 1859,
+   "durum": "test"
+  }
  }
 ]

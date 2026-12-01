@@ -52,5 +52,11 @@
   "tarih": "30.11",
   "bulgu": "Özellik laboratuvarı: tur 20, 640 özellik ölçüldü, 9 kullanılıyor, 29 elendi. En iyi yeni kombinasyon: günlük değişim +%5-%9,5 + hisselerin %75+ yükseldiği gün (+%5 oranı %33). Bugün lab puanı alan hisse: 0.",
   "degisim": "Yeni öneriler: hacimsiz_tepe_kirilimi (fark %+3,4, getiri farkı +0,10, 6566 örnek), iki_gun_hacimli_yukselis (fark %+4,4, getiri farkı +0,10, 35721 örnek); ikisi de test aşamasında."
+ },
+ {
+  "no": 10,
+  "tarih": "01.12",
+  "bulgu": "Özellik laboratuvarı: tur 22, 665 özellik ölçüldü, 9 tanesi kullanılıyor (hepsi kombinasyon), 598 testte, 30 elendi, 28 az örnek. En iyi yeni kombinasyon: genis_alim+atr_0.08_9+gun_0.05_0.095 (+%41,7 oranı, fark +18,4).",
+  "degisiklik": "3 yeni özellik önerildi: sikisma_hacimli_cikis (+%28,9, fark +5,7, getiri farkı +0,19), endeks_dususunde_guclu (+%27,1, fark +3,8, getiri farkı -0,19), dipte_para_girisi (+%23,6, fark +0,3, getiri farkı -0,36)."
  }
 ]
