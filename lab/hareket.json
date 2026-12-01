@@ -4078,7 +4078,7 @@
    ]
   }
  },
- "guncelleme": "01.12 14:21",
+ "guncelleme": "01.12 15:20",
  "gun_sayisi": 9,
  "nedenler": {
   "ISVEA": {
@@ -7817,6 +7817,306 @@
    {
     "ts": 1773835863,
     "baslik": "Net Holding/Hande Tibuk: (Karadağ) Bu sene rezervasyonlarımız iyi gidiyor - CNBC-e"
+   }
+  ],
+  "2026-12-01|BMSTL": [
+   {
+    "ts": 1793591971,
+    "baslik": "BMS Birleşik Metal, eylülde 4.212 ton üretim, 4.561 ton satış gerçekleştirdi"
+   },
+   {
+    "ts": 1793373610,
+    "baslik": "BMSTL Bms Birleşik Metal Sanayi ve Tic. konsolide bilanço 2026 9 aylık net karı 3,399,040 TL (Önceki: 27,123,617 TL net zarar)"
+   },
+   {
+    "ts": 1793016398,
+    "baslik": "BMS Birleşik Metal, Kuzey Amerika'da bulunan bir müşterisinden 1.725.196 ABD doları tutarında yeni sipariş aldı"
+   },
+   {
+    "ts": 1785252300,
+    "baslik": "BMSTL Bms Birleşik Metal Sanayi ve Tic. konsolide bilanço 2026 6 aylık net zararı 11,353,073 TL (Önceki: 39,733,087 TL net zarar)"
+   },
+   {
+    "ts": 1784523558,
+    "baslik": "Haziran Ayında Dahilde İşleme İzin Belgesi Alan BİST Firmaları"
+   },
+   {
+    "ts": 1781755213,
+    "baslik": "SPK, 2 şirketin sermaye artırımını onayladı"
+   },
+   {
+    "ts": 1778255435,
+    "baslik": "BMSTL Bms Birleşik Metal Sanayi ve Tic. konsolide bilanço 2026 3 aylık net zararı 32,821,003 TL (Önceki: 55,011,746 TL net zarar)"
+   },
+   {
+    "ts": 1773156859,
+    "baslik": "BMSTL BMS Birleşik Metal Sanayi ve Tic. konsolide bilanço 2025 Yıllık net zararı 70,252,172 TL (Önceki: 11,145,016 TL net zarar)"
+   },
+   {
+    "ts": 1771819168,
+    "baslik": "FTSE Global EIS değişiklikleri açıklandı"
+   },
+   {
+    "ts": 1767607473,
+    "baslik": "KAP:   [BMSTL ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
+   },
+   {
+    "ts": 1766548699,
+    "baslik": "BMS Birleşik Metal, pay geri alım programı kapsamında geri alınan 1.498.973 TL nominal değerdeki paylarının tamamının Borsa İstanbul'da satı"
+   },
+   {
+    "ts": 1764561501,
+    "baslik": "VBTS kapsamında BMSTL.E paylarında seans başından 31 Aralık seans sonuna kadar brüt takas uygulanacak"
+   }
+  ],
+  "2026-12-01|TTRAK": [
+   {
+    "ts": 1794668773,
+    "baslik": "TürkTraktör, COP31'de tarımda suyun geleceğini gündeme taşıdı"
+   },
+   {
+    "ts": 1794197688,
+    "baslik": "Şirket haberi analizi - TTRAK (Deniz Yatırım)"
+   },
+   {
+    "ts": 1793977451,
+    "baslik": "TürkTraktör’ün Case IH markası Adana Tarım Fuarı’nda traktörlerini, tarımsal ekipmanlarını ve hassas tarım çözümlerini çiftçilerle buluşturu"
+   },
+   {
+    "ts": 1793804936,
+    "baslik": "TürkTraktör, Adana Tarım Fuarı’nda New Holland ve Case IH markalarıyla yer alacak"
+   },
+   {
+    "ts": 1793108782,
+    "baslik": "Tacirler Yatırım TTRAK için 530 TL hedef fiyat belirledi ve TUT tavsiyesini korudu. (Önceki hedef fiyat: 570 TL)"
+   },
+   {
+    "ts": 1793108622,
+    "baslik": "Bilanço analizi -Türk Traktör(Tacirler Yatırım )"
+   },
+   {
+    "ts": 1793106998,
+    "baslik": "(kaynaktan düzeltme)Toplantı notları - TTRAK (Gedik Yatırım)"
+   },
+   {
+    "ts": 1793105844,
+    "baslik": "Toplantı notları - TTRAK (Gedik Yatırım)"
+   },
+   {
+    "ts": 1793093572,
+    "baslik": "OYAK Yatırım TTRAK için 510 TL hedef fiyat belirledi ve Endekse Paralel Getiri tavsiyesini korudu. (Önceki hedef fiyat: 510 TL)"
+   },
+   {
+    "ts": 1793089432,
+    "baslik": "Ahlatcı Yatırım TTRAK için 548 TL hedef fiyat ve TUT tavsiyesi verdi. (Önceki hedef fiyat: 742.2 TL önceki tavsiye:)"
+   },
+   {
+    "ts": 1793088862,
+    "baslik": "Bilanço analizi -TTRAK(Ahlatcı Yatırım)"
+   },
+   {
+    "ts": 1793087720,
+    "baslik": "Bilanço Analizi- TTRAK(İntegral Yatırım Menkul Değerler )"
+   }
+  ],
+  "2026-12-01|IZMDC": [
+   {
+    "ts": 1793978341,
+    "baslik": "IZMDC İzmir Demir Çelik Sanayi konsolide bilanço 2026 9 aylık net zararı 2,247,271,109 TL (Önceki: 953,316,025 TL net zarar)"
+   },
+   {
+    "ts": 1793591971,
+    "baslik": "İDÇ Liman İşletmeleri'nin halka arz sürecinde, Bulls Yatırım ile imzalanan Halka Arza Aracılık Yetki Sözleşmesi sona erdirildi, halka arz sü"
+   },
+   {
+    "ts": 1792992179,
+    "baslik": "Eylül ayında Dahilde İşleme İzin Belgesi alan BİST firmaları"
+   },
+   {
+    "ts": 1787066177,
+    "baslik": "IZMDC İzmir Demir Çelik Sanayi konsolide bilanço 2026 6 aylık net zararı 263,007,433 TL (Önceki: 859,414,257 TL net zarar)"
+   },
+   {
+    "ts": 1785124842,
+    "baslik": "VBTS Kapsamında IZMDC.E Payları Seans Başından 26 Ağustos Seans Sonuna Kadar Açığa Satışa ve Kredili İşlemlere Konu Edilemeyecektir"
+   },
+   {
+    "ts": 1778513346,
+    "baslik": "IZMDC İzmir Demir Çelik Sanayi konsolide bilanço 2026 3 aylık net zararı 547,642,419 TL (Önceki: 799,748,676 TL net zarar)"
+   },
+   {
+    "ts": 1776657538,
+    "baslik": "Mart ayında Dahilde İşleme İzin Belgesi alan BİST firmaları"
+   },
+   {
+    "ts": 1773639591,
+    "baslik": "Şubat ayında Dahilde İşleme İzin Belgesi alan BİST firmaları"
+   },
+   {
+    "ts": 1773245212,
+    "baslik": "IZMDC İzmir Demir Çelik Sanayi konsolide bilanço 2025 Yıllık net zararı 1,884,059,380 TL (Önceki: 2,803,423,237 TL net zarar)"
+   },
+   {
+    "ts": 1772626061,
+    "baslik": "İzmir Demir Çelik bağlı ortaklığı İDÇ Liman İşletmeleri'nin halka arz sürecine ilişkin Bulls Yatırım Menkul ile \"Halka Arza Aracılık Yetki S"
+   },
+   {
+    "ts": 1769496550,
+    "baslik": "KAP: IZMDC  [ ] İZMİR DEMİR ÇELİK SANAYİ A.Ş.  Şirket Genel Bilgi Formu"
+   },
+   {
+    "ts": 1769436026,
+    "baslik": "KAP: IZMDC  [ ] İZMİR DEMİR ÇELİK SANAYİ A.Ş.  Özel Durum Açıklaması (Genel)"
+   }
+  ],
+  "2026-12-01|REEDR": [
+   {
+    "ts": 1793991439,
+    "baslik": "REEDR Reeder Teknoloji Sanayi ve Tic. konsolide bilanço 2026 9 aylık net zararı 673,200,619 TL (Önceki: 1,925,450,870 TL net zarar)"
+   },
+   {
+    "ts": 1789760954,
+    "baslik": "REEDR Reeder Teknoloji Sanayi ve Tic. konsolide bilanço 2026 6 aylık net zararı 514,227,722 TL (Önceki: 1,529,779,269 TL net zarar)"
+   },
+   {
+    "ts": 1788494373,
+    "baslik": "BIST Geri Alım Endeksi dönemsel değişiklikleri açıklandı"
+   },
+   {
+    "ts": 1785815981,
+    "baslik": "Reeder pay geri alım programı başlatılmasına karar verdi"
+   },
+   {
+    "ts": 1778167231,
+    "baslik": "REEDR Reeder Teknoloji Sanayi ve Tic. konsolide bilanço 2025 Yıllık net zararı 1,017,064,776 TL (Önceki: 1,283,047,833 TL net zarar)"
+   },
+   {
+    "ts": 1778137779,
+    "baslik": "Reeder, Türkiye'de yerli üretim olarak geliştirilen ilk flip phone modellerinden biri olan reeder S71 Flip'i  satışa sundu"
+   },
+   {
+    "ts": 1777867115,
+    "baslik": "SPK, toplam 14 şirkete 31.03.2026 tarihli finansal raporların KAP'a bildirimi ile ilgili olarak ek süre verdi"
+   },
+   {
+    "ts": 1776657538,
+    "baslik": "Mart ayında Dahilde İşleme İzin Belgesi alan BİST firmaları"
+   },
+   {
+    "ts": 1776058819,
+    "baslik": "Reeder:  \"L6 ve L7 Sınıfı Araçlar için Motor Sürücü Tasarımı ve Gerçekleştirilmesi\" başlıklı proje, TÜBİTAK tarafından yapılan değerlendirme"
+   },
+   {
+    "ts": 1773638778,
+    "baslik": "Reeder: Takriben 333 km menzil ve 180 km/s azami hız özelliklerine sahip olup, M1 kategorisinde tam elektrikli bir otomobil olan Reev Aura m"
+   },
+   {
+    "ts": 1773287973,
+    "baslik": "Toplam 24 şirkete 31.12.2025 tarihli finansal raporların KAP'a bildirimi ile ilgili olarak ek süre verildi"
+   },
+   {
+    "ts": 1769003683,
+    "baslik": "KAP:   [AGROT ARFYE FRMPL GARAN REEDR YBTAS ] MERKEZİ KAYIT KURULUŞU A.Ş.  Borsada İşlem Gören Tipe Dönüşüm Duyurusu"
+   }
+  ],
+  "2026-12-01|TRMET": [
+   {
+    "ts": 1794294004,
+    "baslik": "Gedik Yatırım: TRMET için hedef fiyat 168 TL, tavsiye Endekse Paralel Getiri"
+   },
+   {
+    "ts": 1794247722,
+    "baslik": "TRMET Tr Anadolu Metal Madencilik İşletmeleri konsolide bilanço 2026 9 aylık net karı 2,015,127,000 TL (Önceki: 3,291,456,000 TL net kar)"
+   },
+   {
+    "ts": 1791873814,
+    "baslik": "Gedik Yatırım TRMET için 168 TL hedef fiyat ve Endekse Paralel Getiri tavsiyesi verdi. (Önceki hedef fiyat: 168 TL önceki tavsiye:Endeks Üst"
+   },
+   {
+    "ts": 1790567972,
+    "baslik": "Türk Anadolu Metal, grup şirketlerinin kurumsal yapısının sadeleştirilmesi amacıyla, iştiraklerinden TR Tedarik Danışmanlık'daki %28 oranınd"
+   },
+   {
+    "ts": 1787228149,
+    "baslik": "Bilanço analizi - TRMET (Ahlatcı Yatırım)"
+   },
+   {
+    "ts": 1787157416,
+    "baslik": "TRMET 2026 2. çeyrek net karı 556.79 milyon TL  (Matriks haber anketi medyan beklenti: 1.31 milyar TL net kar )"
+   },
+   {
+    "ts": 1787157374,
+    "baslik": "TRMET Tr Anadolu Metal Madencilik İşletmeleri konsolide bilanço 2026 6 aylık net karı 1,171,140,000 TL (Önceki: 1,217,037,000 TL net kar)"
+   },
+   {
+    "ts": 1785337452,
+    "baslik": "Matriks Haber Anketi-TRMET 2026 yılı 2.çeyrek net dönem karının 1.313,5 milyon TL olması bekleniyor (2025 2Ç: 860,1 milyon TL)"
+   },
+   {
+    "ts": 1785139552,
+    "baslik": "Gedik Yatırım: TRMET için hedef fiyat 168 TL, tavsiye Endeks Üstü Getiri (Önceki tavsiye:Endekse Paralel Getiri)"
+   },
+   {
+    "ts": 1783396777,
+    "baslik": "TR Anadolu Metal bağlı ortaklığı TR Anadolu İnşaat, sermayelerinin tamamı Türkiye Varlık Fonu'na ait 3 şirketi devraldı"
+   },
+   {
+    "ts": 1783006574,
+    "baslik": "TR Anadolu Metal, 2025 faaliyet yılına ilişkin kâr payı dağıtımı yapılmaması hususunun pay sahiplerinin onayına sunulmasına karar verdi-KAP"
+   },
+   {
+    "ts": 1782791895,
+    "baslik": "Türk Altın, Borsa İstanbul'da işlem gören TR Anadolu Metal  paylarında alım yapılmasına karar verdi"
+   }
+  ],
+  "2026-12-01|AVHOL": [
+   {
+    "ts": 1794239313,
+    "baslik": "AVHOL Avrupa Yatırım Holding konsolide bilanço 2026 9 aylık net zararı 254,789,944 TL (Önceki: 1,078,796,329 TL net kar)"
+   },
+   {
+    "ts": 1788494373,
+    "baslik": "BIST Geri Alım Endeksi dönemsel değişiklikleri açıklandı"
+   },
+   {
+    "ts": 1787167481,
+    "baslik": "AVHOL Avrupa Yatırım Holding konsolide bilanço 2026 6 aylık net zararı 98,847,621 TL (Önceki: 1,225,304,853 TL net kar)"
+   },
+   {
+    "ts": 1781582375,
+    "baslik": "VBTS kapsamında AVHOL.E ve TERA.E payları seans başından 14 Temmuz seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1777262348,
+    "baslik": "Avrupa Yatırım Holding'e ilişkin TSP kapsamındaki işlem bugün gerçekleştirilecek"
+   },
+   {
+    "ts": 1773257991,
+    "baslik": "AVHOL Avrupa Yatırım Holding konsolide bilanço 2025 Yıllık net karı 325,636,452 TL (Önceki: 106,179,483 TL net kar)"
+   },
+   {
+    "ts": 1764663145,
+    "baslik": "Borsa İstanbul’da manipülasyon yaptıkları iddiasıyla12 kişi gözaltına alındı,  6 şüpheli hakkında ise yakalama, arama ve el koyma adli işlem"
+   },
+   {
+    "ts": 1762833539,
+    "baslik": "AVHOL Avrupa Yatırım Holding konsolide bilanço 2025 9 aylık net karı 831,560,752 TL (Önceki: 130,675,037 TL net kar)"
+   },
+   {
+    "ts": 1761278337,
+    "baslik": "SPK tarafından getirilen işlem yasakları - 2"
+   },
+   {
+    "ts": 1761278336,
+    "baslik": "SPK tarafından yapılan suç duyuruları - 3"
+   },
+   {
+    "ts": 1759809427,
+    "baslik": "Avrupa Yatırım Holding ,Yeditepe Faktoring Hizmetleri paylarının devralınması görüşmelerinin sonlandırılmasına karar verdi"
+   },
+   {
+    "ts": 1755662259,
+    "baslik": "AVHOL Avrupa Yatırım Holding konsolide bilanço 2025 6 aylık net karı 927,495,117 TL (Önceki: 30,126,770 TL net kar)"
    }
   ]
  },
