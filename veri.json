@@ -1,10 +1,10 @@
 {
- "guncelleme": "02.12 10:20",
+ "guncelleme": "02.12 11:24",
  "son_tarama": {
-  "tarama": "02.12 10:20",
+  "tarama": "02.12 11:24",
   "oturum": "Bulut tarama",
   "taranan": 625,
-  "kap_kontrol": 1,
+  "kap_kontrol": 20,
   "puan_esigi": 7.0
  },
  "picks": [],
@@ -9286,6 +9286,19 @@
     "xu100": 0.14,
     "yukselen": 0.33
    }
+  },
+  {
+   "tarama": "02.12 11:24",
+   "taranan": 625,
+   "uygun": 2,
+   "aday": 0,
+   "kontrol": 0,
+   "basarili": 0,
+   "stop": 0,
+   "piyasa": {
+    "xu100": -0.12,
+    "yukselen": 0.31
+   }
   }
  ],
  "learning": [
@@ -10694,9 +10707,15 @@
    "degisiklik": "Kural degistirilmedi."
   },
   {
-   "no": "237",
+   "no": 237,
    "tarih": "02.12",
    "bulgu": "02.12 10:20 BIST tam tarama: 625 hisse, 1 uygun (SEGMN, KAP: zarara geçiş, elendi), kalite kapısı 0 seçim (bugün 0/2). Model kabul edildi: en iyi 3 hedef %48,5 stop %35,0 EV 1,38. Öğrenme aşaması 3/30. Kontrol: 8 yurtdışı kayıt sonuçlandı (3 stop, 5 vade).",
+   "degisiklik": "Kural degistirilmedi."
+  },
+  {
+   "no": 238,
+   "tarih": "02.12",
+   "bulgu": "02.12 11:24 BIST tam tarama: 625 hisse, 2 uygun (INFO, PATEK; PATEK KAP: zarara geçiş, elendi), kalite kapısı 0 seçim (bugün 0/2). Model kabul edildi: en iyi 3 hedef %51,5 stop %33,2 EV 1,58 (eski 1,38). Öğrenme aşaması 3/30. Kontrol: 1 laboratuvar kaydı sonuçlandı (AKSEN stop).",
    "degisiklik": "Kural degistirilmedi."
   }
  ],
@@ -17276,7 +17295,7 @@
     "giris": 44.57,
     "stop": 44.0,
     "bitis": "02.12",
-    "kontrol": "02.12 10:16",
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 45.19,
     "degisim": 0.0139,
     "max_degisim": 0.0227,
@@ -17302,7 +17321,7 @@
     "giris": 24.32,
     "stop": 24.03,
     "bitis": "02.12",
-    "kontrol": "02.12 10:16",
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 25.35,
     "degisim": 0.0424,
     "max_degisim": 0.0477,
@@ -17432,7 +17451,7 @@
     "giris": 311.16,
     "stop": 304.64,
     "bitis": "02.12",
-    "kontrol": "02.12 10:16",
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 320.22,
     "degisim": 0.0291,
     "max_degisim": 0.0355,
@@ -17458,7 +17477,7 @@
     "giris": 295.16,
     "stop": 291.87,
     "bitis": "02.12",
-    "kontrol": "02.12 10:16",
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 299.975,
     "degisim": 0.0163,
     "max_degisim": 0.0221,
@@ -17484,7 +17503,7 @@
     "giris": 38.1,
     "stop": 37.48,
     "bitis": "02.12",
-    "kontrol": "02.12 10:16",
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 38.78,
     "degisim": 0.0178,
     "max_degisim": 0.0381,
@@ -17510,7 +17529,7 @@
     "giris": 138.06,
     "stop": 136.18,
     "bitis": "02.12",
-    "kontrol": "02.12 10:16",
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 138.3,
     "degisim": 0.0017,
     "max_degisim": 0.0131,
@@ -17562,7 +17581,7 @@
     "giris": 14.17,
     "stop": 13.82,
     "bitis": "03.12",
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 14.23,
     "degisim": 0.0042,
     "max_degisim": 0.0374,
@@ -17588,7 +17607,7 @@
     "giris": 29.565,
     "stop": 28.83,
     "bitis": "03.12",
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 29.88,
     "degisim": 0.0107,
     "max_degisim": 0.0147,
@@ -17614,7 +17633,7 @@
     "giris": 84.775,
     "stop": 82.99,
     "bitis": "03.12",
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 84.3,
     "degisim": -0.0056,
     "max_degisim": -0.0025,
@@ -44613,27 +44632,27 @@
    }
   ],
   "btc": {
-   "fiyat": 59748.5,
-   "degisim_gun": 0.0021,
-   "rsi": 29.22,
-   "teknik_1s": -0.4,
-   "teknik_4s": -0.31,
-   "teknik_g": -0.35,
+   "fiyat": 60220.63,
+   "degisim_gun": 0.01,
+   "rsi": 31.84,
+   "teknik_1s": 0.27,
+   "teknik_4s": 0.16,
+   "teknik_g": -0.33,
    "tk": {
     "1S": [
      0,
-     -0.8,
-     -0.4
+     0.53,
+     0.27
     ],
     "4S": [
      0.18,
-     -0.8,
-     -0.31
+     0.13,
+     0.16
     ],
     "G": [
-     0.09,
-     -0.8,
-     -0.35
+     0,
+     -0.67,
+     -0.33
     ]
    },
    "puan": null
@@ -48555,12 +48574,51 @@
      "hisse_sayisi": 29,
      "asgari": 25
     }
+   },
+   {
+    "tarama": "02.12 10:21",
+    "btc": {
+     "fiyat": 59748.5,
+     "degisim_gun": 0.0021,
+     "rsi": 29.22,
+     "teknik_1s": -0.4,
+     "teknik_4s": -0.31,
+     "teknik_g": -0.35,
+     "tk": {
+      "1S": [
+       0,
+       -0.8,
+       -0.4
+      ],
+      "4S": [
+       0.18,
+       -0.8,
+       -0.31
+      ],
+      "G": [
+       0.09,
+       -0.8,
+       -0.35
+      ]
+     },
+     "puan": null
+    },
+    "grup": {
+     "teknik_g": -0.06,
+     "teknik_4s": -0.05,
+     "sinyal": -0.19,
+     "yukselen": 29,
+     "uygun": 0,
+     "ort_puan": 4.42,
+     "hisse_sayisi": 29,
+     "asgari": 25
+    }
    }
   ],
   "grup": {
    "teknik_g": -0.06,
    "teknik_4s": -0.05,
-   "sinyal": -0.19,
+   "sinyal": -0.07,
    "yukselen": 29,
    "uygun": 0,
    "ort_puan": 4.42,
@@ -48615,7 +48673,7 @@
     "max_degisim": 0.0222,
     "min_degisim": -0.002,
     "degisim": 0.0043,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -48666,58 +48724,7 @@
     "max_degisim": 0.0179,
     "min_degisim": 0.0007,
     "degisim": 0.015,
-    "kontrol": "02.12 10:17",
-    "golge_kapanis_stop": "Bekliyor",
-    "stop_igne": null
-   },
-   {
-    "kod": "CME",
-    "kategori": "Borsa",
-    "fiyat": 313.1,
-    "degisim_gun": 0.0044,
-    "rv": 0.34,
-    "puan": 6.0,
-    "pk": {
-     "RSI-MACD": 1,
-     "Trend": 2.0,
-     "Hacim": 0,
-     "Uyum": 2.5,
-     "Dip": 0.5,
-     "KAP": 0,
-     "Risk": 0
-    },
-    "tk": {
-     "1S": [
-      0.09,
-      0.93,
-      0.51
-     ],
-     "4S": [
-      0.09,
-      0.93,
-      0.51
-     ],
-     "G": [
-      0,
-      0.93,
-      0.47
-     ]
-    },
-    "stop": 309.96,
-    "stop_yuzde": -0.01,
-    "hedef": 328.76,
-    "rsi": 60.24,
-    "neden": "1 saatlik güçlü, dipler yükseliyor",
-    "sebep": "puan düşük (6,0)",
-    "uygun": false,
-    "tarama": "30.11 10:21",
-    "bitis": "02.12",
-    "sonuc": "Bekliyor",
-    "kontrol_fiyat": 318.83,
-    "max_degisim": 0.022,
-    "min_degisim": -0.0009,
-    "degisim": 0.0183,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -48768,9 +48775,60 @@
     "max_degisim": 0.0083,
     "min_degisim": -0.0266,
     "degisim": -0.016,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": "01.12 21:30"
+   },
+   {
+    "kod": "CME",
+    "kategori": "Borsa",
+    "fiyat": 313.1,
+    "degisim_gun": 0.0044,
+    "rv": 0.34,
+    "puan": 6.0,
+    "pk": {
+     "RSI-MACD": 1,
+     "Trend": 2.0,
+     "Hacim": 0,
+     "Uyum": 2.5,
+     "Dip": 0.5,
+     "KAP": 0,
+     "Risk": 0
+    },
+    "tk": {
+     "1S": [
+      0.09,
+      0.93,
+      0.51
+     ],
+     "4S": [
+      0.09,
+      0.93,
+      0.51
+     ],
+     "G": [
+      0,
+      0.93,
+      0.47
+     ]
+    },
+    "stop": 309.96,
+    "stop_yuzde": -0.01,
+    "hedef": 328.76,
+    "rsi": 60.24,
+    "neden": "1 saatlik güçlü, dipler yükseliyor",
+    "sebep": "puan düşük (6,0)",
+    "uygun": false,
+    "tarama": "30.11 10:21",
+    "bitis": "02.12",
+    "sonuc": "Bekliyor",
+    "kontrol_fiyat": 318.83,
+    "max_degisim": 0.022,
+    "min_degisim": -0.0009,
+    "degisim": 0.0183,
+    "kontrol": "02.12 11:17",
+    "golge_kapanis_stop": "Bekliyor",
+    "stop_igne": null
    },
    {
     "kod": "WULF",
@@ -48819,56 +48877,9 @@
     "max_degisim": 0.042,
     "min_degisim": 0.0018,
     "degisim": 0.005,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
-   },
-   {
-    "kod": "CIFR",
-    "kategori": "Madenci",
-    "fiyat": 6.87,
-    "degisim_gun": 0.087,
-    "rv": 1.41,
-    "puan": 5.75,
-    "pk": {
-     "RSI-MACD": 1,
-     "Trend": 0.5,
-     "Hacim": 1,
-     "Uyum": 2.25,
-     "Dip": 1,
-     "KAP": 0,
-     "Risk": 0
-    },
-    "tk": {
-     "1S": [
-      0,
-      0.53,
-      0.27
-     ],
-     "4S": [
-      -0.09,
-      0.13,
-      0.02
-     ],
-     "G": [
-      0.18,
-      -0.13,
-      0.02
-     ]
-    },
-    "stop": 6.7,
-    "stop_yuzde": -0.0247,
-    "hedef": 7.22,
-    "rsi": 46.29,
-    "neden": "1 saatlik güçlü, dipte MACD yukarı döndü",
-    "sebep": "puan düşük (5,75), günlük trend aşağı",
-    "uygun": false,
-    "tarama": "02.12 10:21",
-    "bitis": "04.12",
-    "sonuc": "Bekliyor",
-    "kontrol_fiyat": null,
-    "max_degisim": null,
-    "min_degisim": null
    },
    {
     "kod": "DJT",
@@ -48918,55 +48929,51 @@
     "min_degisim": null
    },
    {
-    "kod": "MARA",
+    "kod": "CIFR",
     "kategori": "Madenci",
-    "fiyat": 6.255,
-    "degisim_gun": 0.0841,
-    "rv": 0.21,
-    "puan": 5.25,
+    "fiyat": 6.87,
+    "degisim_gun": 0.087,
+    "rv": 1.41,
+    "puan": 5.75,
     "pk": {
      "RSI-MACD": 1,
      "Trend": 0.5,
      "Hacim": 1,
-     "Uyum": 1.75,
+     "Uyum": 2.25,
      "Dip": 1,
      "KAP": 0,
      "Risk": 0
     },
     "tk": {
      "1S": [
-      0.27,
+      0,
       0.53,
-      0.4
+      0.27
      ],
      "4S": [
-      0.18,
-      0,
-      0.09
+      -0.09,
+      0.13,
+      0.02
      ],
      "G": [
       0.18,
-      -0.53,
-      -0.18
+      -0.13,
+      0.02
      ]
     },
-    "stop": 6.1,
-    "stop_yuzde": -0.0248,
-    "hedef": 6.57,
-    "rsi": 45.19,
+    "stop": 6.7,
+    "stop_yuzde": -0.0247,
+    "hedef": 7.22,
+    "rsi": 46.29,
     "neden": "1 saatlik güçlü, dipte MACD yukarı döndü",
-    "sebep": "puan düşük (5,25), günlük trend aşağı",
+    "sebep": "puan düşük (5,75), günlük trend aşağı",
     "uygun": false,
-    "tarama": "01.12 18:21",
-    "bitis": "03.12",
+    "tarama": "02.12 10:21",
+    "bitis": "04.12",
     "sonuc": "Bekliyor",
-    "kontrol_fiyat": 6.17,
-    "max_degisim": 0.0488,
-    "min_degisim": -0.02,
-    "degisim": -0.0136,
-    "kontrol": "02.12 10:17",
-    "golge_kapanis_stop": "Bekliyor",
-    "stop_igne": null
+    "kontrol_fiyat": null,
+    "max_degisim": null,
+    "min_degisim": null
    },
    {
     "kod": "HOOD",
@@ -49015,58 +49022,58 @@
     "max_degisim": 0.0274,
     "min_degisim": -0.0053,
     "degisim": -0.0003,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
    {
-    "kod": "PYPL",
-    "kategori": "Ödeme",
-    "fiyat": 59.14,
-    "degisim_gun": 0.023,
-    "rv": 0.56,
-    "puan": 5.0,
+    "kod": "MARA",
+    "kategori": "Madenci",
+    "fiyat": 6.255,
+    "degisim_gun": 0.0841,
+    "rv": 0.21,
+    "puan": 5.25,
     "pk": {
      "RSI-MACD": 1,
-     "Trend": 1.0,
-     "Hacim": 0,
-     "Uyum": 2.5,
-     "Dip": 0.5,
+     "Trend": 0.5,
+     "Hacim": 1,
+     "Uyum": 1.75,
+     "Dip": 1,
      "KAP": 0,
      "Risk": 0
     },
     "tk": {
      "1S": [
-      -0.09,
-      0.8,
-      0.35
+      0.27,
+      0.53,
+      0.4
      ],
      "4S": [
-      0.27,
-      0.93,
-      0.6
+      0.18,
+      0,
+      0.09
      ],
      "G": [
-      0,
-      0.93,
-      0.47
+      0.18,
+      -0.53,
+      -0.18
      ]
     },
-    "stop": 57.99,
-    "stop_yuzde": -0.0194,
-    "hedef": 62.1,
-    "rsi": 56.46,
-    "neden": "1 saatlik güçlü, dipler yükseliyor",
-    "sebep": "puan düşük (5,0)",
+    "stop": 6.1,
+    "stop_yuzde": -0.0248,
+    "hedef": 6.57,
+    "rsi": 45.19,
+    "neden": "1 saatlik güçlü, dipte MACD yukarı döndü",
+    "sebep": "puan düşük (5,25), günlük trend aşağı",
     "uygun": false,
-    "tarama": "30.11 10:21",
-    "bitis": "02.12",
+    "tarama": "01.12 18:21",
+    "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "kontrol_fiyat": 59.64,
-    "max_degisim": 0.0105,
-    "min_degisim": -0.0169,
-    "degisim": 0.0085,
-    "kontrol": "02.12 10:17",
+    "kontrol_fiyat": 6.17,
+    "max_degisim": 0.0488,
+    "min_degisim": -0.02,
+    "degisim": -0.0136,
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -49118,6 +49125,57 @@
     "min_degisim": null
    },
    {
+    "kod": "PYPL",
+    "kategori": "Ödeme",
+    "fiyat": 59.14,
+    "degisim_gun": 0.023,
+    "rv": 0.56,
+    "puan": 5.0,
+    "pk": {
+     "RSI-MACD": 1,
+     "Trend": 1.0,
+     "Hacim": 0,
+     "Uyum": 2.5,
+     "Dip": 0.5,
+     "KAP": 0,
+     "Risk": 0
+    },
+    "tk": {
+     "1S": [
+      -0.09,
+      0.8,
+      0.35
+     ],
+     "4S": [
+      0.27,
+      0.93,
+      0.6
+     ],
+     "G": [
+      0,
+      0.93,
+      0.47
+     ]
+    },
+    "stop": 57.99,
+    "stop_yuzde": -0.0194,
+    "hedef": 62.1,
+    "rsi": 56.46,
+    "neden": "1 saatlik güçlü, dipler yükseliyor",
+    "sebep": "puan düşük (5,0)",
+    "uygun": false,
+    "tarama": "30.11 10:21",
+    "bitis": "02.12",
+    "sonuc": "Bekliyor",
+    "kontrol_fiyat": 59.64,
+    "max_degisim": 0.0105,
+    "min_degisim": -0.0169,
+    "degisim": 0.0085,
+    "kontrol": "02.12 11:17",
+    "golge_kapanis_stop": "Bekliyor",
+    "stop_igne": null
+   },
+   {
     "kod": "IREN",
     "kategori": "Madenci",
     "fiyat": 16.025,
@@ -49164,7 +49222,7 @@
     "max_degisim": 0.0496,
     "min_degisim": -0.0218,
     "degisim": -0.0153,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -49216,53 +49274,6 @@
     "min_degisim": null
    },
    {
-    "kod": "KEEL",
-    "kategori": "Madenci",
-    "fiyat": 1.69,
-    "degisim_gun": 0.1118,
-    "rv": 1.38,
-    "puan": 4.5,
-    "pk": {
-     "RSI-MACD": 1,
-     "Trend": 0.5,
-     "Hacim": 0,
-     "Uyum": 2.0,
-     "Dip": 1,
-     "KAP": 0,
-     "Risk": 0
-    },
-    "tk": {
-     "1S": [
-      0.18,
-      0.27,
-      0.22
-     ],
-     "4S": [
-      -0.09,
-      -0.13,
-      -0.11
-     ],
-     "G": [
-      0.18,
-      -0.53,
-      -0.18
-     ]
-    },
-    "stop": 1.66,
-    "stop_yuzde": -0.0178,
-    "hedef": 1.78,
-    "rsi": 43.92,
-    "neden": "1 saatlik güçlü, dipte MACD yukarı döndü",
-    "sebep": "puan düşük (4,5), günlük trend aşağı, 1S-4S ayrı yön",
-    "uygun": false,
-    "tarama": "02.12 10:21",
-    "bitis": "04.12",
-    "sonuc": "Bekliyor",
-    "kontrol_fiyat": null,
-    "max_degisim": null,
-    "min_degisim": null
-   },
-   {
     "kod": "BTBT",
     "kategori": "Madenci",
     "fiyat": 0.622,
@@ -49300,6 +49311,53 @@
     "hedef": 0.66,
     "rsi": 42.14,
     "neden": "1 saatlik güçlü, dipte MACD yukarı döndü, 1,54x hacimle yükseldi",
+    "sebep": "puan düşük (4,5), günlük trend aşağı, 1S-4S ayrı yön",
+    "uygun": false,
+    "tarama": "02.12 10:21",
+    "bitis": "04.12",
+    "sonuc": "Bekliyor",
+    "kontrol_fiyat": null,
+    "max_degisim": null,
+    "min_degisim": null
+   },
+   {
+    "kod": "KEEL",
+    "kategori": "Madenci",
+    "fiyat": 1.69,
+    "degisim_gun": 0.1118,
+    "rv": 1.38,
+    "puan": 4.5,
+    "pk": {
+     "RSI-MACD": 1,
+     "Trend": 0.5,
+     "Hacim": 0,
+     "Uyum": 2.0,
+     "Dip": 1,
+     "KAP": 0,
+     "Risk": 0
+    },
+    "tk": {
+     "1S": [
+      0.18,
+      0.27,
+      0.22
+     ],
+     "4S": [
+      -0.09,
+      -0.13,
+      -0.11
+     ],
+     "G": [
+      0.18,
+      -0.53,
+      -0.18
+     ]
+    },
+    "stop": 1.66,
+    "stop_yuzde": -0.0178,
+    "hedef": 1.78,
+    "rsi": 43.92,
+    "neden": "1 saatlik güçlü, dipte MACD yukarı döndü",
     "sebep": "puan düşük (4,5), günlük trend aşağı, 1S-4S ayrı yön",
     "uygun": false,
     "tarama": "02.12 10:21",
@@ -49451,6 +49509,53 @@
     "min_degisim": null
    },
    {
+    "kod": "CLSK",
+    "kategori": "Madenci",
+    "fiyat": 5.39,
+    "degisim_gun": 0.0569,
+    "rv": 1.5,
+    "puan": 3.75,
+    "pk": {
+     "RSI-MACD": 0,
+     "Trend": 0.5,
+     "Hacim": 1,
+     "Uyum": 1.25,
+     "Dip": 1,
+     "KAP": 0,
+     "Risk": 0
+    },
+    "tk": {
+     "1S": [
+      0.09,
+      -0.13,
+      -0.02
+     ],
+     "4S": [
+      -0.09,
+      -0.67,
+      -0.38
+     ],
+     "G": [
+      0.18,
+      -0.8,
+      -0.31
+     ]
+    },
+    "stop": 5.26,
+    "stop_yuzde": -0.0241,
+    "hedef": 5.66,
+    "rsi": 36.78,
+    "neden": "dipte MACD yukarı döndü",
+    "sebep": "puan düşük (3,75), günlük trend aşağı",
+    "uygun": false,
+    "tarama": "02.12 10:21",
+    "bitis": "04.12",
+    "sonuc": "Bekliyor",
+    "kontrol_fiyat": null,
+    "max_degisim": null,
+    "min_degisim": null
+   },
+   {
     "kod": "BKKT",
     "kategori": "Borsa",
     "fiyat": 2.4,
@@ -49544,7 +49649,7 @@
     "max_degisim": 0.0226,
     "min_degisim": -0.0186,
     "degisim": -0.005,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -49595,56 +49700,9 @@
     "max_degisim": 0.0487,
     "min_degisim": 0.0198,
     "degisim": 0.027,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
-   },
-   {
-    "kod": "CLSK",
-    "kategori": "Madenci",
-    "fiyat": 5.39,
-    "degisim_gun": 0.0569,
-    "rv": 1.5,
-    "puan": 3.75,
-    "pk": {
-     "RSI-MACD": 0,
-     "Trend": 0.5,
-     "Hacim": 1,
-     "Uyum": 1.25,
-     "Dip": 1,
-     "KAP": 0,
-     "Risk": 0
-    },
-    "tk": {
-     "1S": [
-      0.09,
-      -0.13,
-      -0.02
-     ],
-     "4S": [
-      -0.09,
-      -0.67,
-      -0.38
-     ],
-     "G": [
-      0.18,
-      -0.8,
-      -0.31
-     ]
-    },
-    "stop": 5.26,
-    "stop_yuzde": -0.0241,
-    "hedef": 5.66,
-    "rsi": 36.78,
-    "neden": "dipte MACD yukarı döndü",
-    "sebep": "puan düşük (3,75), günlük trend aşağı",
-    "uygun": false,
-    "tarama": "02.12 10:21",
-    "bitis": "04.12",
-    "sonuc": "Bekliyor",
-    "kontrol_fiyat": null,
-    "max_degisim": null,
-    "min_degisim": null
    },
    {
     "kod": "BMNR",
@@ -49693,7 +49751,7 @@
     "max_degisim": 0.0131,
     "min_degisim": -0.014,
     "degisim": -0.0063,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -49744,7 +49802,7 @@
     "max_degisim": 0.0254,
     "min_degisim": -0.0019,
     "degisim": 0.0042,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -49795,7 +49853,7 @@
     "max_degisim": 0.0303,
     "min_degisim": -0.0194,
     "degisim": -0.0179,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -49846,7 +49904,7 @@
     "max_degisim": 0.0415,
     "min_degisim": -0.0226,
     "degisim": 0.0292,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -49991,7 +50049,7 @@
     "max_degisim": 0.0325,
     "min_degisim": -0.0008,
     "degisim": 0.0016,
-    "kontrol": "02.12 10:17",
+    "kontrol": "02.12 11:17",
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    }
@@ -50946,10 +51004,19 @@
     "kontrol": "03.12 10:21",
     "btc_kontrol": null,
     "sonuc": "Bekliyor"
+   },
+   {
+    "tarama": "02.12 11:25",
+    "btc_giris": 60220.63,
+    "yon": "yatay",
+    "sinyal": -0.07,
+    "kontrol": "03.12 11:25",
+    "btc_kontrol": null,
+    "sonuc": "Bekliyor"
    }
   ],
-  "tarama": "02.12 10:21",
-  "veri": "TradingView verisi 02.12 10:20 (15 dk gecikmeli); BTC anlık (Bitstamp)"
+  "tarama": "02.12 11:25",
+  "veri": "TradingView verisi 02.12 11:25 (15 dk gecikmeli); BTC anlık (Bitstamp)"
  },
  "lab_bist": {
   "amac": "Yalnızca öğrenme: işlem adayı üretmez.",
@@ -51003,11 +51070,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0134,
-    "max_degisim": -0.005,
-    "min_degisim": -0.0142,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 294.25,
+    "degisim": -0.0092,
+    "max_degisim": -0.0034,
+    "min_degisim": -0.0159,
+    "kontrol": "02.12 11:17",
+    "kontrol_fiyat": 295.5,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51055,11 +51122,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0006,
-    "max_degisim": 0.0012,
-    "min_degisim": -0.0098,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 162.6,
+    "degisim": -0.0037,
+    "max_degisim": 0.0104,
+    "min_degisim": -0.0104,
+    "kontrol": "02.12 11:17",
+    "kontrol_fiyat": 162.1,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51107,11 +51174,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0013,
-    "max_degisim": 0.0019,
+    "degisim": -0.0019,
+    "max_degisim": 0.009,
     "min_degisim": -0.0045,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 77.75,
+    "kontrol": "02.12 11:17",
+    "kontrol_fiyat": 77.7,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51159,11 +51226,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0013,
-    "max_degisim": 0.0007,
+    "degisim": 0.0067,
+    "max_degisim": 0.0135,
     "min_degisim": -0.0054,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 370.75,
+    "kontrol": "02.12 11:17",
+    "kontrol_fiyat": 373.75,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51211,11 +51278,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0026,
+    "degisim": -0.0065,
     "max_degisim": 0.002,
-    "min_degisim": -0.0033,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 30.58,
+    "min_degisim": -0.0072,
+    "kontrol": "02.12 11:17",
+    "kontrol_fiyat": 30.46,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51263,11 +51330,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0018,
-    "max_degisim": 0.0037,
-    "min_degisim": -0.0028,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 108.4,
+    "degisim": 0.0092,
+    "max_degisim": 0.011,
+    "min_degisim": -0.0037,
+    "kontrol": "02.12 11:17",
+    "kontrol_fiyat": 109.6,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51315,11 +51382,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": 0.0029,
-    "max_degisim": 0.0065,
+    "degisim": 0.0043,
+    "max_degisim": 0.0158,
     "min_degisim": -0.0007,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 697.5,
+    "kontrol": "02.12 11:17",
+    "kontrol_fiyat": 698.5,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51368,9 +51435,9 @@
     "bitis": "03.12",
     "sonuc": "Bekliyor",
     "degisim": -0.0,
-    "max_degisim": 0.0102,
-    "min_degisim": -0.0008,
-    "kontrol": "02.12 10:17",
+    "max_degisim": 0.011,
+    "min_degisim": -0.0017,
+    "kontrol": "02.12 11:17",
     "kontrol_fiyat": 117.7,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
@@ -51418,14 +51485,15 @@
     "sebep": "puan düşük (1,75), günlük trend aşağı",
     "tarama": "01.12 18:21",
     "bitis": "03.12",
-    "sonuc": "Bekliyor",
-    "degisim": -0.0094,
+    "sonuc": "Stop",
+    "degisim": -0.0353,
     "max_degisim": 0.0031,
-    "min_degisim": -0.0118,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 63.2,
-    "golge_kapanis_stop": "Bekliyor",
-    "stop_igne": "02.12 10:00"
+    "min_degisim": -0.0353,
+    "kontrol": "02.12 11:17",
+    "kontrol_fiyat": 61.55,
+    "golge_kapanis_stop": "Stop",
+    "stop_igne": null,
+    "stop_tarih": "02.12 10:00"
    },
    {
     "kod": "MAVI",
@@ -51471,11 +51539,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": 0.0,
-    "max_degisim": 0.0075,
-    "min_degisim": 0.0,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 32.0,
+    "degisim": -0.0031,
+    "max_degisim": 0.0087,
+    "min_degisim": -0.005,
+    "kontrol": "02.12 11:17",
+    "kontrol_fiyat": 31.9,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51523,11 +51591,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0038,
+    "degisim": -0.0057,
     "max_degisim": 0.0048,
-    "min_degisim": -0.0048,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 10.42,
+    "min_degisim": -0.0067,
+    "kontrol": "02.12 11:18",
+    "kontrol_fiyat": 10.4,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51575,11 +51643,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0031,
+    "degisim": -0.0092,
     "max_degisim": 0.0,
-    "min_degisim": -0.0061,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 9.78,
+    "min_degisim": -0.0102,
+    "kontrol": "02.12 11:18",
+    "kontrol_fiyat": 9.72,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51627,11 +51695,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0033,
+    "degisim": -0.0073,
     "max_degisim": 0.0033,
-    "min_degisim": -0.0123,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 17.87,
+    "min_degisim": -0.0229,
+    "kontrol": "02.12 11:18",
+    "kontrol_fiyat": 17.8,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51679,11 +51747,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": -0.0,
+    "degisim": -0.0053,
     "max_degisim": -0.0,
-    "min_degisim": -0.0053,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 1.89,
+    "min_degisim": -0.0106,
+    "kontrol": "02.12 11:18",
+    "kontrol_fiyat": 1.88,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    },
@@ -51731,11 +51799,11 @@
     "tarama": "01.12 18:21",
     "bitis": "03.12",
     "sonuc": "Bekliyor",
-    "degisim": 0.0025,
+    "degisim": -0.0093,
     "max_degisim": 0.0084,
-    "min_degisim": 0.0017,
-    "kontrol": "02.12 10:17",
-    "kontrol_fiyat": 23.82,
+    "min_degisim": -0.0093,
+    "kontrol": "02.12 11:18",
+    "kontrol_fiyat": 23.54,
     "golge_kapanis_stop": "Bekliyor",
     "stop_igne": null
    }
@@ -57702,450 +57770,450 @@
   "bist": {
    "kiyas": {
     "ad": "BIST Tüm",
-    "gun": 0.29,
-    "hafta": 1.75,
-    "ay": 3.96
+    "gun": -0.08,
+    "hafta": 1.37,
+    "ay": 3.57
    },
    "sektorler": [
     {
      "kod": "XKMYA",
      "ad": "Kimya, petrol, plastik",
      "n": 48,
-     "gun": 1.49,
-     "hafta": 8.28,
-     "ay": 6.75,
-     "ay3": -17.51,
-     "rs": 2.79,
-     "ivme": 5.88,
+     "gun": 0.84,
+     "hafta": 7.57,
+     "ay": 6.1,
+     "ay3": -18.07,
+     "rs": 2.53,
+     "ivme": 5.62,
      "kadran": "Lider",
-     "hacim_yog": 0.13,
-     "pay": 16.99,
-     "kayma": 7.7,
-     "net_akis": 0.73,
-     "uyum": 0.5,
-     "dagilim": 0.93,
-     "oynaklik": 3.67,
-     "proj": 6.48
+     "hacim_yog": 0.42,
+     "pay": 15.17,
+     "kayma": 5.83,
+     "net_akis": 0.19,
+     "uyum": 0.31,
+     "dagilim": 1.34,
+     "oynaklik": 3.8,
+     "proj": 4.7
     },
     {
      "kod": "XINSA",
      "ad": "İnşaat",
      "n": 14,
-     "gun": -0.43,
-     "hafta": 5.69,
-     "ay": 7.11,
-     "ay3": -11.4,
-     "rs": 3.15,
-     "ivme": 3.21,
+     "gun": -0.64,
+     "hafta": 5.48,
+     "ay": 6.89,
+     "ay3": -11.57,
+     "rs": 3.32,
+     "ivme": 3.34,
      "kadran": "Lider",
-     "hacim_yog": 0.05,
-     "pay": 1.17,
-     "kayma": -0.36,
-     "net_akis": -0.03,
-     "uyum": 0.5,
-     "dagilim": 0.92,
-     "oynaklik": 2.99,
-     "proj": 1.25
-    },
-    {
-     "kod": "XTAST",
-     "ad": "Taş, toprak",
-     "n": 26,
-     "gun": -0.4,
-     "hafta": 2.53,
-     "ay": 9.03,
-     "ay3": -25.1,
-     "rs": 5.07,
-     "ivme": -0.4,
-     "kadran": "Zayıflayan",
-     "hacim_yog": 0.07,
-     "pay": 1.39,
-     "kayma": 0.02,
-     "net_akis": 0.08,
-     "uyum": 0.73,
-     "dagilim": 2.92,
-     "oynaklik": 3.95,
-     "proj": 0.86
-    },
-    {
-     "kod": "XTEKS",
-     "ad": "Tekstil, deri",
-     "n": 19,
-     "gun": -0.57,
-     "hafta": -1.06,
-     "ay": -3.83,
-     "ay3": -40.18,
-     "rs": -7.79,
-     "ivme": -0.99,
-     "kadran": "Geride",
-     "hacim_yog": 0.03,
-     "pay": 0.09,
-     "kayma": -0.12,
-     "net_akis": -0.15,
-     "uyum": 0.79,
-     "dagilim": 0.94,
-     "oynaklik": 4.56,
-     "proj": 0.55
-    },
-    {
-     "kod": "XGIDA",
-     "ad": "Gıda, içecek",
-     "n": 47,
-     "gun": -0.22,
-     "hafta": 1.79,
-     "ay": 3.92,
-     "ay3": -17.68,
-     "rs": -0.04,
-     "ivme": 0.05,
-     "kadran": "Toparlanan",
-     "hacim_yog": 0.05,
-     "pay": 1.6,
-     "kayma": -0.5,
-     "net_akis": -0.03,
-     "uyum": 0.66,
-     "dagilim": 1.17,
-     "oynaklik": 3.92,
-     "proj": 0.52
-    },
-    {
-     "kod": "XHOLD",
-     "ad": "Holding ve yatırım",
-     "n": 47,
-     "gun": 0.12,
-     "hafta": 2.4,
-     "ay": 2.2,
-     "ay3": -17.11,
-     "rs": -1.76,
-     "ivme": 1.06,
-     "kadran": "Toparlanan",
-     "hacim_yog": 0.07,
-     "pay": 11.36,
-     "kayma": -0.17,
-     "net_akis": 0.15,
-     "uyum": 0.32,
-     "dagilim": 2.98,
-     "oynaklik": 3.08,
-     "proj": 0.36
-    },
-    {
-     "kod": "XTCRT",
-     "ad": "Ticaret",
-     "n": 28,
-     "gun": -0.03,
-     "hafta": -1.02,
-     "ay": 4.97,
-     "ay3": -19.88,
-     "rs": 1.01,
-     "ivme": -3.0,
-     "kadran": "Zayıflayan",
-     "hacim_yog": 0.07,
-     "pay": 5.24,
-     "kayma": 0.03,
-     "net_akis": 0.74,
-     "uyum": 0.61,
-     "dagilim": 1.27,
-     "oynaklik": 3.38,
-     "proj": 0.28
-    },
-    {
-     "kod": "XMADN",
-     "ad": "Madencilik",
-     "n": 7,
-     "gun": -0.44,
-     "hafta": 4.79,
-     "ay": 8.69,
-     "ay3": -29.52,
-     "rs": 4.73,
-     "ivme": 1.94,
-     "kadran": "Lider",
-     "hacim_yog": 0.04,
-     "pay": 1.5,
-     "kayma": -1.02,
-     "net_akis": -0.99,
+     "hacim_yog": 0.22,
+     "pay": 1.31,
+     "kayma": -0.22,
+     "net_akis": -0.25,
      "uyum": 0.71,
-     "dagilim": 0.44,
-     "oynaklik": 4.19,
-     "proj": 0.22
-    },
-    {
-     "kod": "XMANA",
-     "ad": "Ana metal",
-     "n": 31,
-     "gun": 0.04,
-     "hafta": 3.48,
-     "ay": 7.52,
-     "ay3": -22.68,
-     "rs": 3.56,
-     "ivme": 0.9,
-     "kadran": "Lider",
-     "hacim_yog": 0.06,
-     "pay": 4.64,
-     "kayma": -1.29,
-     "net_akis": 0.65,
-     "uyum": 0.32,
-     "dagilim": 0.74,
-     "oynaklik": 4.85,
-     "proj": 0.21
+     "dagilim": 1.21,
+     "oynaklik": 3.08,
+     "proj": 1.62
     },
     {
      "kod": "XAKUR",
      "ad": "Aracı kurumlar",
      "n": 8,
-     "gun": -0.25,
-     "hafta": 1.24,
-     "ay": 3.5,
-     "ay3": -30.31,
-     "rs": -0.46,
-     "ivme": -0.4,
+     "gun": -0.78,
+     "hafta": 0.75,
+     "ay": 3.07,
+     "ay3": -30.78,
+     "rs": -0.5,
+     "ivme": -0.5,
      "kadran": "Geride",
-     "hacim_yog": 0.1,
-     "pay": 0.45,
-     "kayma": 0.13,
-     "net_akis": -0.97,
-     "uyum": 0.75,
-     "dagilim": 0.55,
-     "oynaklik": 2.87,
-     "proj": 0.08
-    },
-    {
-     "kod": "XSGRT",
-     "ad": "Sigorta",
-     "n": 7,
-     "gun": -0.44,
-     "hafta": -1.0,
-     "ay": -2.88,
-     "ay3": -32.09,
-     "rs": -6.84,
-     "ivme": -1.16,
-     "kadran": "Geride",
-     "hacim_yog": 0.02,
-     "pay": 0.16,
-     "kayma": -0.46,
-     "net_akis": -0.85,
-     "uyum": 0.86,
-     "dagilim": 0.55,
-     "oynaklik": 3.45,
-     "proj": -0.08
-    },
-    {
-     "kod": "XKAGT",
-     "ad": "Orman, kağıt, basım",
-     "n": 15,
-     "gun": -0.25,
-     "hafta": -0.03,
-     "ay": 1.54,
-     "ay3": -35.06,
-     "rs": -2.42,
-     "ivme": -1.22,
-     "kadran": "Geride",
-     "hacim_yog": 0.03,
-     "pay": 0.13,
-     "kayma": -0.16,
-     "net_akis": -0.86,
-     "uyum": 0.8,
-     "dagilim": 0.7,
-     "oynaklik": 4.65,
-     "proj": -0.12
-    },
-    {
-     "kod": "XSPOR",
-     "ad": "Spor",
-     "n": 4,
-     "gun": -0.95,
-     "hafta": -2.83,
-     "ay": -0.66,
-     "ay3": -37.59,
-     "rs": -4.62,
-     "ivme": -3.5,
-     "kadran": "Geride",
-     "hacim_yog": 0.03,
-     "pay": 0.08,
-     "kayma": -0.11,
-     "net_akis": -0.57,
-     "uyum": 1.0,
-     "dagilim": 0.69,
-     "oynaklik": 2.96,
-     "proj": -0.14
-    },
-    {
-     "kod": "XTRZM",
-     "ad": "Turizm",
-     "n": 13,
-     "gun": 0.15,
-     "hafta": 0.83,
-     "ay": 4.54,
-     "ay3": -3.26,
-     "rs": 0.58,
-     "ivme": -1.06,
-     "kadran": "Zayıflayan",
-     "hacim_yog": 0.08,
-     "pay": 0.38,
-     "kayma": 0.03,
-     "net_akis": 0.42,
-     "uyum": 0.23,
-     "dagilim": 1.64,
-     "oynaklik": 2.73,
-     "proj": -0.24
-    },
-    {
-     "kod": "XMESY",
-     "ad": "Metal eşya, makine",
-     "n": 43,
-     "gun": -0.13,
-     "hafta": 2.61,
-     "ay": 6.21,
-     "ay3": -23.82,
-     "rs": 2.25,
-     "ivme": 0.33,
-     "kadran": "Lider",
-     "hacim_yog": 0.05,
-     "pay": 5.88,
-     "kayma": -2.93,
-     "net_akis": 0.55,
-     "uyum": 0.56,
-     "dagilim": 1.53,
-     "oynaklik": 4.91,
-     "proj": -0.26
+     "hacim_yog": 0.46,
+     "pay": 0.59,
+     "kayma": 0.26,
+     "net_akis": 0.84,
+     "uyum": 0.62,
+     "dagilim": 2.0,
+     "oynaklik": 3.1,
+     "proj": 1.21
     },
     {
      "kod": "XELKT",
      "ad": "Elektrik",
      "n": 42,
-     "gun": 0.15,
-     "hafta": 2.96,
-     "ay": 8.68,
-     "ay3": -9.89,
-     "rs": 4.72,
-     "ivme": 0.11,
+     "gun": -0.29,
+     "hafta": 2.52,
+     "ay": 8.27,
+     "ay3": -10.17,
+     "rs": 4.7,
+     "ivme": 0.06,
      "kadran": "Lider",
-     "hacim_yog": 0.06,
-     "pay": 2.53,
-     "kayma": -0.6,
-     "net_akis": -0.03,
-     "uyum": 0.33,
-     "dagilim": 1.43,
-     "oynaklik": 3.97,
-     "proj": -0.28
+     "hacim_yog": 0.29,
+     "pay": 3.45,
+     "kayma": 0.31,
+     "net_akis": -0.19,
+     "uyum": 0.76,
+     "dagilim": 2.29,
+     "oynaklik": 4.29,
+     "proj": 0.9
     },
     {
-     "kod": "XYORT",
-     "ad": "Yatırım ortaklıkları",
-     "n": 8,
-     "gun": -0.95,
-     "hafta": -0.71,
-     "ay": 2.62,
-     "ay3": -36.71,
-     "rs": -1.34,
-     "ivme": -2.15,
-     "kadran": "Geride",
-     "hacim_yog": 0.04,
-     "pay": 0.01,
-     "kayma": -0.01,
+     "kod": "XTAST",
+     "ad": "Taş, toprak",
+     "n": 26,
+     "gun": -1.16,
+     "hafta": 1.83,
+     "ay": 8.23,
+     "ay3": -25.58,
+     "rs": 4.66,
+     "ivme": -0.63,
+     "kadran": "Zayıflayan",
+     "hacim_yog": 0.28,
+     "pay": 1.5,
+     "kayma": 0.12,
+     "net_akis": -0.12,
+     "uyum": 0.81,
+     "dagilim": 3.65,
+     "oynaklik": 4.12,
+     "proj": 0.75
+    },
+    {
+     "kod": "XMADN",
+     "ad": "Madencilik",
+     "n": 7,
+     "gun": 0.22,
+     "hafta": 5.5,
+     "ay": 9.41,
+     "ay3": -29.03,
+     "rs": 5.84,
+     "ivme": 2.77,
+     "kadran": "Lider",
+     "hacim_yog": 0.21,
+     "pay": 2.05,
+     "kayma": -0.49,
      "net_akis": -0.56,
-     "uyum": 0.62,
-     "dagilim": 2.38,
-     "oynaklik": 4.72,
-     "proj": -0.53
+     "uyum": 0.57,
+     "dagilim": 0.96,
+     "oynaklik": 4.33,
+     "proj": 0.64
+    },
+    {
+     "kod": "XTCRT",
+     "ad": "Ticaret",
+     "n": 28,
+     "gun": 0.55,
+     "hafta": -0.49,
+     "ay": 5.65,
+     "ay3": -19.52,
+     "rs": 2.08,
+     "ivme": -2.35,
+     "kadran": "Zayıflayan",
+     "hacim_yog": 0.34,
+     "pay": 6.92,
+     "kayma": 1.63,
+     "net_akis": 0.8,
+     "uyum": 0.39,
+     "dagilim": 1.43,
+     "oynaklik": 3.61,
+     "proj": 0.57
+    },
+    {
+     "kod": "XHOLD",
+     "ad": "Holding ve yatırım",
+     "n": 47,
+     "gun": -0.01,
+     "hafta": 2.25,
+     "ay": 2.06,
+     "ay3": -17.27,
+     "rs": -1.51,
+     "ivme": 1.23,
+     "kadran": "Toparlanan",
+     "hacim_yog": 0.23,
+     "pay": 10.06,
+     "kayma": -1.52,
+     "net_akis": 0.25,
+     "uyum": 0.66,
+     "dagilim": 2.68,
+     "oynaklik": 3.2,
+     "proj": 0.55
+    },
+    {
+     "kod": "XTRZM",
+     "ad": "Turizm",
+     "n": 13,
+     "gun": -0.25,
+     "hafta": 0.41,
+     "ay": 4.15,
+     "ay3": -3.55,
+     "rs": 0.58,
+     "ivme": -1.09,
+     "kadran": "Zayıflayan",
+     "hacim_yog": 0.3,
+     "pay": 0.41,
+     "kayma": 0.06,
+     "net_akis": 0.22,
+     "uyum": 0.69,
+     "dagilim": 2.02,
+     "oynaklik": 2.84,
+     "proj": 0.54
+    },
+    {
+     "kod": "XMANA",
+     "ad": "Ana metal",
+     "n": 31,
+     "gun": -0.45,
+     "hafta": 2.96,
+     "ay": 7.09,
+     "ay3": -23.04,
+     "rs": 3.52,
+     "ivme": 0.77,
+     "kadran": "Lider",
+     "hacim_yog": 0.21,
+     "pay": 4.75,
+     "kayma": -1.14,
+     "net_akis": -0.45,
+     "uyum": 0.77,
+     "dagilim": 1.12,
+     "oynaklik": 4.99,
+     "proj": 0.24
     },
     {
      "kod": "XBLSM",
      "ad": "Bilişim",
      "n": 39,
-     "gun": 0.07,
-     "hafta": -0.25,
-     "ay": -0.52,
-     "ay3": -40.73,
-     "rs": -4.48,
-     "ivme": -0.95,
+     "gun": -0.04,
+     "hafta": -0.37,
+     "ay": -0.57,
+     "ay3": -40.83,
+     "rs": -4.14,
+     "ivme": -0.77,
      "kadran": "Geride",
-     "hacim_yog": 0.04,
-     "pay": 1.31,
-     "kayma": -0.84,
-     "net_akis": -0.34,
-     "uyum": 0.46,
-     "dagilim": 2.4,
-     "oynaklik": 4.96,
-     "proj": -0.7
+     "hacim_yog": 0.28,
+     "pay": 2.36,
+     "kayma": 0.19,
+     "net_akis": -0.15,
+     "uyum": 0.62,
+     "dagilim": 2.87,
+     "oynaklik": 5.25,
+     "proj": 0.2
+    },
+    {
+     "kod": "XTEKS",
+     "ad": "Tekstil, deri",
+     "n": 19,
+     "gun": -1.11,
+     "hafta": -1.68,
+     "ay": -4.43,
+     "ay3": -40.56,
+     "rs": -8.0,
+     "ivme": -1.19,
+     "kadran": "Geride",
+     "hacim_yog": 0.17,
+     "pay": 0.13,
+     "kayma": -0.07,
+     "net_akis": -0.24,
+     "uyum": 0.74,
+     "dagilim": 1.14,
+     "oynaklik": 4.71,
+     "proj": 0.17
+    },
+    {
+     "kod": "XGIDA",
+     "ad": "Gıda, içecek",
+     "n": 47,
+     "gun": 0.09,
+     "hafta": 2.11,
+     "ay": 4.32,
+     "ay3": -17.39,
+     "rs": 0.75,
+     "ivme": 0.57,
+     "kadran": "Lider",
+     "hacim_yog": 0.23,
+     "pay": 1.92,
+     "kayma": -0.2,
+     "net_akis": 0.06,
+     "uyum": 0.32,
+     "dagilim": 1.61,
+     "oynaklik": 4.11,
+     "proj": -0.13
+    },
+    {
+     "kod": "XSGRT",
+     "ad": "Sigorta",
+     "n": 7,
+     "gun": -0.48,
+     "hafta": -1.05,
+     "ay": -2.95,
+     "ay3": -32.11,
+     "rs": -6.52,
+     "ivme": -0.9,
+     "kadran": "Geride",
+     "hacim_yog": 0.1,
+     "pay": 0.23,
+     "kayma": -0.38,
+     "net_akis": -0.88,
+     "uyum": 0.86,
+     "dagilim": 0.47,
+     "oynaklik": 3.56,
+     "proj": -0.13
+    },
+    {
+     "kod": "XYORT",
+     "ad": "Yatırım ortaklıkları",
+     "n": 8,
+     "gun": -0.73,
+     "hafta": -0.38,
+     "ay": 2.68,
+     "ay3": -36.61,
+     "rs": -0.89,
+     "ivme": -1.55,
+     "kadran": "Geride",
+     "hacim_yog": 0.3,
+     "pay": 0.02,
+     "kayma": 0.0,
+     "net_akis": -0.62,
+     "uyum": 0.75,
+     "dagilim": 0.95,
+     "oynaklik": 5.07,
+     "proj": -0.24
+    },
+    {
+     "kod": "XKAGT",
+     "ad": "Orman, kağıt, basım",
+     "n": 15,
+     "gun": -0.97,
+     "hafta": -0.74,
+     "ay": 0.82,
+     "ay3": -35.49,
+     "rs": -2.75,
+     "ivme": -1.47,
+     "kadran": "Geride",
+     "hacim_yog": 0.16,
+     "pay": 0.17,
+     "kayma": -0.11,
+     "net_akis": -0.95,
+     "uyum": 0.8,
+     "dagilim": 1.02,
+     "oynaklik": 4.8,
+     "proj": -0.43
+    },
+    {
+     "kod": "XSPOR",
+     "ad": "Spor",
+     "n": 4,
+     "gun": -0.78,
+     "hafta": -2.65,
+     "ay": -0.48,
+     "ay3": -37.48,
+     "rs": -4.05,
+     "ivme": -3.08,
+     "kadran": "Geride",
+     "hacim_yog": 0.09,
+     "pay": 0.06,
+     "kayma": -0.12,
+     "net_akis": -0.93,
+     "uyum": 1.0,
+     "dagilim": 0.51,
+     "oynaklik": 3.0,
+     "proj": -0.45
+    },
+    {
+     "kod": "XMESY",
+     "ad": "Metal eşya, makine",
+     "n": 43,
+     "gun": -0.88,
+     "hafta": 1.84,
+     "ay": 5.37,
+     "ay3": -24.49,
+     "rs": 1.8,
+     "ivme": 0.05,
+     "kadran": "Lider",
+     "hacim_yog": 0.21,
+     "pay": 7.17,
+     "kayma": -1.6,
+     "net_akis": -0.75,
+     "uyum": 0.67,
+     "dagilim": 1.62,
+     "oynaklik": 5.12,
+     "proj": -0.78
     },
     {
      "kod": "XGMYO",
      "ad": "GYO",
      "n": 52,
-     "gun": -0.23,
-     "hafta": -1.35,
-     "ay": 4.06,
-     "ay3": -19.66,
-     "rs": 0.1,
-     "ivme": -3.12,
+     "gun": -0.37,
+     "hafta": -1.49,
+     "ay": 3.87,
+     "ay3": -19.77,
+     "rs": 0.3,
+     "ivme": -2.93,
      "kadran": "Zayıflayan",
-     "hacim_yog": 0.04,
-     "pay": 1.29,
-     "kayma": -0.73,
-     "net_akis": -0.86,
-     "uyum": 0.79,
-     "dagilim": 0.81,
-     "oynaklik": 3.26,
-     "proj": -1.03
+     "hacim_yog": 0.22,
+     "pay": 1.72,
+     "kayma": -0.29,
+     "net_akis": -0.74,
+     "uyum": 0.77,
+     "dagilim": 1.06,
+     "oynaklik": 3.45,
+     "proj": -0.93
     },
     {
      "kod": "XFINK",
      "ad": "Finansal kiralama, faktoring",
      "n": 9,
-     "gun": -1.02,
-     "hafta": -7.03,
-     "ay": -3.65,
-     "ay3": -55.35,
-     "rs": -7.61,
-     "ivme": -7.01,
+     "gun": 2.34,
+     "hafta": -4.18,
+     "ay": -0.34,
+     "ay3": -55.32,
+     "rs": -3.91,
+     "ivme": -4.65,
      "kadran": "Geride",
-     "hacim_yog": 0.04,
-     "pay": 0.15,
-     "kayma": -0.13,
-     "net_akis": -0.76,
-     "uyum": 0.89,
-     "dagilim": 0.66,
-     "oynaklik": 7.09,
-     "proj": -1.73
+     "hacim_yog": 0.39,
+     "pay": 0.46,
+     "kayma": 0.16,
+     "net_akis": 0.82,
+     "uyum": 0.33,
+     "dagilim": 2.27,
+     "oynaklik": 7.6,
+     "proj": -1.11
     },
     {
      "kod": "XULAS",
      "ad": "Ulaştırma",
      "n": 12,
-     "gun": 0.06,
-     "hafta": -1.03,
-     "ay": 24.99,
-     "ay3": 0.97,
-     "rs": 21.03,
-     "ivme": -7.67,
+     "gun": -0.19,
+     "hafta": -1.29,
+     "ay": 24.68,
+     "ay3": 0.67,
+     "rs": 21.11,
+     "ivme": -7.57,
      "kadran": "Zayıflayan",
-     "hacim_yog": 0.07,
-     "pay": 8.47,
-     "kayma": -0.47,
-     "net_akis": 0.65,
-     "uyum": 0.42,
-     "dagilim": 0.58,
-     "oynaklik": 3.04,
-     "proj": -2.03
+     "hacim_yog": 0.19,
+     "pay": 6.68,
+     "kayma": -2.23,
+     "net_akis": -0.68,
+     "uyum": 0.83,
+     "dagilim": 1.58,
+     "oynaklik": 3.1,
+     "proj": -3.32
     },
     {
      "kod": "XBANK",
      "ad": "Banka",
      "n": 11,
-     "gun": -0.14,
-     "hafta": -4.0,
-     "ay": 1.21,
-     "ay3": -11.02,
-     "rs": -2.75,
-     "ivme": -5.11,
+     "gun": -0.26,
+     "hafta": -4.12,
+     "ay": 1.09,
+     "ay3": -11.12,
+     "rs": -2.48,
+     "ivme": -4.91,
      "kadran": "Geride",
-     "hacim_yog": 0.05,
-     "pay": 12.19,
-     "kayma": -5.81,
-     "net_akis": -0.77,
+     "hacim_yog": 0.16,
+     "pay": 11.05,
+     "kayma": -6.81,
+     "net_akis": -0.89,
      "uyum": 0.91,
-     "dagilim": 0.38,
-     "oynaklik": 2.38,
-     "proj": -3.67
+     "dagilim": 0.34,
+     "oynaklik": 2.43,
+     "proj": -4.57
     }
    ]
   },
@@ -104808,6 +104876,507 @@
       "ay3": 26.91
      }
     ]
+   },
+   {
+    "tarama": "02.12 10:21",
+    "bist": [
+     {
+      "kod": "XKMYA",
+      "kadran": "Lider",
+      "rs": 2.79,
+      "ivme": 5.88,
+      "kayma": 7.7,
+      "net_akis": 0.73,
+      "hafta": 8.28,
+      "ay": 6.75
+     },
+     {
+      "kod": "XINSA",
+      "kadran": "Lider",
+      "rs": 3.15,
+      "ivme": 3.21,
+      "kayma": -0.36,
+      "net_akis": -0.03,
+      "hafta": 5.69,
+      "ay": 7.11
+     },
+     {
+      "kod": "XTAST",
+      "kadran": "Zayıflayan",
+      "rs": 5.07,
+      "ivme": -0.4,
+      "kayma": 0.02,
+      "net_akis": 0.08,
+      "hafta": 2.53,
+      "ay": 9.03
+     },
+     {
+      "kod": "XTEKS",
+      "kadran": "Geride",
+      "rs": -7.79,
+      "ivme": -0.99,
+      "kayma": -0.12,
+      "net_akis": -0.15,
+      "hafta": -1.06,
+      "ay": -3.83
+     },
+     {
+      "kod": "XGIDA",
+      "kadran": "Toparlanan",
+      "rs": -0.04,
+      "ivme": 0.05,
+      "kayma": -0.5,
+      "net_akis": -0.03,
+      "hafta": 1.79,
+      "ay": 3.92
+     },
+     {
+      "kod": "XHOLD",
+      "kadran": "Toparlanan",
+      "rs": -1.76,
+      "ivme": 1.06,
+      "kayma": -0.17,
+      "net_akis": 0.15,
+      "hafta": 2.4,
+      "ay": 2.2
+     },
+     {
+      "kod": "XTCRT",
+      "kadran": "Zayıflayan",
+      "rs": 1.01,
+      "ivme": -3.0,
+      "kayma": 0.03,
+      "net_akis": 0.74,
+      "hafta": -1.02,
+      "ay": 4.97
+     },
+     {
+      "kod": "XMADN",
+      "kadran": "Lider",
+      "rs": 4.73,
+      "ivme": 1.94,
+      "kayma": -1.02,
+      "net_akis": -0.99,
+      "hafta": 4.79,
+      "ay": 8.69
+     },
+     {
+      "kod": "XMANA",
+      "kadran": "Lider",
+      "rs": 3.56,
+      "ivme": 0.9,
+      "kayma": -1.29,
+      "net_akis": 0.65,
+      "hafta": 3.48,
+      "ay": 7.52
+     },
+     {
+      "kod": "XAKUR",
+      "kadran": "Geride",
+      "rs": -0.46,
+      "ivme": -0.4,
+      "kayma": 0.13,
+      "net_akis": -0.97,
+      "hafta": 1.24,
+      "ay": 3.5
+     },
+     {
+      "kod": "XSGRT",
+      "kadran": "Geride",
+      "rs": -6.84,
+      "ivme": -1.16,
+      "kayma": -0.46,
+      "net_akis": -0.85,
+      "hafta": -1.0,
+      "ay": -2.88
+     },
+     {
+      "kod": "XKAGT",
+      "kadran": "Geride",
+      "rs": -2.42,
+      "ivme": -1.22,
+      "kayma": -0.16,
+      "net_akis": -0.86,
+      "hafta": -0.03,
+      "ay": 1.54
+     },
+     {
+      "kod": "XSPOR",
+      "kadran": "Geride",
+      "rs": -4.62,
+      "ivme": -3.5,
+      "kayma": -0.11,
+      "net_akis": -0.57,
+      "hafta": -2.83,
+      "ay": -0.66
+     },
+     {
+      "kod": "XTRZM",
+      "kadran": "Zayıflayan",
+      "rs": 0.58,
+      "ivme": -1.06,
+      "kayma": 0.03,
+      "net_akis": 0.42,
+      "hafta": 0.83,
+      "ay": 4.54
+     },
+     {
+      "kod": "XMESY",
+      "kadran": "Lider",
+      "rs": 2.25,
+      "ivme": 0.33,
+      "kayma": -2.93,
+      "net_akis": 0.55,
+      "hafta": 2.61,
+      "ay": 6.21
+     },
+     {
+      "kod": "XELKT",
+      "kadran": "Lider",
+      "rs": 4.72,
+      "ivme": 0.11,
+      "kayma": -0.6,
+      "net_akis": -0.03,
+      "hafta": 2.96,
+      "ay": 8.68
+     },
+     {
+      "kod": "XYORT",
+      "kadran": "Geride",
+      "rs": -1.34,
+      "ivme": -2.15,
+      "kayma": -0.01,
+      "net_akis": -0.56,
+      "hafta": -0.71,
+      "ay": 2.62
+     },
+     {
+      "kod": "XBLSM",
+      "kadran": "Geride",
+      "rs": -4.48,
+      "ivme": -0.95,
+      "kayma": -0.84,
+      "net_akis": -0.34,
+      "hafta": -0.25,
+      "ay": -0.52
+     },
+     {
+      "kod": "XGMYO",
+      "kadran": "Zayıflayan",
+      "rs": 0.1,
+      "ivme": -3.12,
+      "kayma": -0.73,
+      "net_akis": -0.86,
+      "hafta": -1.35,
+      "ay": 4.06
+     },
+     {
+      "kod": "XFINK",
+      "kadran": "Geride",
+      "rs": -7.61,
+      "ivme": -7.01,
+      "kayma": -0.13,
+      "net_akis": -0.76,
+      "hafta": -7.03,
+      "ay": -3.65
+     },
+     {
+      "kod": "XULAS",
+      "kadran": "Zayıflayan",
+      "rs": 21.03,
+      "ivme": -7.67,
+      "kayma": -0.47,
+      "net_akis": 0.65,
+      "hafta": -1.03,
+      "ay": 24.99
+     },
+     {
+      "kod": "XBANK",
+      "kadran": "Geride",
+      "rs": -2.75,
+      "ivme": -5.11,
+      "kayma": -5.81,
+      "net_akis": -0.77,
+      "hafta": -4.0,
+      "ay": 1.21
+     }
+    ],
+    "abd": [
+     {
+      "kod": "EnergyMinerals",
+      "kadran": "Toparlanan",
+      "rs": -7.88,
+      "ivme": 3.17,
+      "kayma": 0.03,
+      "net_akis": 0.93,
+      "hafta": 4.57,
+      "ay": -10.85
+     },
+     {
+      "kod": "Non-EnergyMinerals",
+      "kadran": "Toparlanan",
+      "rs": -1.22,
+      "ivme": 4.91,
+      "kayma": -0.02,
+      "net_akis": 0.49,
+      "hafta": 7.86,
+      "ay": -4.19
+     },
+     {
+      "kod": "IndustrialServices",
+      "kadran": "Lider",
+      "rs": 0.3,
+      "ivme": 2.84,
+      "kayma": 0.16,
+      "net_akis": 0.78,
+      "hafta": 6.14,
+      "ay": -2.67
+     },
+     {
+      "kod": "ProducerManufacturing",
+      "kadran": "Toparlanan",
+      "rs": -0.19,
+      "ivme": 2.54,
+      "kayma": 0.08,
+      "net_akis": 0.74,
+      "hafta": 5.72,
+      "ay": -3.16
+     },
+     {
+      "kod": "ConsumerDurables",
+      "kadran": "Lider",
+      "rs": 9.77,
+      "ivme": 3.72,
+      "kayma": 0.82,
+      "net_akis": 0.78,
+      "hafta": 9.23,
+      "ay": 6.8
+     },
+     {
+      "kod": "TechnologyServices",
+      "kadran": "Lider",
+      "rs": 2.3,
+      "ivme": 0.92,
+      "kayma": 1.25,
+      "net_akis": 0.27,
+      "hafta": 4.68,
+      "ay": -0.67
+     },
+     {
+      "kod": "Miscellaneous",
+      "kadran": "Toparlanan",
+      "rs": -7.37,
+      "ivme": 4.4,
+      "kayma": 0.0,
+      "net_akis": 0.38,
+      "hafta": 5.92,
+      "ay": -10.34
+     },
+     {
+      "kod": "Transportation",
+      "kadran": "Lider",
+      "rs": 4.74,
+      "ivme": 0.43,
+      "kayma": 0.09,
+      "net_akis": 0.55,
+      "hafta": 4.77,
+      "ay": 1.77
+     },
+     {
+      "kod": "Utilities",
+      "kadran": "Zayıflayan",
+      "rs": 3.87,
+      "ivme": -1.93,
+      "kayma": 0.3,
+      "net_akis": 0.39,
+      "hafta": 2.2,
+      "ay": 0.9
+     },
+     {
+      "kod": "Finance",
+      "kadran": "Zayıflayan",
+      "rs": 1.93,
+      "ivme": -0.85,
+      "kayma": 0.25,
+      "net_akis": -0.02,
+      "hafta": 2.83,
+      "ay": -1.04
+     },
+     {
+      "kod": "ConsumerServices",
+      "kadran": "Zayıflayan",
+      "rs": 9.51,
+      "ivme": -1.28,
+      "kayma": 0.24,
+      "net_akis": 0.3,
+      "hafta": 4.16,
+      "ay": 6.54
+     },
+     {
+      "kod": "HealthServices",
+      "kadran": "Geride",
+      "rs": -5.62,
+      "ivme": -0.01,
+      "kayma": -0.11,
+      "net_akis": -0.78,
+      "hafta": 1.91,
+      "ay": -8.59
+     },
+     {
+      "kod": "CommercialServices",
+      "kadran": "Zayıflayan",
+      "rs": 1.81,
+      "ivme": -0.5,
+      "kayma": 0.16,
+      "net_akis": 0.07,
+      "hafta": 3.16,
+      "ay": -1.16
+     },
+     {
+      "kod": "ProcessIndustries",
+      "kadran": "Zayıflayan",
+      "rs": 3.73,
+      "ivme": -1.18,
+      "kayma": 0.06,
+      "net_akis": -0.47,
+      "hafta": 2.92,
+      "ay": 0.76
+     },
+     {
+      "kod": "HealthTechnology",
+      "kadran": "Zayıflayan",
+      "rs": 2.21,
+      "ivme": -2.01,
+      "kayma": 0.31,
+      "net_akis": -0.43,
+      "hafta": 1.74,
+      "ay": -0.76
+     },
+     {
+      "kod": "ElectronicTechnology",
+      "kadran": "Toparlanan",
+      "rs": -3.91,
+      "ivme": 2.81,
+      "kayma": -3.95,
+      "net_akis": 0.79,
+      "hafta": 5.13,
+      "ay": -6.88
+     },
+     {
+      "kod": "DistributionServices",
+      "kadran": "Zayıflayan",
+      "rs": 4.9,
+      "ivme": -2.4,
+      "kayma": 0.11,
+      "net_akis": -0.27,
+      "hafta": 1.97,
+      "ay": 1.93
+     },
+     {
+      "kod": "ConsumerNon-Durables",
+      "kadran": "Zayıflayan",
+      "rs": 2.06,
+      "ivme": -3.56,
+      "kayma": 0.12,
+      "net_akis": -0.48,
+      "hafta": 0.15,
+      "ay": -0.91
+     },
+     {
+      "kod": "RetailTrade",
+      "kadran": "Zayıflayan",
+      "rs": 10.54,
+      "ivme": -3.58,
+      "kayma": 0.34,
+      "net_akis": 0.04,
+      "hafta": 2.1,
+      "ay": 7.57
+     },
+     {
+      "kod": "Communications",
+      "kadran": "Zayıflayan",
+      "rs": 4.57,
+      "ivme": -0.67,
+      "kayma": -0.26,
+      "net_akis": -0.77,
+      "hafta": 3.62,
+      "ay": 1.6
+     }
+    ],
+    "makro": [
+     {
+      "kod": "USDTRY",
+      "ad": "Dolar/TL",
+      "v": 50.86,
+      "gun": 0.09,
+      "hafta": 0.44,
+      "ay": 1.86,
+      "ay3": 5.36
+     },
+     {
+      "kod": "TR10Y",
+      "ad": "TR 10 yıllık faiz",
+      "v": 34.67,
+      "gun": 0,
+      "hafta": 2.82,
+      "ay": 4.97,
+      "ay3": 8.75
+     },
+     {
+      "kod": "XU100",
+      "ad": "BIST 100",
+      "v": 11174.64,
+      "gun": 0.31,
+      "hafta": 2.04,
+      "ay": 3.8,
+      "ay3": -20.64
+     },
+     {
+      "kod": "SPX",
+      "ad": "S&P 500",
+      "v": 7404.2,
+      "gun": 0.81,
+      "hafta": 3.23,
+      "ay": -2.97,
+      "ay3": -3.02
+     },
+     {
+      "kod": "US10Y",
+      "ad": "ABD 10 yıllık faiz",
+      "v": 5.06,
+      "gun": -0.2,
+      "hafta": 2.68,
+      "ay": 2.14,
+      "ay3": 6.0
+     },
+     {
+      "kod": "DXY",
+      "ad": "Dolar endeksi",
+      "v": 104.6,
+      "gun": -0.12,
+      "hafta": 0.71,
+      "ay": 2.58,
+      "ay3": 5.03
+     },
+     {
+      "kod": "GOLD",
+      "ad": "Altın",
+      "v": 3610.46,
+      "gun": 0.1,
+      "hafta": 1.55,
+      "ay": -6.81,
+      "ay3": -17.75
+     },
+     {
+      "kod": "VIX",
+      "ad": "VIX korku endeksi",
+      "v": 19.25,
+      "gun": -12.3,
+      "hafta": -27.41,
+      "ay": 4.45,
+      "ay3": 17.45
+     }
+    ]
    }
   ],
   "hipotez": "Para akışının yöneldiği ve ivmesi artan sektörler, önümüzdeki hafta endeksten iyi performans gösterir; para girişi ivmeden önce gelir.",
@@ -104816,7 +105385,7 @@
     "kod": "USDTRY",
     "ad": "Dolar/TL",
     "v": 50.86,
-    "gun": 0.09,
+    "gun": 0.08,
     "hafta": 0.44,
     "ay": 1.86,
     "ay3": 5.36
@@ -104833,11 +105402,11 @@
    {
     "kod": "XU100",
     "ad": "BIST 100",
-    "v": 11174.64,
-    "gun": 0.31,
-    "hafta": 2.04,
-    "ay": 3.8,
-    "ay3": -20.64
+    "v": 11129.42,
+    "gun": -0.1,
+    "hafta": 1.63,
+    "ay": 3.38,
+    "ay3": -20.96
    },
    {
     "kod": "SPX",
@@ -104851,38 +105420,38 @@
    {
     "kod": "US10Y",
     "ad": "ABD 10 yıllık faiz",
-    "v": 5.06,
-    "gun": -0.2,
-    "hafta": 2.68,
-    "ay": 2.14,
-    "ay3": 6.0
+    "v": 5.07,
+    "gun": 0.04,
+    "hafta": 2.92,
+    "ay": 2.38,
+    "ay3": 6.25
    },
    {
     "kod": "DXY",
     "ad": "Dolar endeksi",
-    "v": 104.6,
-    "gun": -0.12,
-    "hafta": 0.71,
-    "ay": 2.58,
-    "ay3": 5.03
+    "v": 104.74,
+    "gun": 0.01,
+    "hafta": 0.84,
+    "ay": 2.72,
+    "ay3": 5.17
    },
    {
     "kod": "GOLD",
     "ad": "Altın",
-    "v": 3610.46,
-    "gun": 0.1,
-    "hafta": 1.55,
-    "ay": -6.81,
-    "ay3": -17.75
+    "v": 3616.02,
+    "gun": 0.25,
+    "hafta": 1.71,
+    "ay": -6.67,
+    "ay3": -17.63
    },
    {
     "kod": "VIX",
     "ad": "VIX korku endeksi",
-    "v": 19.25,
-    "gun": -12.3,
-    "hafta": -27.41,
-    "ay": 4.45,
-    "ay3": 17.45
+    "v": 19.91,
+    "gun": 3.43,
+    "hafta": -29.3,
+    "ay": 4.51,
+    "ay3": 30.56
    }
   ],
   "projeksiyon": [
@@ -105799,13 +106368,13 @@
     "not": "sektör haftalık 3,83%, S-P 500 2,06% (20,11 kapanış -> 27,11 kapanış, piyasa değeri ağırlıklı, TradingView Perf,W)"
    }
   ],
-  "tarama": "02.12 10:21",
-  "veri": "TradingView · bulut · veri 02.12 10:21",
+  "tarama": "02.12 11:25",
+  "veri": "TradingView · bulut · veri 02.12 11:25",
   "yontem": "Sektör performansı piyasa değeri ağırlıklı. Göreli güç = sektörün 1 aylık getirisi − endeksin 1 aylık getirisi. İvme = haftalık göreli getiri − aylık göreli getirinin haftalık ortalaması. Para kayması = sektörün bugünkü işlem hacmi payı − 10 günlük ortalama payı (puan). Net akış = yükselen hisselerin hacmi − düşenlerin hacmi, toplam hacme oranla. Uyum = sektör yönünde hareket eden hisse oranı. Projeksiyon skoru = ivme, para kayması, net akış ve uyumun z-puanları toplamı. BIST'te sektörler BIST sektör endekslerine göre, ABD'de TradingView sektörlerine göre gruplandı; kıyas BIST Tüm ve S-P 500. Sonuçlandırma (13.11'den itibaren): haftalık getiri = önceki cuma kapanışından bu cuma kapanışına (TradingView change|1W, Yahoo ile çapraz kontrol), sektör üyeleri piyasa değeri ağırlıklı, kıyas BIST Tüm ve S-P 500. ABD projeksiyonları ABD kapanışı cuma 18:46'dan sonra olduğu için bir sonraki cuma görevinde sonuçlandırılır. Erken sinyal kuralı sıkı uygulanır: yalnızca Toparlanan kadranında ve kayması pozitif, ilk 3 ve son 3 dışındaki en yüksek skorlu sektör. Projeksiyon skoru ve ağırlıklar 21.11 kontrolünde de değişmedi (2 haftalık sonuç, 28 projeksiyon, %29 isabet; en az 4 hafta gerekli). Gözlem: net akış tek başına en işe yarar bileşen (+0,33), para kayması ters (-0,34); 4. haftada aynı kalırsa net akış ağırlığı 1'e çıkarılacak. Sonuçlandırma: haftalık getiri = TradingView Perf.W (cumartesi sabahı = önceki cuma kapanışı -> bu cuma kapanışı), sektör piyasa değeri ağırlıklı, kıyas BIST Tüm ve S-P 500; ABD de aynı cumartesi görevinde sonuçlanır. Önceki yöntem: yalnızca 1 haftalık sonuç vardı, kural değişmedi. 28.11 kontrolü (3. hafta, 42 projeksiyon, %29 isabet): kural değişmedi; ivme ve net akış bu hafta ters çalıştı, 4. haftada aynı kalırsa net akış ağırlığı artırma kararı yerine ivme ağırlığının düşürülmesi değerlendirilecek. Önceki yöntem: net akış ağırlığı 1'e çıkarılacaktı (21.11 gözlemi), bu hafta o gözlem desteklenmedi."
  },
  "lab_ozellik": {
   "model": {
-   "egitim": "02.12 10:20",
+   "egitim": "02.12 11:25",
    "ileri_test": {
     "gun": 60,
     "model_ilk10_tuttu": 0.625,
@@ -105819,7 +106388,7 @@
     "n": 283,
     "isabet": 0.481,
     "stop": 0.456,
-    "guncelleme": "02.12 10:20",
+    "guncelleme": "02.12 11:25",
     "not": "ileri_test: tarihsel 60 gün, +%5'e değme oranı (stop kuralı ve gap kaybı uygulanmaz). Canlı: gerçek saatlik stop, gap ve komisyonlu sonuç. İkisi aynı ölçü değildir; kararlar canlı sonuca göre verilir."
    }
   },
@@ -106729,16 +107298,16 @@
    "bulgular": []
   },
   "tur": {
-   "tur": 116,
-   "zaman": "02.12 10:20",
-   "at": "2026-12-02T10:20:52.018645+03:00",
+   "tur": 117,
+   "zaman": "02.12 11:25",
+   "at": "2026-12-02T11:25:06.809084+03:00",
    "sure_sn": 16,
    "grafik": {
-    "toplam": 60677,
+    "toplam": 61278,
     "bu_tur": 601
    },
    "ornek": 590434,
-   "ornek_yeni": 2,
+   "ornek_yeni": 0,
    "gun": 1130,
    "pencere": "2y",
    "taban": 0.286,
@@ -106756,10 +107325,10 @@
    ]
   },
   "birikim": {
-   "grafik": 60677,
+   "grafik": 61278,
    "ornek": 590434,
    "ozellik": 532,
-   "tur": 116,
+   "tur": 117,
    "son": "2026-11-30",
    "N": 590434,
    "H": 169118,
@@ -108068,7 +108637,7 @@
    }
   ],
   "ozet": {
-   "tarih": "02.12 10:20",
+   "tarih": "02.12 11:25",
    "toplam": 105201.07,
    "nakit": 105201.07,
    "acik_deger": 0,
@@ -126137,7 +126706,7 @@
     "Düşüş öncesi öne çıkan: hafta=≥+%10 · -%3 oranı %75 (taban %62, x1.21) · n=1003",
     "Düşüş öncesi öne çıkan: hafta=+%5/+%10 · -%3 oranı %73 (taban %62, x1.19) · n=666"
    ],
-   "guncelleme": "02.12 10:20",
+   "guncelleme": "02.12 11:24",
    "tablo": [
     {
      "ozellik": "sinyal=düşük hacimli kilitli tavan",
@@ -127218,7 +127787,7 @@
     "gozlem": 12500
    },
    "v2": {
-    "guncelleme": "02.12 10:20",
+    "guncelleme": "02.12 11:24",
     "gun": 10,
     "evren": "gün < %7, ciro ≥ 20 mn ₺",
     "taban": {
@@ -127751,75 +128320,75 @@
  },
  "kalite_kapisi": {
   "surum": "2026-12-02",
-  "evren": 43,
+  "evren": 112,
   "gunluk_n": 2,
   "kademe_yuzde": 1,
   "dogrulama": {
-   "hedef": 48.5,
-   "stop": 35.0,
-   "ev": 1.38,
+   "hedef": 51.5,
+   "stop": 33.2,
+   "ev": 1.58,
    "n": 666
   },
   "en_iyi": [
    [
     "BAHKM",
-    0.739
+    0.814
    ],
    [
-    "ALTNY",
-    0.611
-   ],
-   [
-    "AYDEM",
-    0.555
+    "PATEK",
+    0.561
    ],
    [
     "TEHOL",
-    0.541
+    0.536
    ],
    [
-    "CWENE",
-    0.508
+    "SAYAS",
+    0.533
    ],
    [
-    "ASTOR",
-    0.476
+    "BULGS",
+    0.522
    ],
    [
-    "TUPRS",
-    0.461
+    "CGCAM",
+    0.503
    ],
    [
-    "BRSAN",
-    0.46
+    "AYDEM",
+    0.498
    ],
    [
-    "GUBRF",
-    0.454
+    "TCKRC",
+    0.473
+   ],
+   [
+    "HUNER",
+    0.471
+   ],
+   [
+    "AKFIS",
+    0.445
+   ],
+   [
+    "AKHAN",
+    0.431
    ],
    [
     "TKFEN",
-    0.453
+    0.419
    ],
    [
-    "PETKM",
-    0.44
-   ],
-   [
-    "PGSUS",
-    0.418
-   ],
-   [
-    "TOASO",
+    "EUPWR",
     0.411
    ],
    [
-    "TAVHL",
-    0.404
+    "AYGAZ",
+    0.382
    ],
    [
-    "HEKTS",
-    0.399
+    "ATATP",
+    0.366
    ]
   ],
   "skor": {}
@@ -127838,10 +128407,10 @@
   "gerekli_sonuc": 30,
   "gerekli_isabet": 0.45,
   "en_cok_stop": 0.45,
-  "guncelleme": "02.12 10:20"
+  "guncelleme": "02.12 11:24"
  },
  "saglik": {
-  "zaman": "02.12 10:20",
+  "zaman": "02.12 11:24",
   "lab_puan_tarih": "2026-12-01",
   "lab_hisse": 91,
   "lab_agirlik": 0.05,
@@ -127849,7 +128418,7 @@
  },
  "hareket_lab": {
   "surum": "1.0",
-  "guncelleme": "02.12 10:21",
+  "guncelleme": "02.12 11:25",
   "gun_sayisi": 10,
   "gunler": [
    {
@@ -130287,13 +130856,6 @@
    "gun_sayisi": 10,
    "gunler": [
     {
-     "gun": "2026-11-17",
-     "yatay_n": 177,
-     "olay_n": 6,
-     "oran": 0.034,
-     "devam": false
-    },
-    {
      "gun": "2026-11-18",
      "yatay_n": 191,
      "olay_n": 5,
@@ -130355,9 +130917,89 @@
      "olay_n": 32,
      "oran": 0.155,
      "devam": false
+    },
+    {
+     "gun": "2026-12-02",
+     "yatay_n": 271,
+     "olay_n": 2,
+     "oran": 0.007,
+     "devam": true
     }
    ],
-   "bugun": null,
+   "bugun": {
+    "gun": "2026-12-02",
+    "devam": true,
+    "ilk": "10:17",
+    "son": "11:18",
+    "yatay_n": 271,
+    "olay_n": 2,
+    "liste": [
+     {
+      "gun": "2026-12-02",
+      "kod": "PRDGS",
+      "sektor": "Finance",
+      "sabah": 0,
+      "baslangic": "11:18",
+      "baslangic_ch": 8.03,
+      "zirve": 8.03,
+      "zirve_saat": "11:18",
+      "son": 8.03,
+      "son_saat": "11:18",
+      "rv_sabah": 0.12,
+      "rv_baslangic": 3.82,
+      "es_sektor_ort": 0.03,
+      "es_sektor_yukselen": 6,
+      "endeks_degisim": -0.26,
+      "fiyat_baslangic": 3.9,
+      "fiyat_zirve": 3.9,
+      "fiyat_son": 3.9,
+      "kategori": "hacim patlaması",
+      "haber": null,
+      "haber_saat": null,
+      "ozellik": [
+       "1 ay zirve=zirveye %5-15",
+       "RSI G=45-55",
+       "gün=-%1/+%1",
+       "hacim=<0,5x",
+       "hafta=0/+%5",
+       "puan=<3"
+      ],
+      "haber_kontrol": true
+     },
+     {
+      "gun": "2026-12-02",
+      "kod": "NETAS",
+      "sektor": "Technology Services",
+      "sabah": 0.7,
+      "baslangic": "11:18",
+      "baslangic_ch": 5.23,
+      "zirve": 5.23,
+      "zirve_saat": "11:18",
+      "son": 5.23,
+      "son_saat": "11:18",
+      "rv_sabah": 0.06,
+      "rv_baslangic": 1.05,
+      "es_sektor_ort": 0.2,
+      "es_sektor_yukselen": 4,
+      "endeks_degisim": -0.26,
+      "fiyat_baslangic": 47.88,
+      "fiyat_zirve": 47.88,
+      "fiyat_son": 47.88,
+      "kategori": "açıklanamayan",
+      "haber": null,
+      "haber_saat": null,
+      "ozellik": [
+       "1 ay zirve=zirveye >%15",
+       "RSI G=30-45",
+       "gün=-%1/+%1",
+       "hacim=<0,5x",
+       "hafta=-%5/0",
+       "puan=3-5"
+      ],
+      "haber_kontrol": true
+     }
+    ]
+   },
    "son_gun": {
     "gun": "2026-12-01",
     "devam": false,
@@ -131587,7 +132229,7 @@
   "min": 50,
   "taban": 20,
   "tavan": 100,
-  "guncelleme": "02.12 10:20",
+  "guncelleme": "02.12 11:24",
   "bantlar": {
    "20-50 mn": {
     "n": 2779,
@@ -132240,15 +132882,17 @@
     "radar_uygun": false,
     "radar_neden": "puan düşük (5,75)",
     "derinlik": "Derin",
-    "kontrol": null,
-    "kontrol_fiyat": null,
-    "degisim": null,
-    "max_degisim": null,
-    "min_degisim": null,
+    "kontrol": "02.12 11:18",
+    "kontrol_fiyat": 223.2,
+    "degisim": -0.0009,
+    "max_degisim": 0.0058,
+    "min_degisim": -0.0027,
     "hedef_tarih": null,
     "stop_tarih": null,
     "sonuc": "Bekliyor",
-    "hata": null
+    "hata": null,
+    "golge_kapanis_stop": "Bekliyor",
+    "stop_igne": null
    }
   ],
   "tanim": "Gölge deney: kalite kapısı modelinin evren içi ilk kademesi, radar puanı ve uygun filtresi olmadan. Seçime, kasaya ve öğrenme aşaması sayacına girmez; radar filtresinin değer katıp katmadığını ölçer.",
@@ -132279,7 +132923,7 @@
    },
    "bekleyen": 1,
    "kademe": "ilk %1 = 1 hisse",
-   "guncelleme": "02.12 10:20"
+   "guncelleme": "02.12 11:24"
   }
  },
  "buyuk_lab": {
