@@ -58,5 +58,11 @@
   "tarih": "01.12",
   "bulgu": "Özellik laboratuvarı: tur 22, 665 özellik ölçüldü, 9 tanesi kullanılıyor (hepsi kombinasyon), 598 testte, 30 elendi, 28 az örnek. En iyi yeni kombinasyon: genis_alim+atr_0.08_9+gun_0.05_0.095 (+%41,7 oranı, fark +18,4).",
   "degisiklik": "3 yeni özellik önerildi: sikisma_hacimli_cikis (+%28,9, fark +5,7, getiri farkı +0,19), endeks_dususunde_guclu (+%27,1, fark +3,8, getiri farkı -0,19), dipte_para_girisi (+%23,6, fark +0,3, getiri farkı -0,36)."
+ },
+ {
+  "no": 11,
+  "tarih": "02.12",
+  "bulgu": "Özellik laboratuvarı: tur 24, 686 özellik ölçüldü, 11 kullanılıyor (dünkü turda 9 idi; yeni ikisi: gun_0.05_0.095+fiyat_dusuk_rsi_yuksek ve guclu_yesil+fiyat_dusuk_rsi_yuksek kombinasyonları), bugün 4 hisse lab puanı aldı. En iyi yeni kombinasyon: gun_0.05_0.095+fiyat_dusuk_rsi_yuksek (+%5 oranı %36,9, getiri farkı +0,48).",
+  "degisiklik": "Yeni öneriler: nr7_hacimli_cikis (+%5 oranı %28,1, taban %23,2, getiri farkı +0,10, test); fiyat_dusuk_rsi_yuksek (oran %27,0, getiri farkı +0,02, test)."
  }
 ]

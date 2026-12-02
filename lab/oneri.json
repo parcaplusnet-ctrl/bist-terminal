@@ -376,5 +376,33 @@
    "ornek": 1859,
    "durum": "test"
   }
+ },
+ {
+  "id": "nr7_hacimli_cikis",
+  "aciklama": "Dün 7 günün en dar mumuydu (NR7), bugün hacim 1,3 katı ve +%2 yükseliş",
+  "kod": "ek(\"nr7_hacimli_cikis\", \"Dün 7 günün en dar mumuydu (NR7), bugün hacim 1,3 katı ve +%2 yükseliş\", lambda d: (d.nr7.shift(1) > 0) & (d.rv >= 1.3) & (d.ret1 >= 0.02))  # gostergeler: f[\"nr7\"] = ((h - l) <= (h - l).rolling(7).min()).astype(float)",
+  "tarih": "02.12",
+  "ilk_olcum": {
+   "oran": 0.2812,
+   "stop": 0.4394,
+   "fark": 0.0491,
+   "getiri_fark": 0.104,
+   "ornek": 7737,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "fiyat_dusuk_rsi_yuksek",
+  "aciklama": "10 günde -%5 düştü ama RSI 10 gün öncesinden yüksek ve 45 altı (pozitif uyumsuzluk)",
+  "kod": "ek(\"fiyat_dusuk_rsi_yuksek\", \"10 günde -%5 düştü ama RSI 10 gün öncesinden yüksek ve 45 altı (pozitif uyumsuzluk)\", lambda d: (d.ret10 <= -0.05) & (d.rsi > d.rsi.shift(10)) & (d.rsi < 45))",
+  "tarih": "02.12",
+  "ilk_olcum": {
+   "oran": 0.27,
+   "stop": 0.4481,
+   "fark": 0.0379,
+   "getiri_fark": 0.022,
+   "ornek": 11750,
+   "durum": "test"
+  }
  }
 ]
