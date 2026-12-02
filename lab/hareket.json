@@ -4887,7 +4887,7 @@
    ]
   }
  },
- "guncelleme": "02.12 15:22",
+ "guncelleme": "02.12 16:21",
  "gun_sayisi": 10,
  "nedenler": {
   "LYDHO": {
@@ -9758,6 +9758,102 @@
    {
     "ts": 1768834808,
     "baslik": "KAP: SKP  [T3B TLY TMPOL TMV ] TERA PORTFÖY YÖNETİMİ A.Ş.  Pay Alım Satım Bildirimi"
+   }
+  ],
+  "2026-12-02|DUNYH": [
+   {
+    "ts": 1795579178,
+    "baslik": "VBTS kapsamında SVGYO.E, DUNYH.E, LYDHO.E, ODINE.E ve KARCL.E payları seans başından 24 Aralık seans sonuna kadar açığa satışa ve kredili iş"
+   },
+   {
+    "ts": 1793373446,
+    "baslik": "DUNYH Dünya Holding solo bilanço 2026 9 aylık net zararı 1,410,636,363 TL (Önceki: 429,114,747 TL net kar)"
+   },
+   {
+    "ts": 1786414482,
+    "baslik": "DUNYH Dünya Holding solo bilanço 2026 6 aylık net zararı 124.404.685  TL (Önceki: 230.183.372 TL net kar)"
+   },
+   {
+    "ts": 1784001586,
+    "baslik": "VBTS kapsamında BIGTK.E, DUNYH.E ve IHAAS.E payları seans başından 13 Ağustos seans sonuna kadar açığa satışa ve kredili işlemlere konu edil"
+   },
+   {
+    "ts": 1777567446,
+    "baslik": "DUNYH Dünya Holding solo bilanço 2026 3 aylık net zararı 253,569,202 TL (Önceki: 215,754,136 TL net kar)"
+   },
+   {
+    "ts": 1772478367,
+    "baslik": "DUNYH Dünya Holding solo bilanço 2025 Yıllık net karı 794,702,088 TL (Önceki: 237,198,160 TL net kar)"
+   },
+   {
+    "ts": 1767793237,
+    "baslik": "KAP:   [DUNYH ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
+   },
+   {
+    "ts": 1767168438,
+    "baslik": "KAP:   [AKSUE ALGYO AVOD CEMZY DOKTA DUNYH ERCB GARFA GENTS HATSN ISKPL MOBTL MOGAN RAYSG SELVA TCKRC TGSAS VERUS YGGYO ] BORSA İSTANBUL A.Ş"
+   },
+   {
+    "ts": 1761883209,
+    "baslik": "DUNYH Dünya Holding solo bilanço 2025 9 aylık net karı 330,771,411 TL (Önceki: 4,469,987 TL net kar)"
+   },
+   {
+    "ts": 1760068785,
+    "baslik": "VBTS kapsamında DUNYH.E payları seans başından 7 Kasım seans sonuna kadar emir paketi tedbiri ile işlem görecek"
+   },
+   {
+    "ts": 1759291108,
+    "baslik": "BİST Alt Pazarı'nda işlem görmekte olan Dünya Holding'i mevcut \"SELGD\" işlem kodu bugünden geçerli olmak üzere \"DUNYH\" olarak değiştirilecek"
+   }
+  ],
+  "2026-12-02|SEGYO": [
+   {
+    "ts": 1795406416,
+    "baslik": "VBTS kapsamında OZATD.E, IEYHO.E, SEGYO.E, ALKLC.E ve TEHOL.E payları seans başından seans sonuna kadar açığa satışa ve kredili işlemlere ko"
+   },
+   {
+    "ts": 1793805515,
+    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2026 9 aylık net zararı 717,247,736 TL (Önceki: 527,023,276 TL net zarar)"
+   },
+   {
+    "ts": 1793805383,
+    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 9 aylık net zararı 696,467,212 TL (Önceki: 518,654,438 TL net zarar)"
+   },
+   {
+    "ts": 1785946512,
+    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2026 6 aylık net zararı 626,505,596 TL (Önceki: 369,041,477 TL net zarar)"
+   },
+   {
+    "ts": 1785946440,
+    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 6 aylık net zararı 607,242,248 TL (Önceki: 363,030,449 TL net zarar)"
+   },
+   {
+    "ts": 1778167109,
+    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2026 3 aylık net zararı 393,754,363 TL (Önceki: 214,689,002 TL net zarar)"
+   },
+   {
+    "ts": 1778167015,
+    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 3 aylık net zararı 389,538,263 TL (Önceki: 213,471,348 TL net zarar)"
+   },
+   {
+    "ts": 1774411120,
+    "baslik": "Şeker GYO: Şirketimizin Şeker Kule'de sahip olduğu 26 adet bağımsız bölüm üzerinde bulunan ipotekler kaldırılmıştır"
+   },
+   {
+    "ts": 1771521571,
+    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2025 Yıllık net zararı 1,274,228,342 TL (Önceki: 457,737,370 TL net zarar)"
+   },
+   {
+    "ts": 1771521423,
+    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı solo bilanço 2025 Yıllık net zararı 1,256,683,804 TL (Önceki: 457,537,482 TL net zarar)"
+   },
+   {
+    "ts": 1771387175,
+    "baslik": "VBTS kapsamında SEGYO.E payları seans başından 17 Mart seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1769782395,
+    "baslik": "KAP: SEGYO  [ ] ŞEKER GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.  Özel Durum Açıklaması (Genel)"
    }
   ]
  },
