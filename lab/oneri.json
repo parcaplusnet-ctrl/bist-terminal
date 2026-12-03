@@ -1,19 +1,5 @@
 [
  {
-  "id": "dip20_yakin_donus",
-  "aciklama": "Fiyat 20 günlük dibin %3 içinde ve RSI yukarı dönüyor",
-  "kod": "ek(\"dip20_yakin_donus\", \"Fiyat 20 günlük dibin %3 içinde ve RSI yukarı dönüyor\", lambda d: (d.dist_dip20 <= 0.03) & (d.rsi_d > 0))",
-  "tarih": "18.11",
-  "ilk_olcum": {
-   "oran": 0.1522,
-   "stop": 0.2645,
-   "fark": -0.0531,
-   "getiri_fark": 0.08,
-   "ornek": 13204,
-   "durum": "elendi"
-  }
- },
- {
   "id": "dusus_serisi_kirildi",
   "aciklama": "3 günlük düşüş serisi bugün yeşil kapanışla bitti",
   "kod": "ek(\"dusus_serisi_kirildi\", \"3 günlük düşüş serisi bugün yeşil kapanışla bitti\", lambda d: (d.seri_asagi.shift(1) >= 3) & (d.ret1 > 0))",
@@ -402,6 +388,34 @@
    "fark": 0.0379,
    "getiri_fark": 0.022,
    "ornek": 11750,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "satis_kurumasi",
+  "aciklama": "Gün -%3 ile 0 arası düştü ama hacim ortalamanın %70'inin altında (satış kuruması)",
+  "kod": "ek(\"satis_kurumasi\", \"Gün -%3 ile 0 arası düştü ama hacim ortalamanın %70'inin altında (satış kuruması)\", lambda d: (d.ret1 >= -0.03) & (d.ret1 < 0) & (d.rv < 0.7))",
+  "tarih": "03.12",
+  "ilk_olcum": {
+   "oran": 0.2032,
+   "stop": 0.3713,
+   "fark": -0.0287,
+   "getiri_fark": -0.08,
+   "ornek": 114650,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "dipte_hacimli_donus",
+  "aciklama": "Son 20 günde -%10 ve fazla düşmüş hisse, gün yükseğine yakın kapandı ve hacim 1,5 kat üstü",
+  "kod": "ek(\"dipte_hacimli_donus\", \"Son 20 günde -%10 ve fazla düşmüş hisse, gün yükseğine yakın kapandı ve hacim 1,5 kat üstü\", lambda d: (d.ret20 <= -0.10) & (d.clpos >= 0.8) & (d.rv >= 1.5))",
+  "tarih": "03.12",
+  "ilk_olcum": {
+   "oran": 0.3011,
+   "stop": 0.4932,
+   "fark": 0.0692,
+   "getiri_fark": 0.044,
+   "ornek": 1478,
    "durum": "test"
   }
  }

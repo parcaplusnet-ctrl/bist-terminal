@@ -64,5 +64,11 @@
   "tarih": "02.12",
   "bulgu": "Özellik laboratuvarı: tur 24, 686 özellik ölçüldü, 11 kullanılıyor (dünkü turda 9 idi; yeni ikisi: gun_0.05_0.095+fiyat_dusuk_rsi_yuksek ve guclu_yesil+fiyat_dusuk_rsi_yuksek kombinasyonları), bugün 4 hisse lab puanı aldı. En iyi yeni kombinasyon: gun_0.05_0.095+fiyat_dusuk_rsi_yuksek (+%5 oranı %36,9, getiri farkı +0,48).",
   "degisiklik": "Yeni öneriler: nr7_hacimli_cikis (+%5 oranı %28,1, taban %23,2, getiri farkı +0,10, test); fiyat_dusuk_rsi_yuksek (oran %27,0, getiri farkı +0,02, test)."
+ },
+ {
+  "no": 12,
+  "tarih": "03.12",
+  "bulgu": "Özellik laboratuvarı: tur 26, 704 özellik ölçüldü, 12 kullanılıyor (ilk turda 10 idi), bugün 1 hisse lab puanı aldı.",
+  "degisiklik": "Yeni öneriler: satis_kurumasi (+%5 oranı %20,3, taban %23,2, getiri farkı -0,08, test); dipte_hacimli_donus (+%5 oranı %30,1, fark +6,9 puan, getiri farkı +0,04, örnek 1478, test)."
  }
 ]
