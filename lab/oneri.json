@@ -1,33 +1,5 @@
 [
  {
-  "id": "dusus_serisi_kirildi",
-  "aciklama": "3 günlük düşüş serisi bugün yeşil kapanışla bitti",
-  "kod": "ek(\"dusus_serisi_kirildi\", \"3 günlük düşüş serisi bugün yeşil kapanışla bitti\", lambda d: (d.seri_asagi.shift(1) >= 3) & (d.ret1 > 0))",
-  "tarih": "18.11",
-  "ilk_olcum": {
-   "oran": 0.2097,
-   "stop": 0.3748,
-   "fark": 0.0044,
-   "getiri_fark": 0.037,
-   "ornek": 17546,
-   "durum": "test"
-  }
- },
- {
-  "id": "ic_mum_sikisma",
-  "aciklama": "İç mum (dünkü aralığın içinde kalan gün) ve Bollinger sıkışması",
-  "kod": "f[\"ic_mum\"] = ((h <= h.shift()) & (l >= l.shift())).astype(float)  # gostergeler; ek(\"ic_mum_sikisma\", \"İç mum (dünkü aralığın içinde kalan gün) ve Bollinger sıkışması\", lambda d: (d.ic_mum > 0) & (d.bbw_min120 > 0))",
-  "tarih": "18.11",
-  "ilk_olcum": {
-   "oran": 0.162,
-   "stop": 0.2183,
-   "fark": -0.0433,
-   "getiri_fark": 0.268,
-   "ornek": 1951,
-   "durum": "elendi"
-  }
- },
- {
   "id": "hacim_kurudu_patladi",
   "aciklama": "Dün hacim ortalamanın %60 altındaydı, bugün 1,5 katı ve üstü (sessizlikten sonra patlama)",
   "kod": "ek(\"hacim_kurudu_patladi\", \"Dün hacim ortalamanın %60 altındaydı, bugün 1,5 katı ve üstü (sessizlikten sonra patlama)\", lambda d: (d.rv.shift(1) < 0.6) & (d.rv >= 1.5))",
@@ -417,6 +389,34 @@
    "getiri_fark": 0.044,
    "ornek": 1478,
    "durum": "test"
+  }
+ },
+ {
+  "id": "hacimli_cekic_dipte",
+  "aciklama": "Son 20 günün dibine %5 içinde, hacim 1,5 kat ve üstü, uzun alt fitilli kapanış (dipte hacimli çekiç)",
+  "kod": "ek(\"hacimli_cekic_dipte\", \"Son 20 günün dibine %5 içinde, hacim 1,5 kat ve üstü, uzun alt fitilli kapanış (dipte hacimli çekiç)\", lambda d: (d.alt_fitil >= 0.5) & (d.dist_dip20 <= 0.05) & (d.rv >= 1.5))",
+  "tarih": "04.12",
+  "ilk_olcum": {
+   "oran": 0.2025,
+   "stop": 0.3118,
+   "fark": -0.0292,
+   "getiri_fark": 0.098,
+   "ornek": 1116,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "genis_satis_alt_fitil",
+  "aciklama": "Hisselerin %35'ten azının yükseldiği günde uzun alt fitilli kapanış (satış günü alıcı tepkisi)",
+  "kod": "ek(\"genis_satis_alt_fitil\", \"Hisselerin %35'ten azının yükseldiği günde uzun alt fitilli kapanış (satış günü alıcı tepkisi)\", lambda d: (d.genislik < 0.35) & (d.alt_fitil >= 0.5), kaynak=\"P\")",
+  "tarih": "04.12",
+  "ilk_olcum": {
+   "oran": 0.2016,
+   "stop": 0.4594,
+   "fark": -0.0301,
+   "getiri_fark": -0.349,
+   "ornek": 20824,
+   "durum": "elendi"
   }
  }
 ]

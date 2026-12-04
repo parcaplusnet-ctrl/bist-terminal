@@ -70,5 +70,11 @@
   "tarih": "03.12",
   "bulgu": "Özellik laboratuvarı: tur 26, 704 özellik ölçüldü, 12 kullanılıyor (ilk turda 10 idi), bugün 1 hisse lab puanı aldı.",
   "degisiklik": "Yeni öneriler: satis_kurumasi (+%5 oranı %20,3, taban %23,2, getiri farkı -0,08, test); dipte_hacimli_donus (+%5 oranı %30,1, fark +6,9 puan, getiri farkı +0,04, örnek 1478, test)."
+ },
+ {
+  "no": 13,
+  "tarih": "04.12",
+  "bulgu": "Özellik laboratuvarı: tur 28, 707 özellik ölçüldü, 12 kullanılıyor, 31 elendi, 36 az örnek; bugün 3 hisse lab puanı aldı. En iyi yeni kombinasyon: Fiyat > EMA20 > EMA50 > EMA200 + Hisselerin %75+ yükseldiği gün (+%5 oranı %31, taban %23).",
+  "degisiklik": "Yeni öneri: hacimli_cekic_dipte (fark -2,9 puan, ileri testte +3,3, 1116 örnek, durum test); genis_satis_alt_fitil (fark -3,0, getiri farkı -0,35, durum elendi)."
  }
 ]
