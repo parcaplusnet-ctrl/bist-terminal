@@ -541,7 +541,7 @@ def _kalite_kapisi(a, B, V):
             out[k] = round(_agac_tahmin(mj, rec), 3)
         except Exception as e: print("UYARI: kalite kapısı", k, e)
     dg = mj.get("dogrulama") or {}
-    V["kalite_kapisi"] = {"surum": mj.get("surum"), "evren": len(out), "gunluk_n": dg.get("gunluk_n"), "kademe_yuzde": dg.get("kademe_yuzde"), "dogrulama": (dg.get("top") or {}).get("3"),
+    V["kalite_kapisi"] = {"surum": mj.get("surum"), "evren": len(out), "gunluk_n": dg.get("gunluk_n"), "kademe_yuzde": dg.get("kademe_yuzde"), "dogrulama": (dg.get("top") or {}).get("3"), "olcu": mj.get("olcu", 1), "taban_ev": dg.get("taban_ev"), "test_gun": dg.get("gun"),
                           "en_iyi": sorted(out.items(), key=lambda kv: -kv[1])[:15]}
     iz = {p_["kod"] for p_ in (V.get("kasa") or {}).get("acik", [])} | {h["kod"] for h in V.get("history", []) if h.get("sonuc") == "Bekliyor"}
     V["kalite_kapisi"]["skor"] = {k: out[k] for k in iz if k in out}   # portföy ve takip hisselerinin güncel model skoru (kasa değiştirme kararı için)
@@ -641,14 +641,20 @@ def _golge(V, B, KK, MJ, BAN, tarih, bitis):
         if bn + len(yeni) >= GOLGE_GUN_MAX or len(acik) + len(yeni) >= GOLGE_ACIK_MAX: break
         s = tum[kod]
         if not s.get("stop") or not s.get("fiyat"): continue
-        yeni.append({"tarama": tarih, "kod": kod, "giris": s["fiyat"], "stop": s["stop"], "bitis": bitis, "model": sk, "radar_puan": s.get("puan"), "radar_uygun": bool(s.get("uygun")),
+        yeni.append({"tarama": tarih, "kod": kod, "giris": s["fiyat"], "stop": s["stop"], "bitis": bitis, "model": sk, "model_olcu": (MJ or {}).get("olcu", 1), "radar_puan": s.get("puan"), "radar_uygun": bool(s.get("uygun")),
                      "radar_neden": (s.get("sebep") or "")[:140], "derinlik": s.get("derinlik"), "kontrol": None, "kontrol_fiyat": None, "degisim": None, "max_degisim": None, "min_degisim": None,
                      "hedef_tarih": None, "stop_tarih": None, "sonuc": "Bekliyor", "hata": None})
     L.extend(yeni); G["kayitlar"] = L[-300:]
     bit = lambda X: [h for h in X if h.get("sonuc") in ("Başarılı", "Kâr korundu", "Stop", "Başarısız", "Erken kapandı") and h.get("degisim") is not None]
-    gb = bit(G["kayitlar"]); ana = bit([h for h in V.get("history", []) if h.get("model") is not None])
+    # 06.12: model canlı kuralla yeniden eğitildi (ölçü 2). Özet yalnızca GÜNCEL modelin kayıtlarını sayar; eski modelin kayıtları "eski_model" altında ayrı durur (iki modelin sonucu karışmasın).
+    olc = (MJ or {}).get("olcu", 1); ayni = lambda h: (h.get("model_olcu") or 1) == olc
+    gb_t = bit(G["kayitlar"]); ana_t = bit([h for h in V.get("history", []) if h.get("model") is not None])
+    gb = [h for h in gb_t if ayni(h)]; ana = [h for h in ana_t if ayni(h)]
     G["ozet"] = {"golge": _kk_istat(gb), "radar_filtreli": _kk_istat(ana), "radar_uygun": _kk_istat([h for h in gb if h.get("radar_uygun")]), "radar_uygun_degil": _kk_istat([h for h in gb if not h.get("radar_uygun")]),
-                 "bekleyen": sum(1 for r in G["kayitlar"] if r.get("sonuc") == "Bekliyor"), "kademe": f"ilk %{q} = {kesim} hisse", "guncelleme": tarih}
+                 "bekleyen": sum(1 for r in G["kayitlar"] if r.get("sonuc") == "Bekliyor"), "kademe": f"ilk %{q} = {kesim} hisse", "guncelleme": tarih, "model_olcu": olc}
+    if olc >= 2:
+        G["ozet"]["eski_model"] = {"golge": _kk_istat([h for h in gb_t if not ayni(h)]), "radar_filtreli": _kk_istat([h for h in ana_t if not ayni(h)])}
+        G["ozet"]["not"] = "Model 06.12'de canlı kuralla yeniden eğitildi; bu özet yalnızca yeni modelin kayıtlarını sayar. Eski model: gölge " + str(G["ozet"]["eski_model"]["golge"]["n"]) + " kayıt, gerçek seçim " + str(G["ozet"]["eski_model"]["radar_filtreli"]["n"]) + " kayıt (ayrı tutulur)."
     print(f"GÖLGE: model ilk %{q} ({kesim} hisse), yeni {[r['kod'] for r in yeni]}, bekleyen {G['ozet']['bekleyen']}, sonuçlanan {G['ozet']['golge']['n']} (gerçek seçim {G['ozet']['radar_filtreli']['n']})")
 
 def cmd_adaylar(a):
@@ -729,7 +735,7 @@ def cmd_adaylar(a):
         if s.get("sektor_lab"): p["sektor_lab"] = s["sektor_lab"]
         if s.get("hareket"): p["hareket"] = s["hareket"]; p["neden"] = "Hareket laboratuvarı kuralı eşleşti (" + ", ".join(s["hareket"]) + "). " + p["neden"]
         p["kap" if a.piyasa == "bist" else "haber"] = s["haber"]; picks.append(p)
-        hist.append({"trend_devam": bool(p.get("trend_devam")), "model": hist_model, "tarama": tarih, "kod": s["kod"], "giris": s["fiyat"], "stop": s["stop"], "bitis": bitis, "kontrol": None, "kontrol_fiyat": None, "degisim": None,
+        hist.append({"trend_devam": bool(p.get("trend_devam")), "model": hist_model, "model_olcu": ((MJ or {}).get("olcu", 1) if hist_model is not None else None), "tarama": tarih, "kod": s["kod"], "giris": s["fiyat"], "stop": s["stop"], "bitis": bitis, "kontrol": None, "kontrol_fiyat": None, "degisim": None,
                      "max_degisim": None, "min_degisim": None, "hedef_tarih": None, "stop_tarih": None, "sonuc": "Bekliyor", "hata": None, "lab_skor": (s.get("lab") or {}).get("skor", 0), "hareket": s.get("hareket") or [], "sektor_lab": s.get("sektor_lab"),
                      "likit_mn": s.get("likit_mn"), "kapasite_tl": s.get("kapasite_tl"), "derinlik": s.get("derinlik")})
     izl = [{"kod": s["kod"], "fiyat": s["fiyat"], "skor": s["puan"], "model": s.get("model"), "neden": (s.get("kk_neden") or "eşik üstü, ilk 10 dışında") + ": " + (", ".join(s["why"][:2]) or s["sebep"]) + (f"; {s['haber']}" if s["haber"] else "")} for s in izle]
@@ -773,6 +779,7 @@ def cmd_adaylar(a):
                 if KK:
                     Bf = json.load(open(a.girdi))
                     for s_ in Bf.get("tum", []): s_["ms"] = KK.get(s_["kod"])
+                    Bf["ms_surum"] = (MJ or {}).get("surum"); Bf["ms_olcu"] = (MJ or {}).get("olcu", 1)   # 06.12: hangi modelin skoru (canlı sınama eski ve yeni modeli ayırır)
                     json.dump(Bf, open(a.girdi, "w"), ensure_ascii=False)
                     print(f"MODEL SKORU ARŞİVE: {sum(1 for s_ in Bf.get('tum', []) if s_.get('ms') is not None)} hisse")
             except Exception as e: print("UYARI: model skoru arşive eklenemedi:", e)
@@ -848,7 +855,7 @@ def cmd_gozlem(a):
     pz = {k: oz.get(k) for k in ("yukselen", "hacim_ort", "uygun")}
     pz.update({"xu100": oz.get("xu100"), "piyasa": oz.get("piyasa")})
     an = (B.get("tarih") or "").split(" ")[-1] or n.strftime("%H:%M")
-    G["taramalar"] = [t for t in G["taramalar"] if t["saat"] != an] + [{"saat": an, "ts": int(n.timestamp()), "seans_ici": B.get("seans_ici"), "piyasa": pz, "rows": rows}]
+    G["taramalar"] = [t for t in G["taramalar"] if t["saat"] != an] + [{"saat": an, "ts": int(n.timestamp()), "seans_ici": B.get("seans_ici"), "piyasa": pz, "ms_surum": B.get("ms_surum"), "ms_olcu": B.get("ms_olcu"), "rows": rows}]
     json.dump(G, open(yol, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"GÖZLEM: {len(rows)} hisse → {yol} ({len(G['taramalar'])} tarama, {os.path.getsize(yol) // 1024} KB)")
 
@@ -1383,15 +1390,36 @@ def _oz_ozellikler(M, extra=(), canli=False, bas=None):
 # ---------------------------------------------------------------- Kalite kapısı (öğrenilmiş sıralama modeli, MOTOR.md §16)
 STOP_TAVAN = 0.025   # 17.11: %3 → %2,5 (ileri doğru test: sabit %2-2,5 stop, %3'e göre işlem başına ortalama getiriyi artırıyor; MOTOR.md §16). Veri destekledikçe adım adım daraltılır, alt sınır %1.
 
+_SERI = {}
+def _oz_seri(M):
+    """Hisse başına bir kez hesaplanan seriler (ATR, EMA20/50, RSI); _oz_vektor her bar için yeniden hesaplamasın diye id(M) ile önbelleklenir."""
+    k = id(M); v = _SERI.get(k)
+    if v and v[0] == len(M): return v[1]
+    n = len(M); C = [m[4] for m in M]; Hh = [m[2] for m in M]; L = [m[3] for m in M]
+    tr = [max(Hh[j] - L[j], abs(Hh[j] - C[j - 1]), abs(L[j] - C[j - 1])) if j else Hh[j] - L[j] for j in range(n)]
+    g = [max(C[j] - C[j - 1], 0) if j else 0 for j in range(n)]; z = [max(C[j - 1] - C[j], 0) if j else 0 for j in range(n)]
+    S = {"atr": _wilder(tr, 14), "e20": _ema(C, 20), "e50": _ema(C, 50), "ag": _wilder(g, 14), "az": _wilder(z, 14)}
+    if len(_SERI) > 2000: _SERI.clear()
+    _SERI[k] = (n, S); return S
+
 def _oz_vektor(M, F, gen, i=None):
-    """Günlük mum serisi M, bar i (varsayılan son bar), özellik bayrakları F ve piyasa genişliği → {özellik: sayı}. Eğitim (egit.py) ve canlı tarama aynı fonksiyonu kullanır."""
+    """Günlük mum serisi M, bar i (varsayılan son bar), özellik bayrakları F ve piyasa genişliği → {özellik: sayı}. Eğitim (egit.py) ve canlı tarama aynı fonksiyonu kullanır.
+    06.12: 14 sayısal özellik eklendi (r1g ... ustfit); eski model.json bunları adlarında taşımadığı için etkilenmez (yalnızca model["names"] okunur)."""
     n = len(M); i = n - 1 if i is None else i
     C = [m[4] for m in M]; O = [m[1] for m in M]; Hh = [m[2] for m in M]; L = [m[3] for m in M]; V = [m[5] for m in M]
-    av = sum(V[i - 20:i]) / 20
+    av = sum(V[i - 20:i]) / 20; nan = float("nan")
     rec = {k: float(bool(v)) for k, v in F.items() if k not in ("zayif_piyasa", "guclu_piyasa")}
-    rec.update(chg=C[i] / C[i - 1] - 1, rv=(V[i] / av) if av > 0 else float("nan"), gap=O[i] / C[i - 1] - 1,
+    rec.update(chg=C[i] / C[i - 1] - 1, rv=(V[i] / av) if av > 0 else nan, gap=O[i] / C[i - 1] - 1,
                pos=(C[i] - L[i]) / (Hh[i] - L[i]) if Hh[i] > L[i] else .5, r5=C[i] / C[i - 5] - 1, r20=C[i] / C[i - 20] - 1,
                zv=C[i] / max(Hh[max(0, i - 251):i + 1]) - 1, rg=(Hh[i] - L[i]) / C[i], lt=math.log(max(V[i] * C[i], 1)), genislik=gen)
+    try:
+        S = _oz_seri(M); v60 = sum(V[i - 59:i + 1]) / 60 if i >= 59 else 0
+        rec.update(r1g=C[i - 1] / C[i - 2] - 1, r2=C[i] / C[i - 2] - 1, r3=C[i] / C[i - 3] - 1, r10=C[i] / C[i - 10] - 1, r60=(C[i] / C[i - 60] - 1) if i >= 60 else nan,
+                   atrp=(S["atr"][i] / C[i]) if S["atr"][i] else nan, e20=C[i] / S["e20"][i] - 1, e50=C[i] / S["e50"][i] - 1,
+                   rsi=(100 - 100 / (1 + S["ag"][i] / S["az"][i])) if (S["ag"][i] is not None and S["az"][i]) else nan,
+                   vtr=(sum(V[i - 4:i + 1]) / 5 / v60) if v60 > 0 else nan, hh20=C[i] / max(Hh[i - 19:i + 1]) - 1, ll20=C[i] / min(L[i - 19:i + 1]) - 1,
+                   govde=(C[i] - O[i]) / C[i], ustfit=(Hh[i] - max(C[i], O[i])) / C[i])
+    except Exception: pass
     return rec
 
 def _agac_tahmin(model, rec):

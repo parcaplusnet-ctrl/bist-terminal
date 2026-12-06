@@ -359,7 +359,7 @@ tr.grp td{background:rgba(255,255,255,.035);color:var(--mut);font:600 11px "IBM 
     <div class="k"><small id="lcOL">Örnek</small><b id="lcO">—</b><em id="lcGun">—</em></div>
     <div class="k"><small>Ölçülen özellik</small><b id="lcF">—</b><em id="lcY">—</em></div>
     <div class="k"><small>Kullanılıyor</small><b id="lcK" class="up">—</b><em id="lcPu">—</em></div>
-    <div class="k"><small>Model ilk 10 · ileri test</small><b id="ozM10">—</b><em id="ozTab">—</em></div>
+    <div class="k"><small id="ozM10L">Model en iyi 3 · ileri test</small><b id="ozM10">—</b><em id="ozTab">—</em></div>
     <div class="k"><small>Laboratuvar turu</small><b id="lcT">—</b><em id="lcZ">—</em></div>
    </div>
    <p class="note" style="border-top:0" id="lcDurum">—</p>
@@ -445,13 +445,13 @@ tr.grp td{background:rgba(255,255,255,.035);color:var(--mut);font:600 11px "IBM 
     <p class="note" id="skN">—</p></div>
    <div id="l-mk" role="tabpanel" hidden><div class="sh"><h2>Model canlı sınama · tüm puanlanan hisseler, ileri test</h2><p id="mkTag">—</p></div>
     <div class="tw"><table id="mkT"></table></div>
-    <div class="sh" style="border-top:1px solid var(--line)"><h2>Günlük döküm</h2><p>her günün son taramasındaki skor, sonraki 2 işlem günü</p></div>
+    <div class="sh" style="border-top:1px solid var(--line)"><h2>Günlük döküm</h2><p>her günün son taramasındaki skor, sonraki 2 işlem günü, canlı kural</p></div>
     <div class="tw"><table id="mkG"></table></div>
     <p class="note" id="mkN">—</p></div>
    <div id="l-en" role="tabpanel" hidden><div class="sh"><h2>Endeks katmanları · BIST 30 / 50 / 100</h2><p id="bTag">—</p></div>
     <p class="note" style="border-top:0;border-bottom:1px solid var(--line)" id="bHip">—</p>
     <div class="tw"><table id="bRows"></table></div></div>
-   <div id="l-gd" role="tabpanel" hidden><div class="sh"><h2>Gölge deney · model ilk %1, radar filtresi olmadan</h2><p id="glgTag">—</p></div>
+   <div id="l-gd" role="tabpanel" hidden><div class="sh"><h2>Gölge deney · model ilk kademesi, radar filtresi olmadan</h2><p id="glgTag">—</p></div>
    <div class="kasa glg6">
     <div class="k"><small>Gölge · sonuçlanan</small><b id="glgN">—</b><em id="glgNd">—</em></div>
     <div class="k"><small>Gölge · isabet</small><b id="glgI">—</b><em id="glgId">—</em></div>
@@ -639,7 +639,7 @@ function glgSek(G){const sek=$("l-gd");if(!sek)return;if(!G||!G.ozet){txt($("glg
  txt($("glgN"),a.n||0);txt($("glgNd"),`${O.bekleyen||0} kayıt sonuç bekliyor`);txt($("glgI"),pc(a.isabet));txt($("glgId"),a.n?"ort. getiri "+f2(a.ort_getiri):"sonuçlanan kayıt yok");txt($("glgS"),pc(a.stop));txt($("glgSd"),"2 gün içinde stop oranı");
  txt($("glgN2"),b.n||0);txt($("glgN2d"),"kalite kapısı + radar filtresi");txt($("glgI2"),pc(b.isabet));txt($("glgI2d"),b.n?"ort. getiri "+f2(b.ort_getiri):"sonuçlanan kayıt yok");txt($("glgS2"),pc(b.stop));txt($("glgS2d"),"2 gün içinde stop oranı");
  const u=O.radar_uygun||{},d=O.radar_uygun_degil||{};
- txt($("glgNot"),`Gölge kayıtlar içinde radar uygun: ${u.n||0} sonuç (isabet ${pc(u.isabet)}, stop ${pc(u.stop)}); radar uygun değil: ${d.n||0} sonuç (isabet ${pc(d.isabet)}, stop ${pc(d.stop)}). ${G.tanim||""}`);
+ txt($("glgNot"),`${O.not?O.not+" ":""}Gölge kayıtlar içinde radar uygun: ${u.n||0} sonuç (isabet ${pc(u.isabet)}, stop ${pc(u.stop)}); radar uygun değil: ${d.n||0} sonuç (isabet ${pc(d.isabet)}, stop ${pc(d.stop)}). ${G.tanim||""}`);
  const T=$("glgT");T.textContent="";const mk=(r,tag,v,c)=>{const e=document.createElement(tag);e.textContent=v==null?"—":v;if(c)e.className=c;r.append(e)};
  const th=document.createElement("thead"),tr=document.createElement("tr");["Hisse","Seçim","Model","Radar puanı","Radar","Derinlik","Sonuç","Değişim"].forEach(h=>mk(tr,"th",h));th.append(tr);
  const tb=document.createElement("tbody"),L=(G.kayitlar||[]).slice().reverse().slice(0,20);
@@ -711,7 +711,11 @@ function hrkLab(H){const sek=$("hrkSek");if(!sek)return;if(!H){sek.hidden=true;r
  tbl("hrkS",["Sistem","Gözlem","Endekse göre ort.","Taban","+3 puan oranı","Taban","-3 puan oranı","Taban","Fark"],(H.sistemler||[]).map(s=>s.id==="secim"?[s.ad,s.n,"—","—",pc(s.yuk)+" tuttu","—",pc(s.dus)+" stop","—","—"]:[s.ad,s.n,{t:f2(s.ort_rel),c:cls(s.ort_rel)},f2(s.taban_ort),pc(s.yuk),pc(s.taban_yuk),pc(s.dus),pc(s.taban_dus),{t:f2(s.fark_ort),c:cls(s.fark_ort)}]));
  tbl("hrkT",["Örüntü","Yön","Durum","Örnek","Endekse göre","Fark","Z","Tutarlılık","İleri örnek","İleri fark"],(H.oruntular||[]).slice(0,30).map(x=>[x.aciklama,x.yon==="bonus"?"bonus":"eleme",{t:x.durum+(x.onayli?" · KULLANILIYOR":""),c:x.durum==="Onay bekliyor"?"up":""},x.n,{t:f2(x.ort_rel),c:cls(x.ort_rel)},{t:f2(x.fark_ort),c:cls(x.fark_ort)},x.z,pc(x.tutarlilik),x.n_ileri,x.ileri_fark_ort==null?"—":f2(x.ileri_fark_ort)]));
  const k=H.kurallar||{};txt($("hrkKural"),`Kapılar: yükselen ${k.yukselen}; düşen ${k.dusen}. Keşif örneği ${k.kesif_ornek}, z en az ${k.z}, endekse göre fark en az ${k.ort_fark} puan, günlerin en az %${Math.round((k.tutarlilik||0)*100)}'inde aynı yön; ardından ileri test (en az ${k.ileri_ornek} örnek, etki keşfin en az %${Math.round((k.ileri_etki||0)*100)}'i). En az ${k.min_gun} gün. İleri testi geçse bile seçime ancak sizin onayınızla girer. Bu laboratuvar bitmez: her tarama ve gece yeniden ölçer.`)}
-function ozLab(O){if(!O)return;const m=(O.model||{}).ileri_test||{};txt($("ozTag"),`eğitim ${(O.model||{}).egitim||"—"}`);txt($("ozM10"),P0(m.model_ilk10_tuttu));{const ck=(O.model||{}).canli_kiyas;txt($("ozTab"),`ilk 5 ${P0(m.model_ilk5_tuttu)} · taban ${P0(m.tum_hisseler_tuttu)}`+(ck?` · CANLI isabet ${P0(ck.isabet)} (stoplu, n=${ck.n})`:""));if(ck&&$("ozTab"))$("ozTab").title=ck.not;}
+function ozLab(O){if(!O)return;const m=(O.model||{}).ileri_test||{};txt($("ozTag"),`eğitim ${(O.model||{}).egitim||"—"}`);{const ck=(O.model||{}).canli_kiyas,KQ=(D&&D.kalite_kapisi)||{},dg=KQ.dogrulama||{},vg=v=>v==null?"—":(v>0?"+":"")+String(v).replace(".",",")+"%";
+  if(KQ.olcu>=2){txt($("ozM10L"),"Model en iyi 3 · işlem başına net");txt($("ozM10"),vg(dg.ev));$("ozM10").className=cls(dg.ev);
+   txt($("ozTab"),`hedef %${String(dg.hedef).replace(".",",")} · stop %${String(dg.stop).replace(".",",")} · taban ${vg(KQ.taban_ev)}`+(KQ.test_gun?` · ${KQ.test_gun} gün ileri test`:"")+(ck?` · CANLI isabet ${P0(ck.isabet)} (n=${ck.n})`:""));
+   $("ozTab").title="İleri doğru test, canlı kuralla: saatlik kapanış stopu %2,5, +%5 hedef, 2 işlem günü, komisyon dahil. Taban: aynı günlerde alınabilir tüm hisselerin ortalaması. "+(ck?ck.not||"":"")}
+  else{txt($("ozM10L"),"Model · eski ölçü");txt($("ozM10"),"—");txt($("ozTab"),"model canlı kuralla yeniden eğitiliyor"+(ck?` · CANLI isabet ${P0(ck.isabet)} (n=${ck.n})`:""))}}
  if(LC&&(LC.ozellikler||[]).length)return;const S={kullaniliyor:["Kullanılıyor","ok"],test:["Test","new"],elendi:["Elendi","bad"]};
  table($("ozT"),[["Özellik","l"],["Durum","l"],"+%5 oranı","Stop oranı","Fark (puan)","Örnek"],(O.ozellikler||[]).slice().sort((a,b)=>(b.fark??-9)-(a.fark??-9)).map(o=>r=>{cell(r,o.aciklama||o.ad,"l wrapt");const s=S[o.durum]||[o.durum,""];cell(r,el("span","ch "+s[1],s[0]),"l");cell(r,P0(o.oran),"num");cell(r,P0(o.stop),"num");cell(r,F0(o.fark),"num "+cls(o.fark));cell(r,o.ornek==null?"—":o.ornek.toLocaleString("tr-TR"),"num")}))}
 function labSec(){const O=(D&&D.lab_ozellik)||{},T=O.tur;let X=T?Object.assign({},T,{ozellikler:O.ozellikler}):null;
@@ -843,11 +847,11 @@ s2Yukle();setInterval(s2Yukle,600000);
 /* model canlı sınama (model_canli.json: motor/model_canli.py üretir, gece görevi yeniler) */
 let MC=null;
 function mkCiz(){if(!MC||!$("mkT"))return;const B=MC.bantlar||{},F=MC.en_iyi3_fark,I=MC.ic||{};
- txt($("mkTag"),`${MC.gun||0} gün sonuçlandı${MC.bekleyen?` · ${MC.bekleyen} gün bekliyor`:""} · ${MC.zaman||""}`);
+ txt($("mkTag"),`${MC.aktif?(MC.aktif==="eski"?"tablo: eski model · ":"tablo: yeni model · "):""}${MC.gun||0} gün sonuçlandı${MC.bekleyen?` · ${MC.bekleyen} gün bekliyor`:""} · ${MC.zaman||""}`);
  const O=["en iyi 1","en iyi 3","en iyi 5","en iyi 10","alt yarı","tümü"].filter(k=>B[k]);
- if(!O.length){table($("mkT"),[["Dilim","l"],"Gün","Örnek","Hedef %5","Stop %3","Ort. getiri"],[]);table($("mkG"),[["Gün","l"]],[]);txt($("mkN"),(MC.durum||"Henüz sonuçlanan gün yok.")+" Model skoru her taramada arşive yazılıyor; ilk sonuç skorun yazıldığı günden sonraki 2 işlem günü tamamlanınca gelir.");return}
- table($("mkT"),[["Model skoru dilimi","l"],"Gün","Örnek","Hedef %5","Stop %3","Ort. getiri"],O.map(k=>r=>{const b=B[k];cell(r,k,"l");cell(r,b.gun,"num");cell(r,b.n,"num");cell(r,pc(b.hedef),"num");cell(r,pc(b.stop),"num");cell(r,f2(b.ort),"num "+cls(b.ort))}));
- table($("mkG"),[["Gün","l"],"Puanlanan","En iyi 1","En iyi 3","Tümü","Sıra korelasyonu"],(MC.gunler||[]).slice().reverse().map(g=>r=>{cell(r,g.gun+" "+(g.saat||""),"l");cell(r,g.puanlanan,"num");if(g.durum!=="sonuçlandı"){const c=cell(r,g.durum,"l wrapt");c.colSpan=4;return}
+ if(!O.length){table($("mkT"),[["Dilim","l"],"Gün","Örnek","Hedef %5","Stop %2,5","Ort. getiri"],[]);table($("mkG"),[["Gün","l"]],[]);txt($("mkN"),(MC.durum||"Henüz sonuçlanan gün yok.")+" Model skoru her taramada arşive yazılıyor; ilk sonuç skorun yazıldığı günden sonraki 2 işlem günü tamamlanınca gelir.");return}
+ table($("mkT"),[[(MC.aktif==="eski"?"Eski model":"Yeni model")+" · skor dilimi","l"],"Gün","Örnek","Hedef %5","Stop %2,5","Ort. getiri"],O.map(k=>r=>{const b=B[k];cell(r,k,"l");cell(r,b.gun,"num");cell(r,b.n,"num");cell(r,pc(b.hedef),"num");cell(r,pc(b.stop),"num");cell(r,f2(b.ort),"num "+cls(b.ort))}));
+ table($("mkG"),[["Gün","l"],["Model","l"],"Puanlanan","En iyi 1","En iyi 3","Tümü","Sıra korelasyonu"],(MC.gunler||[]).slice().reverse().map(g=>r=>{cell(r,g.gun+" "+(g.saat||""),"l");cell(r,g.model||"eski","l");cell(r,g.puanlanan,"num");if(g.durum!=="sonuçlandı"){const c=cell(r,g.durum,"l wrapt");c.colSpan=4;return}
   cell(r,f2(g["en iyi 1"].ort),"num "+cls(g["en iyi 1"].ort));cell(r,f2(g["en iyi 3"].ort),"num "+cls(g["en iyi 3"].ort));cell(r,f2(g["tümü"].ort),"num "+cls(g["tümü"].ort));cell(r,f2(g.ic),"num "+cls(g.ic))}));
  txt($("mkN"),(MC.ozet?MC.ozet+". ":"")+(F&&F.t!=null?`En iyi 3 ile tümü arasındaki günlük fark t değeri ${num(F.t)} (2 üstü anlamlı). `:"")+(I.ort!=null?`Ortalama günlük sıra korelasyonu ${f2(I.ort)} (${I.gun} gün). `:"")+(MC.rejim&&Object.keys(MC.rejim).length?"Rejim bazında en iyi 3 eksi tümü (günlük ortalama getiri farkı): "+Object.entries(MC.rejim).map(([k,v])=>`${{dusus:"düşüş",yatay:"yatay",yukselis:"yükseliş"}[k]||k} ${f2(v.fark)} (${v.gun} gün)`).join(", ")+". ":"")+(MC.yontem||""))}
 function mkYukle(){fetch("model_canli.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){MC=j;try{mkCiz()}catch(e){console.error(e)}}}).catch(()=>{})}
