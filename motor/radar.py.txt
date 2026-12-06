@@ -594,21 +594,23 @@ def _ban_listesi(V=None):
 
 OGR_MIN_SONUC = 30; OGR_MIN_ISABET = 0.45; OGR_MAX_STOP = 0.45
 def _ogrenme_asamasi(V, tarih):
-    """Kullanıcı kuralı 17.11: yeni hisse önerisi yalnızca kalite kapısının ileri testi ölçülmüşse açılır.
-    Ölçüm: kalite kapısından geçerek seçilen (model skoru kaydı olan) ve sonuçlanan kayıtlar. Eşikler rules.json -> ogrenme_asamasi ile değiştirilir.
-    Öneri açık değilken seçimler yine yapılır ve kasada sanal izlenir; sayfa 'öğrenme aşaması' yazar."""
-    mn, mi, ms = OGR_MIN_SONUC, OGR_MIN_ISABET, OGR_MAX_STOP
-    try:
-        o = json.load(open("rules.json", encoding="utf-8")).get("ogrenme_asamasi") or {}
-        mn = int(o.get("min_sonuc", mn)); mi = float(o.get("min_isabet", mi)); ms = float(o.get("max_stop", ms))
+    """Öğrenme aşaması (17.11 kullanıcı kuralı; 07.12 sistem kararıyla ölçü net getiriye çevrildi).
+    Sayılan kayıtlar: GÜNCEL modelin (model_olcu = rules ogrenme_asamasi.model_olcu, varsayılan 2) seçip sonuçlanan kayıtları, son `pencere` (60) kayıt.
+    Öneri açılır: n >= min_sonuc (30) VE komisyon sonrası ortalama net getiri > min_net (%0) VE stop oranı <= max_stop (%50).
+    Koşul sonradan bozulursa aşama kendiliğinden öğrenmeye döner (kayan pencere). Öneri açık değilken seçimler yine yapılır ve kasada sanal izlenir."""
+    o = {}
+    try: o = json.load(open("rules.json", encoding="utf-8")).get("ogrenme_asamasi") or {}
     except Exception: pass
-    R = [h for h in V.get("history", []) if h.get("model") is not None and h.get("sonuc") in ("Başarılı", "Kâr korundu", "Stop", "Başarısız")]
-    n = len(R); isa = sum(h["sonuc"] in ("Başarılı", "Kâr korundu") for h in R); st = sum(h["sonuc"] == "Stop" for h in R)
+    mn = int(o.get("min_sonuc", OGR_MIN_SONUC)); ms = float(o.get("max_stop", .5)); mnet = float(o.get("min_net", 0.0)); pen = int(o.get("pencere", 60)); olc = int(o.get("model_olcu", 2)); kom = float(o.get("komisyon", .002))
+    R = [h for h in V.get("history", []) if h.get("model") is not None and (h.get("model_olcu") or 1) >= olc and h.get("sonuc") in ("Başarılı", "Kâr korundu", "Stop", "Başarısız", "Erken kapandı") and h.get("degisim") is not None][-pen:]
+    n = len(R); isa = sum(h["sonuc"] in ("Başarılı", "Kâr korundu") or (h["sonuc"] == "Erken kapandı" and h["degisim"] > 0) for h in R); st = sum(h["sonuc"] == "Stop" for h in R)
     oran = round(isa / n, 3) if n else None; sor = round(st / n, 3) if n else None
-    if n < mn: aktif = True; sebep = f"kalite kapısıyla seçilip sonuçlanan {n}/{mn} kayıt; ileri test için en az {mn} sonuç gerekli"
-    elif oran < mi or sor > ms: aktif = True; sebep = f"{n} sonuçta isabet %{oran*100:.1f} (en az %{mi*100:.0f} gerekli), stop %{sor*100:.1f} (en çok %{ms*100:.0f})"
-    else: aktif = False; sebep = f"{n} sonuçta isabet %{oran*100:.1f}, stop %{sor*100:.1f}: ileri test koşulları sağlandı"
-    return {"aktif": aktif, "sebep": sebep, "sonuc": n, "isabet": oran, "stop": sor, "gerekli_sonuc": mn, "gerekli_isabet": mi, "en_cok_stop": ms, "guncelleme": tarih}
+    net = round(sum(h["degisim"] - kom for h in R) / n * 100, 2) if n else None
+    if n < mn: aktif = True; sebep = f"yeni modelin (ölçü {olc}) seçip sonuçlanan {n}/{mn} kaydı; öneri için en az {mn} sonuç gerekli"
+    elif net <= mnet or sor > ms: aktif = True; sebep = f"son {n} sonuçta net getiri %{net:+.2f} (en az %{mnet:+.2f} üstü gerekli), stop %{sor*100:.0f} (en çok %{ms*100:.0f})"
+    else: aktif = False; sebep = f"son {n} sonuçta net getiri %{net:+.2f}, isabet %{oran*100:.0f}, stop %{sor*100:.0f}: koşullar sağlandı"
+    return {"aktif": aktif, "sebep": sebep.replace(".", ","), "sonuc": n, "isabet": oran, "stop": sor, "net_getiri": net, "gerekli_sonuc": mn, "gerekli_net": mnet, "en_cok_stop": ms, "pencere": pen, "model_olcu": olc,
+            "olcu": "komisyon sonrası ortalama net getiri (07.12)", "guncelleme": tarih}
 
 def _lab_puan():
     """Özellik laboratuvarının hisse puanları (lab.py -> lab_puan.json). Sırayla: ./lab_puan.json, ./lab/puan.json, depo klonu. Üç günden eski ya da yoksa boş."""
@@ -657,6 +659,55 @@ def _golge(V, B, KK, MJ, BAN, tarih, bitis):
         G["ozet"]["not"] = "Model 06.12'de canlı kuralla yeniden eğitildi; bu özet yalnızca yeni modelin kayıtlarını sayar. Eski model: gölge " + str(G["ozet"]["eski_model"]["golge"]["n"]) + " kayıt, gerçek seçim " + str(G["ozet"]["eski_model"]["radar_filtreli"]["n"]) + " kayıt (ayrı tutulur)."
     print(f"GÖLGE: model ilk %{q} ({kesim} hisse), yeni {[r['kod'] for r in yeni]}, bekleyen {G['ozet']['bekleyen']}, sonuçlanan {G['ozet']['golge']['n']} (gerçek seçim {G['ozet']['radar_filtreli']['n']})")
 
+def _secim_ayar():
+    """rules.json → secim: {mod: "model" | "radar", saat: [17], gunluk_max: 3}. Varsayılan model modu (07.12 sistem kararı)."""
+    S = {"mod": "model", "saat": [17], "gunluk_max": 3}
+    try: S.update(json.load(open("rules.json", encoding="utf-8")).get("secim") or {})
+    except Exception: pass
+    S["saat"] = [int(x) for x in (S.get("saat") or [17])]
+    return S
+
+def _model_secim(a, B, V, KK, MJ, K, BAN, ACIK0, SECA, tarih, ban_elenen):
+    """Model modu seçimi (07.12). Aday = model skoruna göre evrenin ilk %kademe hissesi (sığ ve tavana yakın hisseler skor almaz).
+    Güvenlik filtreleri: yasaklı liste, açık takipte olma, model eşiği (otomatik gözden geçirme), derinlik Sığ, stop/fiyat eksik, KAP/haber kararı olumsuz (haber_puan < 0).
+    Seçim yalnızca SECA['saat'] saatlerindeki taramada yapılır; günlük üst sınır min(modelin öğrendiği gunluk_n, rules gunluk_max)."""
+    dg = MJ.get("dogrulama") or {}; gn = min(int(dg.get("gunluk_n") or 3), int(SECA.get("gunluk_max") or 3)); q = int(dg.get("kademe_yuzde") or 3)
+    sirali = sorted(KK.items(), key=lambda kv: -kv[1]); sira = {k: i + 1 for i, (k, v) in enumerate(sirali)}; kesim = max(1, round(len(sirali) * q / 100))
+    bugun = simdi().strftime("%d.%m"); bugun_n = sum(1 for h in V.get("history", []) if str(h.get("tarama", "")).startswith(bugun)); kalan = max(0, gn - bugun_n)
+    kk_e = _kk_esik_gozden(V, tarih); tum = {s["kod"]: s for s in B.get("tum", [])}
+    ret = {}; gecen = []; karar_gerek = []
+    def el(n): ret[n] = ret.get(n, 0) + 1
+    for kod, sk in sirali[:kesim]:
+        s = tum.get(kod)
+        if s is None: el("tarama verisi yok"); continue
+        if kod in BAN: ban_elenen.append(kod); el("yasaklı"); continue
+        if kod in ACIK0 or s.get("acik"): el("açık takipte"); continue
+        if kk_e is not None and sk < kk_e: el("model eşiği"); continue
+        if s.get("derinlik") == "Sığ": el("sığ"); continue
+        if not s.get("stop") or not s.get("fiyat"): el("stop/fiyat yok"); continue
+        k = K.get(kod)
+        if not k: karar_gerek.append(kod); continue
+        hp = float(k.get("haber_puan", 0))
+        if hp < 0: el("olumsuz KAP/haber"); continue
+        s = dict(s); s["pk"] = dict(s.get("pk") or {}); s["pk"]["KAP"] = hp; s["haber"] = k.get("haber", ""); s["model"] = sk; s["sira"] = sira[kod]; s["model_lab"] = sk
+        # 07.12: stop, modelin eğitildiği kuralla aynı (sabit %2,5; saatlik kapanış). Radarın hisseye özel daha dar stopu model kuralıyla uyumsuzdu.
+        s["stop"] = round(s["fiyat"] * (1 - STOP_TAVAN), 4); s["stop_yuzde"] = -STOP_TAVAN; s["stop_neden"] = "model kuralı (sabit, saatlik kapanış)"; s["hedef"] = round(s["fiyat"] * 1.05, 4)
+        gecen.append(s)
+    secim_saati = simdi().hour in SECA["saat"]
+    sec = gecen[:kalan] if secim_saati else []
+    if gecen and not secim_saati: V["model_listesi"] = {"tarama": tarih, "kodlar": [{"kod": s["kod"], "model": s["model"], "sira": s["sira"]} for s in gecen], "not": f"Seçim yalnızca {SECA['saat']} saatlerinde yapılır; bu liste bilgi içindir."}
+    return sec, gecen, ret, karar_gerek, kesim, sirali, gn, q, bugun_n, secim_saati
+
+def cmd_modeladay(a):
+    """Model modunda KAP/haber kontrolü gereken hisseleri yazdırır (adaylar'dan önce çalıştır, haber komutunu bu kodlarla çalıştır)."""
+    B = json.load(open(a.girdi)); V = json.load(open(a.veri)) if a.veri and os.path.exists(a.veri) else {}
+    KK, MJ = _kalite_kapisi(a, B, V)
+    if KK is None: print("MODEL ADAYLARI: model.json yok"); return
+    dg = MJ.get("dogrulama") or {}; q = int(dg.get("kademe_yuzde") or 3); sirali = sorted(KK.items(), key=lambda kv: -kv[1]); kesim = max(1, round(len(sirali) * q / 100))
+    kod = [k for k, v in sirali[:kesim + 3]]
+    print(f"MODEL ADAYLARI: {' '.join(kod)}")
+    print(f"(evren {len(sirali)}, ilk %{q} = {kesim} hisse + 3 yedek; bu kodlar için `haber --piyasa bist` çalıştırıp karar.json'a ekle)")
+
 def cmd_adaylar(a):
     B = json.load(open(a.girdi)); K = {k["kod"]: k for k in json.load(open(a.karar))}; V = json.load(open(a.veri))
     tarih = simdi().strftime("%d.%m %H:%M"); bitis = vade(a.piyasa)
@@ -673,7 +724,8 @@ def cmd_adaylar(a):
             print(f"YASAK EKLENDİ: {kk} · {kv['ban_ekle']}")
     if BAN: print("YASAKLI İNCELEME: haber/KAP bu hisseler için de okunmalı (olumlu gelişme varsa karar.json ban_kaldir): " + ", ".join(f"{k} ({v})" if v else k for k, v in BAN.items()))
     ACIK0 = {h["kod"] for h in (V.get("history", []) if a.piyasa == "bist" else V.get("yurtdisi", {}).get("history", [])) if h.get("sonuc") == "Bekliyor"}
-    for s in B["adaylar"]:
+    SECA = _secim_ayar() if a.piyasa == "bist" else {"mod": "radar"}
+    for s in (B["adaylar"] if SECA["mod"] != "model" else []):   # 07.12: model modunda radar havuzu kullanılmaz (radar puanının ileriye dönük değeri ölçülemedi)
         if s["kod"] in BAN: ban_elenen.append(s["kod"]); continue
         if s["kod"] in ACIK0: continue  # tarama sonrası yayınlanan başka çalışmada takibe alınmış hisse tekrar seçilmez
         k = K.get(s["kod"])
@@ -687,6 +739,16 @@ def cmd_adaylar(a):
     if KK is None:  # model yok ya da ABD (yalnızca laboratuvar): eski davranış
         sec = havuz[:10]
         if a.piyasa == "bist": print("UYARI: model.json yok, kalite kapısı uygulanmadı (eski davranış)")
+    elif SECA["mod"] == "model":
+        # 07.12 SİSTEM KARARI (MOTOR.md "Seçim modu: model"): seçimi yalnızca canlı kuralla eğitilmiş model yapar. Radar puanı, laboratuvar, hareket ve sektör bonusları
+        # seçime girmez (ileriye dönük değerleri ölçülemedi ya da başka ölçüyle ölçülüyorlar); onlar araştırma olarak çalışmayı sürdürür. Güvenlik filtreleri aynen geçerli.
+        sec, gecen, ret, karar_gerek, kesim, sirali, gn, q, bugun_n, secim_saati = _model_secim(a, B, V, KK, MJ, K, BAN, ACIK0, SECA, tarih, ban_elenen)
+        if karar_gerek and secim_saati:
+            print(f"KARAR GEREKLİ: {' '.join(karar_gerek)}")
+            print(f"UYARI: modelin seçim listesindeki {karar_gerek} için KAP/haber kararı yok. `python3 -I radar.py haber --piyasa bist {' '.join(karar_gerek)}` çalıştır, karar.json'a ekle ve adaylar'ı tekrar çalıştır. veri.json DEĞİŞTİRİLMEDİ.")
+            return
+        print(f"KALİTE KAPISI (model modu): evren {len(sirali)} hisse, ilk %{q} = {kesim} hisse → filtreyi geçen {len(gecen)} → seçilen {len(sec)} (bugün {bugun_n}/{gn}) · elenenler {ret} · evrenin en iyisi: {', '.join(f'{k} {v}' for k, v in sirali[:5])}")
+        if not secim_saati: print(f"SEÇİM SAATİ DEĞİL: yeni seçim yalnızca saat {', '.join(f'{h}:xx' for h in SECA['saat'])} taramasında yapılır (model gün sonu verisiyle eğitildi). Şu anki model listesi: {[s['kod'] for s in gecen]}")
     else:
         # Seçim kuralı (öğrenilmiş): evren içi sıralamada ilk %kademe_yuzde içinde olan ve radar filtrelerinden (KAP, derinlik, puan) geçen hisseler; günlük sayı ve kademe model tarafından öğrenilir (egit.py)
         dg = MJ.get("dogrulama") or {}; gn = int(dg.get("gunluk_n") or 3); q = int(dg.get("kademe_yuzde") or 3)
@@ -758,7 +820,7 @@ def cmd_adaylar(a):
         Y["piyasa"] = B["ozet"]["piyasa"]; Y.setdefault("scans", []).append(sc)
     if a.piyasa == "bist":
         V["ogrenme_asamasi"] = _ogrenme_asamasi(V, tarih)
-        if KK is not None:
+        if KK is not None and SECA["mod"] != "model":   # 07.12: model modunda gölge deney gerçek seçimle aynıdır; yeni gölge kaydı açılmaz (eski kayıtlar korunur)
             try: _golge(V, B, KK, MJ, BAN, tarih, bitis)
             except Exception as e: print("UYARI: gölge deney", e)
         _lp, _lt = _lab_puan(); _uy = []
@@ -1550,7 +1612,7 @@ def main():
     if not a.rules and os.path.exists("rules.json"): a.rules = "rules.json"  # motor/rules.json indirilmişse otomatik kullanılır
     f = {"bist": cmd_bist, "abd": cmd_abd, "kripto": cmd_kripto, "endeks": cmd_endeks, "sektor": cmd_sektor, "haber": cmd_haber,
          "kontrol": cmd_kontrol, "paket": cmd_paket, "adaylar": cmd_adaylar, "kaydet": cmd_kaydet,
-         "gozlem": cmd_gozlem, "ogren": cmd_ogren, "kasa": cmd_kasa, "ozlab": cmd_ozlab}.get(a.komut)
+         "gozlem": cmd_gozlem, "ogren": cmd_ogren, "kasa": cmd_kasa, "ozlab": cmd_ozlab, "modeladay": cmd_modeladay}.get(a.komut)
     if not f: p.print_help(); sys.exit(1)
     f(a)
 

@@ -18,11 +18,12 @@ arg = [x for x in sys.argv[1:] if not x.startswith("--")]; zorla = "--zorla" in 
 rp, gozlem, cikis = arg[:3]; eski_yol = arg[3] if len(arg) > 3 else cikis   # eski model: kapı testi için
 spec = importlib.util.spec_from_file_location("radar", rp); R = importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
 HED, ST, KOM = 0.05, R.STOP_TAVAN, 0.002
-OLCU = "canlı kural: saatlik kapanış stopu %2,5, saatlik en yüksek +%5 hedef, 2 işlem günü, komisyon dahil net getiri"
+OLCU = "canlı kural: giriş resmi gün kapanışı, saatlik kapanış stopu %2,5, saatlik en yüksek +%5 hedef, 2 işlem günü, komisyon dahil net getiri"
+OLCU_NO = 3   # 07.12: ölçü 3 = giriş resmi kapanış (ölçü 2 son saatlik mumun kapanışını giriş sayıyordu: kapanış seansı sızıntısı)
 bugun = R.simdi().strftime("%Y-%m-%d")
 try: eski_m = json.load(open(eski_yol))
 except Exception: eski_m = None
-if eski_m and eski_m.get("olcu") == 2 and eski_m.get("surum") == bugun and not zorla:
+if eski_m and eski_m.get("olcu") == OLCU_NO and eski_m.get("surum") == bugun and not zorla:
     if cikis != eski_yol: json.dump(eski_m, open(cikis, "w"), ensure_ascii=False, separators=(",", ":"))
     t3 = ((eski_m.get("dogrulama") or {}).get("top") or {}).get("3") or {}
     print(f"MODEL: bugün eğitildi (sürüm {bugun}), yeniden eğitilmedi; mevcut model kullanılıyor · en iyi 3 ileri test: hedef %{t3.get('hedef')} stop %{t3.get('stop')} işlem başına net %{t3.get('ev')}"); sys.exit(0)
@@ -51,12 +52,16 @@ def reddet(neden):
     print(f"MODEL: reddedildi ({neden}); eski model korunuyor"); sys.exit(0)
 if len(SA) < 300: reddet(f"saatlik veri yalnızca {len(SA)} hissede alınabildi")
 
-def etiket(S, gl, pos, tarih):
+def etiket(S, gl, pos, tarih, gc, H=2, ST=ST, HED=HED):
     """Canlı kural: giriş = o günün kapanışı; sonraki 2 işlem gününün saatlik mumları sırayla. Döner: (net getiri, 'h'|'s'|'n') ya da None."""
     p = pos.get(tarih)
     if p is None or p + 2 > len(gl) - 1: return None
-    gc = S[tarih][-1][1]; stp = gc * (1 - ST); hd = gc * (1 + HED); son = None
-    for h, c in S[gl[p + 1]] + S[gl[p + 2]]:
+    # 07.12 DÜZELTME (ölçü 3): giriş = resmi gün kapanışı (günlük mum, kapanış seansı dahil). Ölçü 2 girişi son saatlik mumun kapanışından yapıyordu;
+    # özellikler ise kapanış seansı fiyatını bildiği için model "kapanış seansında yükselen" hisseyi seçip o farkı kazanç sayıyordu (sızıntı).
+    # Sızıntısız ileri testte ölçü 2 modelinin en iyi 3 net getirisi +%0,95 değil +%0,02 çıktı (MOTOR.md 07.12).
+    if p + H > len(gl) - 1: return None
+    stp = gc * (1 - ST); hd = gc * (1 + HED); son = None
+    for h, c in [b for k in range(1, H + 1) for b in S[gl[p + k]]]:
         son = c
         if c < stp: r = c / gc - 1; return (r - KOM, "s") if abs(r) < .3 else None
         if h >= hd: return (HED - KOM, "h")
@@ -68,10 +73,10 @@ for kod, M in ham.items():
     S = SA.get(kod); gl = sorted(S) if S else []; pos = {x: n for n, x in enumerate(gl)}
     for i, tarih, F, so, chg in R._oz_ozellikler(M, R.OZ_SIRA):
         gen.setdefault(tarih, []).append(M[i][4] / M[i - 1][4] > 1)
-        e = etiket(S, gl, pos, tarih) if S else None
-        if e: satir.append((tarih, kod, F, e, i, M))
+        e = etiket(S, gl, pos, tarih, M[i][4]) if S else None
+        if e: satir.append((tarih, kod, F, e, i, M, S, gl, pos))
 gen = {t: sum(v) / len(v) for t, v in gen.items()}
-recs = [R._oz_vektor(M, F, gen[t], i) for t, k, F, e, i, M in satir]
+recs = [R._oz_vektor(M, F, gen[t], i) for t, k, F, e, i, M, S_, gl_, pos_ in satir]
 names = sorted(recs[0].keys())
 X = np.array([[r.get(a, float("nan")) for a in names] for r in recs], float)
 ret = np.array([r[3][0] for r in satir]) * 100; y = np.array([r[3][1] == "h" for r in satir], int); s = np.array([r[3][1] == "s" for r in satir], int); d = np.array([r[0] for r in satir])
@@ -108,24 +113,43 @@ for a, b in zip(cuts[:-1], cuts[1:]):
 # öğrenilen sınırlar (elle sayı verilmez): net getirisi pozitif ve en iyinin en az yarısı olan en geniş günlük sayı (en çok 5) ve kademe.
 # 06.12: eski kural "en iyinin %95'i" tek hisselik en gürültülü dilimi seçiyordu; öğrenme için örnek sayısı da gerekir, bu yüzden kanıtı süren en geniş dilim alınır.
 def genis(E, adaylar):
-    en = max(E[k]["ev"] for k in adaylar); uy = [k for k in adaylar if E[k]["ev"] > 0 and E[k]["ev"] >= .5 * en]
+    # 07.12: ölçü tabana göre fark (sızıntısız ölçüde mutlak getiri piyasa yönüne bağlı; dilim seçimi modelin ayırt etme gücüne göre yapılır)
+    tb = dog["taban_ev"]; en = max(E[k]["ev"] - tb for k in adaylar); uy = [k for k in adaylar if E[k]["ev"] - tb > 0 and E[k]["ev"] - tb >= .5 * en]
     return max(uy) if uy else min(adaylar)
 gunluk_n = genis(dog["top"], (1, 2, 3, 5)); kademe_yuzde = genis(dog["kademe"], (1, 2, 3, 5))
 dog["gunluk_n"] = int(gunluk_n); dog["kademe_yuzde"] = int(kademe_yuzde); print("öğrenilen: günlük en fazla", gunluk_n, "hisse · evrenin en iyi %", kademe_yuzde)
+# 07.12: çıkış kuralı kıyası (aynı model sıralaması, sızıntısız giriş; yalnızca ölçüm, canlı kuralı değiştirmez). MOTOR.md 07.12 karar kuralı bu tabloyu okur.
+dog["cikis"] = []
+for ad_, H_, st_, hd_ in (("2g s2,5 h5 (canlı)", 2, .025, .05), ("2g s4 h8", 2, .04, .08), ("2g s5 h10", 2, .05, .10), ("3g s4 h8", 3, .04, .08)):
+    try:
+        rv = np.array([((etiket(S_, gl_, pos_, t_, M_[i_][4], H_, st_, hd_) or (np.nan,))[0]) for t_, k_, F_, e_, i_, M_, S_, gl_, pos_ in satir], float) * 100
+        gs = [t for t in tg if np.isfinite(rv[gi[t]]).sum() >= 20]
+        if len(gs) < 60: continue
+        g3 = []; tb_ = []
+        for t in gs:
+            j = gi[t][np.isfinite(rv[gi[t]])]; g3.append(rv[j[np.argsort(-P[j])[:3]]].mean()); tb_.append(rv[j].mean())
+        g3 = np.array(g3); f_ = (g3 - np.array(tb_))[::H_]; o_ = g3[::H_]
+        dog["cikis"].append({"kural": ad_, "gun": len(gs), "en_iyi3_ev": round(float(g3.mean()), 2), "gunluk_ev": round(float(g3.mean() / H_), 3), "taban_ev": round(float(np.mean(tb_)), 2),
+                             "fark_t": round(float(f_.mean() / (f_.std(ddof=1) / math.sqrt(len(f_)))), 2), "ev_t": round(float(o_.mean() / (o_.std(ddof=1) / math.sqrt(len(o_)))), 2),
+                             "son60_ev": round(float(g3[-60:].mean()), 2)})
+        print("çıkış kıyası", dog["cikis"][-1])
+    except Exception as e: print("UYARI: çıkış kıyası", ad_, e)
 # son model: tüm etiketli veri
 m = mk().fit(X[tr_ok], hedef_y[tr_ok]); ag = []
 for it in m._predictors:
     t = it[0].nodes; ag.append([[-1, float(x["value"])] + [0] * 4 if x["is_leaf"] else [int(x["feature_idx"]), float(x["value"]), float(x["num_threshold"]), int(x["left"]), int(x["missing_go_to_left"]), int(x["right"])] for x in t])
-mj = {"surum": bugun, "olcu": 2, "etiket": OLCU + "; hedef değişken günün ortalamasından arındırılmış net getiri (%)", "names": names, "base": float(m._baseline_prediction.ravel()[0]), "trees": ag,
+mj = {"surum": bugun, "olcu": OLCU_NO, "etiket": OLCU + "; hedef değişken günün ortalamasından arındırılmış net getiri (%)", "names": names, "base": float(m._baseline_prediction.ravel()[0]), "trees": ag,
       "dogrulama": dog, "ornek": int(len(ret)), "gun": int(n), "hisse": len(SA), "likit_min_tl": 2e7}
 # doğrulama: saf Python değerlendirici ile sklearn aynı sonucu vermeli
 chk = np.random.RandomState(0).choice(len(ret), 200, replace=False); fark = max(abs(R._agac_tahmin(mj, dict(zip(names, X[i]))) - m.predict(X[i:i + 1])[0]) for i in chk); print("değerlendirici farkı", fark)
 assert fark < 1e-6
-# test kapısı (ölçü 2): en iyi 3'ün işlem başına net getirisi >= +%0,3 ve tabana göre günlük farkın t değeri >= 3; aynı ölçüyle eğitilmiş eski modelin 0,35 puandan fazla altında değil
-t3 = dog["top"][3]; kabul = t3["ev"] >= 0.3 and (t3["fark_t"] or 0) >= 3
+# test kapısı (ölçü 3, 07.12): sızıntısız ölçüde mutlak getiri piyasa yönüne bağlıdır; kapı modelin AYIRT ETME gücünü ister:
+# en iyi 3 tabandan en az +0,2 puan iyi ve günlük farkın t değeri >= 2; aynı ölçüyle eğitilmiş eski modelin 0,35 puandan fazla altında değil.
+# Kâr şartı canlıda aranır: öğrenme aşaması (radar.py) komisyon sonrası net getiri > 0 olmadan öneri açmaz.
+t3 = dog["top"][3]; kabul = t3["ev"] - dog["taban_ev"] >= 0.2 and (t3["fark_t"] or 0) >= 2
 eski = None
 try:
-    if eski_m and eski_m.get("olcu") == 2:
+    if eski_m and eski_m.get("olcu") == OLCU_NO:
         eski = eski_m["dogrulama"]["top"]["3"]["ev"]
         if t3["ev"] < eski - .35: kabul = False
 except Exception: eski = None

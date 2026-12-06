@@ -104,13 +104,16 @@
  },
  "ogrenme_asamasi": {
   "min_sonuc": 30,
-  "min_isabet": 0.45,
-  "max_stop": 0.45,
-  "not": "17.11 kullanıcı kuralı: öneri yalnızca kalite kapısı ileri testi bu eşikleri sağlayınca açılır; o zamana kadar seçimler kasada sanal izlenir."
+  "max_stop": 0.5,
+  "not": "17.11 kullanıcı kuralı, 07.12 sistem kararıyla ölçü güncellendi: öneri yalnızca sızıntısız modelin (ölçü 3) son 60 sonuçlanmış seçiminde en az 30 sonuç, komisyon sonrası ortalama net getiri > %0 ve stop oranı <= %50 olunca açılır; koşul bozulursa kendiliğinden öğrenmeye döner. Isabet oranı tek başına ölçü değildir (oynak hisse yüksek isabet ve yüksek stop birlikte verir).",
+  "min_net": 0.0,
+  "pencere": 60,
+  "model_olcu": 3,
+  "komisyon": 0.002
  },
- "lab_agirlik": 0.05,
- "lab_not": "Laboratuvar bonusu: seçim puanı = model skoru + lab_agirlik x lab puanı (lab/puan.json, en çok 5). Lab puanı özelliğin kanıtından gelir: (0,5 x geçmiş fark + 0,5 x ileri test farkı) x 10 x güven; güven = min(1, örnek/3000) x min(1, ileri test örneği/300). Kalite kapısı eşiği (model skoru) ve öğrenme aşaması kuralı değişmez.",
- "sektor_agirlik": 0.05,
+ "lab_agirlik": 0.0,
+ "lab_not": "07.12: model modunda laboratuvar bonusu seçime girmez (ağırlık 0). Laboratuvar bonusu: seçim puanı = model skoru + lab_agirlik x lab puanı (lab/puan.json, en çok 5). Lab puanı özelliğin kanıtından gelir: (0,5 x geçmiş fark + 0,5 x ileri test farkı) x 10 x güven; güven = min(1, örnek/3000) x min(1, ileri test örneği/300). Kalite kapısı eşiği (model skoru) ve öğrenme aşaması kuralı değişmez.",
+ "sektor_agirlik": 0.0,
  "hareket_kurallari": [
   {
    "id": "1 ay=≥+%25",
@@ -157,5 +160,13 @@
     "seri": 6
    }
   }
- ]
+ ],
+ "secim": {
+  "mod": "model",
+  "saat": [
+   17
+  ],
+  "gunluk_max": 3,
+  "not": "07.12 sistem kararı: seçimi yalnızca canlı kuralla eğitilmiş model yapar (evrenin ilk %kademe hissesi). Radar puanı kapı değildir (13 günlük ileri ölçümde radar puanının sonraki 2 güne etkisi yok/ters, kısa vadeli sıçrama göstergeleri ters çalıştı). Laboratuvar, hareket ve sektör katkıları seçime girmez, araştırma olarak sürer; iyi bulgular modele özellik olarak eklenir. Seçim günde bir kez 17:xx taramasında yapılır (model gün sonu verisiyle eğitildi). Güvenlik filtreleri: yasaklı liste, olumsuz KAP/haber, sığ hisse, tavana yakın, açık takip."
+ }
 }

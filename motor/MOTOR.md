@@ -198,3 +198,39 @@ Bulgu: kalite modelinin skoru yalnızca seçilen 1-2 hisse için kaydediliyordu;
 **Dokunulmayanlar.** Kalite kapısı eşiği (`kalite_kapisi_esik`), öğrenme aşaması kuralı, yasaklı liste, stop ve hedef kuralları aynıdır. Not: özellik laboratuvarı (lab.py) ve rejim tabanı günlük mumla "gün içi en düşük -%3 = stop" ölçüsünü kullanır (kötümser, canlı kuraldan farklı); yalnızca ölçümdür, sıralamaya etkisi küçüktür (lab ağırlığı 0,05).
 
 **Deneyde görülen, uygulanmayan.** Aynı modelle hedef +%8 yapılırsa en iyi 3 işlem başına yaklaşık +%0,9 (hedef +%5 ile +%0,7; aynı deney koşulu). Hedef kuralı kullanıcı kuralıdır, değiştirilmedi.
+
+
+## Seçim modu: model (07.12, sistem kararı; kullanıcı kararları Claude'a devretti)
+
+Kullanıcı 06.12: "Bana öneri sunma, en iyi şekilde çalışmasını, öğrenmesini tasarla; yükselecek hisseleri bulması için gerekli kararları sen ver ve güncelle."
+
+**Bulgular (06.12 analizi).**
+- 30.11'den beri hiç seçim yok. Neden: seçim = radar puanı ≥ 7 havuzu ∩ model ilk %2. İki farklı sinyalin kesişimi neredeyse her gün boş.
+- Gözlem arşivi (13 gün, ciro ≥ 20 mn ₺, sonraki 2 günün göreli getirisi, günlük sıra korelasyonu): radar puanı -0,03 (etkisiz; puan 5-7 grubu -0,8 puan); göreli hacim -0,11 (t -3,9), momentum -0,12, stokastik -0,10, CCI -0,10, 4S RSI -0,08 (ters: kısa vadeli sıçrama geri veriliyor); 3 ay +0,12, 6 ay +0,13 (orta vadeli güç sürüyor); likidite +0,05. Kısa dönem, tek rejim; ama gölge deney ve eski modelin canlı sonucu da aynı yönde.
+- Özellik laboratuvarı "+%5'e değdi mi" sayar (stop ve komisyon yok): oynak hisseyi ödüllendirir (tavan, RSI 75, hacim patlaması "ağırlığa aday"). Tarihsel %62 isabet, canlı %48 isabet ve %46 stop.
+- lab/puan.json boş (hisse yok): laboratuvar bonusu fiilen sıfırdı.
+
+**Kararlar (rules.json → secim, ogrenme_asamasi).**
+1. Seçimi yalnızca model yapar (`secim.mod = "model"`): aday = model skoruna göre evrenin ilk %kademe hissesi (kademe ve günlük sayı egit.py'nin öğrendiği değerler; günlük en çok `secim.gunluk_max` = 3). Radar puanı kapı değildir, bilgi olarak kalır.
+2. Güvenlik filtreleri aynen: yasaklı liste, olumsuz KAP/haber (haber_puan < 0 elenir), sığ hisse (derinlik kuralı §9), tavana yakın/kilitli ve ciro < 20 mn ₺ (model puanlamaz), açık takipteki hisse, otomatik model eşiği (kalite_kapisi_esik).
+3. Laboratuvar, hareket ve sektör katkıları seçime girmez (lab_agirlik 0, sektor_agirlik 0, model modunda hareket kuralları uygulanmaz). Laboratuvarlar araştırma olarak sürer; kanıtlanan bulgu modele özellik olarak girer (egit.py ileri testi ve kabul kapısıyla).
+4. Gölge deney kapandı (model modunda gerçek seçimle aynı); eski kayıtlar korunur.
+5. Öğrenme aşaması ölçüsü net getiri oldu: sızıntısız modelin (model_olcu ≥ 3, rules ogrenme_asamasi.model_olcu) son 60 sonuçlanmış seçiminde n ≥ 30, komisyon sonrası ortalama net getiri > %0 ve stop ≤ %50 ise "öneri açık"; koşul bozulursa kendiliğinden öğrenmeye döner. Eski modellerin kayıtları sayılmaz.
+6. Akış: `egit.py` → `modeladay --girdi cikti/bist.json --veri veri.json` (MODEL ADAYLARI satırı) → bu kodlar için `haber --piyasa bist` ve karar.json → `adaylar`. Seçim saatinde KAP/haber kararı eksik model adayı varsa adaylar "KARAR GEREKLİ: ..." yazar ve veri.json'u DEĞİŞTİRMEDEN çıkar; kararı ekleyip yeniden çalıştır. Seçim saati dışındaki taramalarda 0 yeni seçim normaldir (piyasa riski sinyali değildir); model listesi veri.json → model_listesi'ne bilgi olarak yazılır.
+7. Stop model kuralıyla aynı: model modunda seçilen hissenin stopu sabit %2,5 (saatlik kapanış), hedef +%5. Radarın hisseye özel daha dar stopu modelin eğitildiği kuralla uyumsuzdu.
+
+## 07.12 Sızıntı düzeltmesi: model ölçü 3 (giriş resmi kapanış)
+
+**Bulunan hata.** egit.py (ölçü 2) girişi o günün SON SAATLİK MUMUNUN kapanışı sayıyordu, özellikler ise resmi gün kapanışını (kapanış seansı dahil) kullanıyordu. Model "kapanış seansında yükselen" hisseleri seçip bu farkı kazanç sayıyordu; canlıda bu fiyattan alım mümkün değildir.
+- Aynı model, aynı 222 ileri test günü: canlı etiketle en iyi 3 net +%0,95 (t 4,9) · giriş resmi kapanış olunca +%0,02 (t 0,5).
+- Kaynak: sızıntı deneyi (07.12, 542 hisse, 371 gün saatlik veri). 17:00 girişini tam gün özellikleriyle ölçmek de aynı sızıntıyı büyütür (+%2,2 görünür): kullanılmaz.
+
+**Düzeltme.** Etiket girişi = resmi gün kapanışı (günlük mum). model.json `olcu: 3`. Kabul kapısı modelin AYIRT ETME gücünü ister: en iyi 3 tabandan en az +0,2 puan iyi ve günlük fark t ≥ 2; aynı ölçüyle eğitilmiş önceki modelin 0,35 puandan fazla altında değil. Kâr şartı canlıda aranır (öğrenme aşaması: net getiri > 0). `gunluk_n` ve `kademe_yuzde` tabana göre farka göre seçilir.
+
+**Sızıntısız ilk sonuç (06.12 akşamı eğitim, sürüm 2026-12-06).** En iyi 3: hedef %32, stop %35, net +%0,28 (taban -%0,32, fark t 4,4). Dönemler (en iyi 3 / taban): Oca-Nis +0,93/-0,08 · Nis-Haz +0,71/+0,15 · Haz-Eyl +0,64/-0,27 · Eyl-Ara -1,12/-1,05 (son 3 ayda ayırt etme yok, düşen piyasa). Öğrenilen: günde en çok 5 (rules secim.gunluk_max ile 3), evrenin en iyi %3'ü.
+
+**Çıkış kuralı kararı (07.12).** Sızıntısız kıyas (her kural için ayrı eğitilmiş model, 222 gün): 2g s2,5 h5 +0,06 · 2g s4 h8 +0,18 · 2g s5 h10 +0,24 · 3g s4 h8 +0,41 · 5g s5 h10 +0,08 · 5g s7 hedefsiz +0,44 · 10g s7 h15 +1,00 (son 60 gün -3,5). Hiçbirinin mutlak getirisi anlamlı değil (t ≤ 2); kısa vadeli kurallar arasında fark gürültü düzeyinde. KARAR: canlı kural (2 gün, %2,5 saatlik kapanış stopu, +%5) değişmez. egit.py her eğitimde aynı model sıralamasıyla 4 kuralı kıyaslar (model.json → dogrulama.cikis). Değişiklik kuralı: bir kural canlı kuralı arka arkaya 10 eğitimde en iyi 3 net getiride en az +0,3 puan geçerse ve kendi `ev_t` değeri ≥ 2 ise, sistem denetiminde o kurala geçilir (stop, hedef, vade; radar.py, egit.py, model_canli.py birlikte).
+
+**Kasıtlı olarak değiştirilmeyenler.** Yasaklı liste, derinlik kuralı, vade ve hedef kuralları, kasa kuralları, veri koruma kuralları, laboratuvarların çalışması (yalnızca seçime etkileri kapatıldı).
+
+**Bilinen sınırlar ve sıradaki ölçümler.** (1) Model, canlıda 17:16 taramasında günün o ana kadarki mumuyla puanlar; eğitim tam gün mumuyla yapılır (sızıntısız deneyde 17:30 girişi en iyi 3 -0,07, tam gün kapanışı +0,02: fark küçük). (2) Uzun vadeli getiri özellikleri (r120, r250) deneyde küçük bir iyileşme gösterdi (sızıntılı ölçüyle); sızıntısız ölçüyle sınanmadan eklenmez. (3) Düşen piyasada model kaybı tabandan farklı değil: piyasa filtresi (ör. XU100 düşüş rejiminde seçim yapmama) ayrıca ölçülecek.
