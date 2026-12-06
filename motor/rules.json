@@ -164,9 +164,16 @@
  "secim": {
   "mod": "model",
   "saat": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
    17
   ],
   "gunluk_max": 3,
-  "not": "07.12 sistem kararı: seçimi yalnızca canlı kuralla eğitilmiş model yapar (evrenin ilk %kademe hissesi). Radar puanı kapı değildir (13 günlük ileri ölçümde radar puanının sonraki 2 güne etkisi yok/ters, kısa vadeli sıçrama göstergeleri ters çalıştı). Laboratuvar, hareket ve sektör katkıları seçime girmez, araştırma olarak sürer; iyi bulgular modele özellik olarak eklenir. Seçim günde bir kez 17:xx taramasında yapılır (model gün sonu verisiyle eğitildi). Güvenlik filtreleri: yasaklı liste, olumsuz KAP/haber, sığ hisse, tavana yakın, açık takip."
+  "not": "07.12 sistem kararı: seçimi yalnızca canlı kuralla eğitilmiş model yapar (evrenin ilk %kademe hissesi). Radar puanı kapı değildir (13 günlük ileri ölçümde radar puanının sonraki 2 güne etkisi yok/ters, kısa vadeli sıçrama göstergeleri ters çalıştı). Laboratuvar, hareket ve sektör katkıları seçime girmez, araştırma olarak sürer; iyi bulgular modele özellik olarak eklenir. Seçim seans içindeki her taramada (10:16-17:16) şartları sağlayan hisselere açıktır (kullanıcı kararı 07.12); 18:16 taraması seans dışıdır, seçim yapmaz. Günlük üst sınır gunluk_max. Güvenlik filtreleri: yasaklı liste, olumsuz KAP/haber, sığ hisse, tavana yakın, açık takip."
  }
 }
