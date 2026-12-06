@@ -671,7 +671,7 @@ def _model_secim(a, B, V, KK, MJ, K, BAN, ACIK0, SECA, tarih, ban_elenen):
     """Model modu seçimi (07.12). Aday = model skoruna göre evrenin ilk %kademe hissesi (sığ ve tavana yakın hisseler skor almaz).
     Güvenlik filtreleri: yasaklı liste, açık takipte olma, model eşiği (otomatik gözden geçirme), derinlik Sığ, stop/fiyat eksik, KAP/haber kararı olumsuz (haber_puan < 0).
     Seçim yalnızca SECA['saat'] saatlerindeki taramada yapılır; günlük üst sınır min(modelin öğrendiği gunluk_n, rules gunluk_max)."""
-    dg = MJ.get("dogrulama") or {}; gn = min(int(dg.get("gunluk_n") or 3), int(SECA.get("gunluk_max") or 3)); q = int(dg.get("kademe_yuzde") or 3)
+    dg = MJ.get("dogrulama") or {}; gn = int(SECA.get("gunluk_max") or 5); q = int(dg.get("kademe_yuzde") or 3)   # 07.12 kullanıcı kararı: günlük üst sınır rules secim.gunluk_max (5)
     sirali = sorted(KK.items(), key=lambda kv: -kv[1]); sira = {k: i + 1 for i, (k, v) in enumerate(sirali)}; kesim = max(1, round(len(sirali) * q / 100))
     bugun = simdi().strftime("%d.%m"); bugun_n = sum(1 for h in V.get("history", []) if str(h.get("tarama", "")).startswith(bugun)); kalan = max(0, gn - bugun_n)
     kk_e = _kk_esik_gozden(V, tarih); tum = {s["kod"]: s for s in B.get("tum", [])}
