@@ -174,6 +174,7 @@
    17
   ],
   "gunluk_max": 5,
-  "not": "07.12 sistem kararı: seçimi yalnızca canlı kuralla eğitilmiş model yapar (evrenin ilk %kademe hissesi). Radar puanı kapı değildir (13 günlük ileri ölçümde radar puanının sonraki 2 güne etkisi yok/ters, kısa vadeli sıçrama göstergeleri ters çalıştı). Laboratuvar, hareket ve sektör katkıları seçime girmez, araştırma olarak sürer; iyi bulgular modele özellik olarak eklenir. Seçim seans içindeki her taramada (10:16-17:16) şartları sağlayan hisselere açıktır (kullanıcı kararı 07.12); 18:16 taraması seans dışıdır, seçim yapmaz. Günlük üst sınır gunluk_max. Güvenlik filtreleri: yasaklı liste, olumsuz KAP/haber, sığ hisse, tavana yakın, açık takip. 07.12 kullanıcı kararı: günlük üst sınır 5 (modelin öğrendiği gunluk_n sınırı düşürmez)."
+  "not": "07.12 sistem kararı: seçimi yalnızca canlı kuralla eğitilmiş model yapar (evrenin ilk %kademe hissesi). Radar puanı kapı değildir (13 günlük ileri ölçümde radar puanının sonraki 2 güne etkisi yok/ters, kısa vadeli sıçrama göstergeleri ters çalıştı). Laboratuvar, hareket ve sektör katkıları seçime girmez, araştırma olarak sürer; iyi bulgular modele özellik olarak eklenir. Seçim seans içindeki her taramada (10:16-17:16) şartları sağlayan hisselere açıktır (kullanıcı kararı 07.12); 18:16 taraması seans dışıdır, seçim yapmaz. Günlük üst sınır gunluk_max. Güvenlik filtreleri: yasaklı liste, olumsuz KAP/haber, sığ hisse, tavana yakın, açık takip. 07.12 kullanıcı kararı: günlük üst sınır 5 (modelin öğrendiği gunluk_n sınırı düşürmez). 08.12: aday yalnızca model sıralamasının ilk 3 hissesi (sira_max); üst sıralar filtreye takılırsa alt sıralarla doldurulmaz.",
+  "sira_max": 3
  }
 }

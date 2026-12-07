@@ -23,7 +23,7 @@ OLCU_NO = 3   # 07.12: ölçü 3 = giriş resmi kapanış (ölçü 2 son saatlik
 bugun = R.simdi().strftime("%Y-%m-%d")
 try: eski_m = json.load(open(eski_yol))
 except Exception: eski_m = None
-if eski_m and eski_m.get("olcu") == OLCU_NO and eski_m.get("surum") == bugun and not zorla:
+if eski_m and eski_m.get("olcu") == OLCU_NO and eski_m.get("hacim_notr") and eski_m.get("surum") == bugun and not zorla:
     if cikis != eski_yol: json.dump(eski_m, open(cikis, "w"), ensure_ascii=False, separators=(",", ":"))
     t3 = ((eski_m.get("dogrulama") or {}).get("top") or {}).get("3") or {}
     print(f"MODEL: bugün eğitildi (sürüm {bugun}), yeniden eğitilmedi; mevcut model kullanılıyor · en iyi 3 ileri test: hedef %{t3.get('hedef')} stop %{t3.get('stop')} işlem başına net %{t3.get('ev')}"); sys.exit(0)
@@ -76,7 +76,18 @@ for kod, M in ham.items():
         e = etiket(S, gl, pos, tarih, M[i][4]) if S else None
         if e: satir.append((tarih, kod, F, e, i, M, S, gl, pos))
 gen = {t: sum(v) / len(v) for t, v in gen.items()}
-recs = [R._oz_vektor(M, F, gen[t], i) for t, k, F, e, i, M, S_, gl_, pos_ in satir]
+# 08.12: özellikler nötr hacimle (R._oz_notr): bugünün hacmi 20 günlük ortalama sayılır, sığlık 20 günlük ortalama cirodan ölçülür. Canlı tarama gün içinde yarım hacimle çalıştığı için
+# tam gün hacmiyle eğitilen model saatten saate farklı hisseleri öne çıkarıyordu (07.12: öğlen küçük hisseler, 16:16'da yalnızca büyük hisseler). İleri testte nötr hacim kayıp getirmedi.
+def _notr_blok(js): return [R._oz_notr(satir[j][5], satir[j][4]) for j in js]
+try:
+    from multiprocessing import Pool
+    bl = [list(range(a_, min(a_ + 2000, len(satir)))) for a_ in range(0, len(satir), 2000)]
+    with Pool(4) as hv: recs = [r for x in hv.map(_notr_blok, bl) for r in x]
+except Exception as e:
+    print("UYARI: paralel özellik hesabı çalışmadı, tek süreçle devam:", e); recs = _notr_blok(range(len(satir)))
+tut = [j for j, r in enumerate(recs) if r]; satir = [satir[j] for j in tut]; recs = [recs[j] for j in tut]
+for r, row in zip(recs, satir): r["genislik"] = gen[row[0]]
+print(len(recs), "nötr hacimli özellik kaydı", int(time.time() - t0), "sn")
 names = sorted(recs[0].keys())
 X = np.array([[r.get(a, float("nan")) for a in names] for r in recs], float)
 ret = np.array([r[3][0] for r in satir]) * 100; y = np.array([r[3][1] == "h" for r in satir], int); s = np.array([r[3][1] == "s" for r in satir], int); d = np.array([r[0] for r in satir])
@@ -138,7 +149,7 @@ for ad_, H_, st_, hd_ in (("2g s2,5 h5 (canlı)", 2, .025, .05), ("2g s4 h8", 2,
 m = mk().fit(X[tr_ok], hedef_y[tr_ok]); ag = []
 for it in m._predictors:
     t = it[0].nodes; ag.append([[-1, float(x["value"])] + [0] * 4 if x["is_leaf"] else [int(x["feature_idx"]), float(x["value"]), float(x["num_threshold"]), int(x["left"]), int(x["missing_go_to_left"]), int(x["right"])] for x in t])
-mj = {"surum": bugun, "olcu": OLCU_NO, "etiket": OLCU + "; hedef değişken günün ortalamasından arındırılmış net getiri (%)", "names": names, "base": float(m._baseline_prediction.ravel()[0]), "trees": ag,
+mj = {"surum": bugun, "olcu": OLCU_NO, "hacim_notr": True, "etiket": OLCU + "; hedef değişken günün ortalamasından arındırılmış net getiri (%)", "names": names, "base": float(m._baseline_prediction.ravel()[0]), "trees": ag,
       "dogrulama": dog, "ornek": int(len(ret)), "gun": int(n), "hisse": len(SA), "likit_min_tl": 2e7}
 # doğrulama: saf Python değerlendirici ile sklearn aynı sonucu vermeli
 chk = np.random.RandomState(0).choice(len(ret), 200, replace=False); fark = max(abs(R._agac_tahmin(mj, dict(zip(names, X[i]))) - m.predict(X[i:i + 1])[0]) for i in chk); print("değerlendirici farkı", fark)
@@ -151,7 +162,7 @@ eski = None
 try:
     if eski_m and eski_m.get("olcu") == OLCU_NO:
         eski = eski_m["dogrulama"]["top"]["3"]["ev"]
-        if t3["ev"] < eski - .35: kabul = False
+        if eski_m.get("hacim_notr") and t3["ev"] < eski - .35: kabul = False   # 08.12: nötr hacme geçişte eski (tam hacimli) modelle kıyas yapılmaz
 except Exception: eski = None
 ozet = f"en iyi 3 hedef %{t3['hedef']} stop %{t3['stop']} işlem başına net %{t3['ev']} (taban %{dog['taban_ev']}, fark t {t3['fark_t']}; önceki model: {eski if eski is not None else 'eski ölçüyle eğitilmişti, kıyaslanmaz'})"
 if kabul:

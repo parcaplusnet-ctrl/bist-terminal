@@ -534,9 +534,14 @@ def _kalite_kapisi(a, B, V):
     for k, M in C.items():
         if len(M) < 140: continue
         try:
-            o = _oz_ozellikler(M, OZ_SIRA, canli=True)
-            if not o: continue
-            rec = _oz_vektor(M, o[-1][2], gen)
+            if mj.get("hacim_notr"):   # 08.12: model nötr hacimle eğitildiyse canlıda da bugünün (yarım) hacmi kullanılmaz
+                rec = _oz_notr(M)
+                if not rec: continue
+                rec["genislik"] = gen
+            else:
+                o = _oz_ozellikler(M, OZ_SIRA, canli=True)
+                if not o: continue
+                rec = _oz_vektor(M, o[-1][2], gen)
             if rec["lt"] < lt_min or rec["chg"] >= .09: continue   # sığ ya da tavana yakın: alınamaz, sıralamaya girmez
             out[k] = round(_agac_tahmin(mj, rec), 3)
         except Exception as e: print("UYARI: kalite kapısı", k, e)
@@ -661,7 +666,7 @@ def _golge(V, B, KK, MJ, BAN, tarih, bitis):
 
 def _secim_ayar():
     """rules.json → secim: {mod: "model" | "radar", saat: [17], gunluk_max: 3}. Varsayılan model modu (07.12 sistem kararı)."""
-    S = {"mod": "model", "saat": [17], "gunluk_max": 3}
+    S = {"mod": "model", "saat": [17], "gunluk_max": 3, "sira_max": 3}
     try: S.update(json.load(open("rules.json", encoding="utf-8")).get("secim") or {})
     except Exception: pass
     S["saat"] = [int(x) for x in (S.get("saat") or [17])]
@@ -673,6 +678,10 @@ def _model_secim(a, B, V, KK, MJ, K, BAN, ACIK0, SECA, tarih, ban_elenen):
     Seçim yalnızca SECA['saat'] saatlerindeki taramada yapılır; günlük üst sınır min(modelin öğrendiği gunluk_n, rules gunluk_max)."""
     dg = MJ.get("dogrulama") or {}; gn = int(SECA.get("gunluk_max") or 5); q = int(dg.get("kademe_yuzde") or 3)   # 07.12 kullanıcı kararı: günlük üst sınır rules secim.gunluk_max (5)
     sirali = sorted(KK.items(), key=lambda kv: -kv[1]); sira = {k: i + 1 for i, (k, v) in enumerate(sirali)}; kesim = max(1, round(len(sirali) * q / 100))
+    # 08.12: aday yalnızca model sıralamasının ilk sira_max (3) hissesi. Saatlik anlık görüntü ileri testinde (213 gün, 1688 tarama) işlem başına net: 1. sıra +%0,70, ilk 3 +%0,31, ilk 5 +%0,15;
+    # 4. sıradan sonrası komisyonu karşılamıyor. Üst sıralar filtreye takılırsa alt sıralarla doldurulmaz (0 seçim normaldir).
+    sm = int(SECA.get("sira_max") or 0)
+    if sm > 0: kesim = min(kesim, sm)
     bugun = simdi().strftime("%d.%m"); bugun_n = sum(1 for h in V.get("history", []) if str(h.get("tarama", "")).startswith(bugun)); kalan = max(0, gn - bugun_n)
     kk_e = _kk_esik_gozden(V, tarih); tum = {s["kod"]: s for s in B.get("tum", [])}
     ret = {}; gecen = []; karar_gerek = []
@@ -704,9 +713,11 @@ def cmd_modeladay(a):
     KK, MJ = _kalite_kapisi(a, B, V)
     if KK is None: print("MODEL ADAYLARI: model.json yok"); return
     dg = MJ.get("dogrulama") or {}; q = int(dg.get("kademe_yuzde") or 3); sirali = sorted(KK.items(), key=lambda kv: -kv[1]); kesim = max(1, round(len(sirali) * q / 100))
+    sm = int(_secim_ayar().get("sira_max") or 0)
+    if sm > 0: kesim = min(kesim, sm)
     kod = [k for k, v in sirali[:kesim + 3]]
     print(f"MODEL ADAYLARI: {' '.join(kod)}")
-    print(f"(evren {len(sirali)}, ilk %{q} = {kesim} hisse + 3 yedek; bu kodlar için `haber --piyasa bist` çalıştırıp karar.json'a ekle)")
+    print(f"(evren {len(sirali)}, aday ilk {kesim} sıra + 3 yedek; bu kodlar için `haber --piyasa bist` çalıştırıp karar.json'a ekle)")
 
 def cmd_adaylar(a):
     B = json.load(open(a.girdi)); K = {k["kod"]: k for k in json.load(open(a.karar))}; V = json.load(open(a.veri))
@@ -747,7 +758,7 @@ def cmd_adaylar(a):
             print(f"KARAR GEREKLİ: {' '.join(karar_gerek)}")
             print(f"UYARI: modelin seçim listesindeki {karar_gerek} için KAP/haber kararı yok. `python3 -I radar.py haber --piyasa bist {' '.join(karar_gerek)}` çalıştır, karar.json'a ekle ve adaylar'ı tekrar çalıştır. veri.json DEĞİŞTİRİLMEDİ.")
             return
-        print(f"KALİTE KAPISI (model modu): evren {len(sirali)} hisse, ilk %{q} = {kesim} hisse → filtreyi geçen {len(gecen)} → seçilen {len(sec)} (bugün {bugun_n}/{gn}) · elenenler {ret} · evrenin en iyisi: {', '.join(f'{k} {v}' for k, v in sirali[:5])}")
+        print(f"KALİTE KAPISI (model modu): evren {len(sirali)} hisse, aday ilk {kesim} sıra → filtreyi geçen {len(gecen)} → seçilen {len(sec)} (bugün {bugun_n}/{gn}) · elenenler {ret} · evrenin en iyisi: {', '.join(f'{k} {v}' for k, v in sirali[:5])}")
         if not secim_saati: print(f"SEÇİM SAATİ DEĞİL: yeni seçim yalnızca saat {', '.join(f'{h}:xx' for h in SECA['saat'])} taramasında yapılır (model gün sonu verisiyle eğitildi). Şu anki model listesi: {[s['kod'] for s in gecen]}")
     else:
         # Seçim kuralı (öğrenilmiş): evren içi sıralamada ilk %kademe_yuzde içinde olan ve radar filtrelerinden (KAP, derinlik, puan) geçen hisseler; günlük sayı ve kademe model tarafından öğrenilir (egit.py)
@@ -1482,6 +1493,20 @@ def _oz_vektor(M, F, gen, i=None):
                    vtr=(sum(V[i - 4:i + 1]) / 5 / v60) if v60 > 0 else nan, hh20=C[i] / max(Hh[i - 19:i + 1]) - 1, ll20=C[i] / min(L[i - 19:i + 1]) - 1,
                    govde=(C[i] - O[i]) / C[i], ustfit=(Hh[i] - max(C[i], O[i])) / C[i])
     except Exception: pass
+    return rec
+
+def _oz_notr(M, i=None):
+    """Hacmi nötr özellik kaydı (08.12): bar i'nin hacmi 20 günlük ortalama sayılır; lt = 20 günlük ortalama ciro; rvd = dünkü göreli hacim.
+    Neden: seçim seans içindeki her taramada yapılır; o anda günün hacmi yarımdır. Model tam gün hacmiyle eğitilip yarım gün hacmiyle çalıştırılınca
+    hacim özellikleri ve sığlık süzgeci saatten saate kayıyordu. Eğitim (egit.py) ve canlı tarama aynı fonksiyonu kullanır; gün içi fiyat (kısmi mum) aynen kalır."""
+    i = len(M) - 1 if i is None else i
+    if i < 21: return None
+    av = sum(m[5] for m in M[i - 20:i]) / 20
+    if av <= 0: return None
+    b = M[i]; Mp = M[max(0, i - 420):i] + [(b[0], b[1], b[2], b[3], b[4], av)]
+    o = _oz_ozellikler(Mp, OZ_SIRA, canli=True)
+    if not o: return None
+    rec = _oz_vektor(Mp, o[-1][2], .5); rec["lt"] = math.log(max(av * b[4], 1)); rec["rvd"] = M[i - 1][5] / av
     return rec
 
 def _agac_tahmin(model, rec):

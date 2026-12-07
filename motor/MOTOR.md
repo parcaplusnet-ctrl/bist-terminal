@@ -238,3 +238,32 @@ Kullanıcı 06.12: "Bana öneri sunma, en iyi şekilde çalışmasını, öğren
 **Kullanıcı kararı (07.12, sonradan): seçim her taramada.** "Alımları günde bir kere yapmayalım, her taramada şartları sağlayanlara göre alıma müsaade etsin." rules.json secim.saat = 10-17: seans içindeki her taramada (10:16-17:16) model listesindeki ve tüm filtreleri geçen hisseler seçilir; günlük üst sınır (gunluk_max 3), açık takipteki hissenin tekrar seçilmemesi ve diğer filtreler aynen geçerlidir. 18:16 taraması seans kapandıktan sonra çalışır, seçim yapmaz. Bilinen sınır: model tam gün mumuyla eğitildi; sabah taramalarında günün mumu kısadır (17:30 kısmi gün sınaması küçük fark gösterdi, sabah saatleri ayrıca sınanmadı). Canlı sınama ve 21.12 denetimi seçim saatine göre sonuçları ayrı raporlar.
 
 **Kullanıcı kararı (07.12): günlük üst sınır 5.** rules.json secim.gunluk_max = 5; günlük seçim sayısını yalnızca bu değer sınırlar (modelin öğrendiği gunluk_n bilgi olarak kalır). Kademe (evrenin ilk %kademe hissesi), takipte en fazla 10 açık kayıt ve portföy üst sınırı 10 aynen geçerlidir.
+
+## 08.12 Öğrenme denetimi: saatlik anlık görüntü deneyi, nötr hacim, ilk 3 sıra
+
+Kullanıcı isteği (07.12 akşam): "Sistemi baştan sona analiz et. En iyi şekilde öğrenmeye odaklan. İki iş gününde %5 kâr getirecek hisseleri bulacaksın."
+
+**Bulgu 1 (kusur): eğitim ile canlı arasında hacim farkı.** Model gün sonu verisiyle (tam gün hacmi) eğitiliyor, seçim ise 07.12'den beri seans içindeki her taramada yapılıyor. Canlıda Yahoo günlük mumu yarımdır: göreli hacim, hacim bayrakları ve sığlık süzgeci (bugünkü ciro >= 20 mn TL) saate göre kayar. 07.12'de model listesi öğlen küçük hisselerden, 16:16'dan sonra neredeyse tamamen büyük hisselerden oluştu.
+
+**Deney (scratch, 542 hisse, 369 gün, 1,6 milyon satır):** her hisse-gün için 8 gün içi an (10:30 ... 17:30) ve kapanış anı. Kısmi günlük mum o ana kadarki fiyatlardan kurulur, bugünün hacmi nötr (20 günlük ortalama) sayılır, giriş o anın fiyatıdır; kalan saatlik mumlar ve sonraki 2 işlem günü canlı kuralla oynatılır (saatlik kapanış stopu %2,5, +%5 hedef, komisyon %0,2). 4 katlı ileri test, 213 test günü, 1688 tarama. İşlem başına net getiri (taban = o anda alınabilir tüm hisseler, -%0,47):
+
+| Model | ilk 1 | ilk 3 | ilk 5 | hedef / stop (ilk 3) | fark t | son 60 gün (ilk 3) |
+|---|---|---|---|---|---|---|
+| Kapanışta eğitilen, nötr hacim (seçilen) | | +0,28 | | %34 / %38 | 3,1 | -0,73 |
+| Anlık görüntülerle eğitilen | +0,70 | +0,31 | +0,15 | %36 / %38 | 4,8 | -0,92 |
+| Sınıflandırıcı: "+%5 hedefe ulaşır mı" | +0,37 | +0,08 | | %47 / %49 | 2,7 | -1,06 |
+| Mutlak getiri + piyasa özellikleri | | +0,11 | | %26 / %34 | 3,4 | -1,22 |
+| Anlık model + rejim süzgeci (mutlak tahmin > 0) | | +0,31 | | %36 / %38 | 2,6 | -0,72 |
+
+**Okuma:**
+1. Nötr hacim kayıp getirmiyor: kapanış anında gerçek hacimli model +0,38, nötr hacimli +0,30 (fark gürültü içinde); gün içinde nötr hacimli model her saatte tabanın 0,6-0,9 puan üstünde. Bu yüzden hacim nötrlenir (eğitim = canlı).
+2. Doğrudan "+%5'e ulaşır mı" hedefi daha çok hedef buluyor (%47) ama aynı ölçüde daha çok stop getiriyor (%49); net getiri düşük. Model oynak hisseyi seçmeyi öğreniyor. Hedef değişken net getiri olarak kalır.
+3. Sıra önemli: 1. sıra +%0,70 (mutlak getirinin t değeri 2,3: bu ölçümdeki tek anlamlı mutlak sonuç), ilk 3 +%0,31, ilk 5 +%0,15. 4. sıradan sonrası komisyonu karşılamıyor.
+4. Öğrenilmiş rejim süzgeci işe yaramadı (aynı getiri, daha az işlem).
+5. Hiçbir yöntem son 60 günde artıda değil (taban da derin ekside). Model "diğerlerinden iyi olanı" buluyor; piyasa düşerken bu, mutlak kâr anlamına gelmiyor. Öğrenme aşaması kuralı (net > 0 olmadan öneri yok) bu yüzden değişmez.
+
+**Kararlar (kullanıcı kararları Claude'a devretmişti):**
+- `radar.py _oz_notr`: bugünün hacmi 20 günlük ortalama sayılır; `lt` 20 günlük ortalama ciro; yeni özellik `rvd` (dünkü göreli hacim). `egit.py` bu fonksiyonla eğitir ve model.json'a `"hacim_notr": true` yazar; `_kalite_kapisi` bu bayrağı görünce canlıda aynı fonksiyonu kullanır. Etiket değişmedi (ölçü 3).
+- `rules.json secim.sira_max = 3`: aday yalnızca model sıralamasının ilk 3 hissesi. Üst sıralar filtreye (haber, açık takip, yasak) takılırsa alt sıralarla doldurulmaz; 0 seçim normaldir. Günlük üst sınır 5 (kullanıcı kararı) aynen kalır.
+- Anlık görüntülerle eğitim canlıya alınmadı: getirisi kapanış modeliyle aynı (+0,31 / +0,28), eğitim süresi 9 kat. 21.12 denetiminde canlı sonuçlarla yeniden bakılır.
+- Sınıflandırıcı hedef, mutlak getiri modeli ve rejim süzgeci reddedildi (yukarıdaki tablo).
