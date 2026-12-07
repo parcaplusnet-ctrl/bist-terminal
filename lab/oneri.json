@@ -1,33 +1,5 @@
 [
  {
-  "id": "hacim_kurudu_patladi",
-  "aciklama": "Dün hacim ortalamanın %60 altındaydı, bugün 1,5 katı ve üstü (sessizlikten sonra patlama)",
-  "kod": "ek(\"hacim_kurudu_patladi\", \"Dün hacim ortalamanın %60 altındaydı, bugün 1,5 katı ve üstü (sessizlikten sonra patlama)\", lambda d: (d.rv.shift(1) < 0.6) & (d.rv >= 1.5))",
-  "tarih": "19.11",
-  "ilk_olcum": {
-   "oran": 0.2307,
-   "stop": 0.4877,
-   "fark": 0.0256,
-   "getiri_fark": -0.195,
-   "ornek": 4382,
-   "durum": "test"
-  }
- },
- {
-  "id": "ema50_destek_donus",
-  "aciklama": "Fiyat EMA50'nin hemen üstünde (%2 içinde) ve RSI yukarı dönüyor (destekten dönüş)",
-  "kod": "ek(\"ema50_destek_donus\", \"Fiyat EMA50'nin hemen üstünde (%2 içinde) ve RSI yukarı dönüyor (destekten dönüş)\", lambda d: (d.ema50 < 0) & (d.ema50 >= -0.02) & (d.rsi_d > 0))",
-  "tarih": "19.11",
-  "ilk_olcum": {
-   "oran": 0.2126,
-   "stop": 0.3087,
-   "fark": 0.0075,
-   "getiri_fark": 0.252,
-   "ornek": 11185,
-   "durum": "test"
-  }
- },
- {
   "id": "bosluk_guclu_kapanis",
   "aciklama": "Güne +%1 üstü boşlukla açıldı ve gün yükseğine yakın kapattı (üst %30)",
   "kod": "ek(\"bosluk_guclu_kapanis\", \"Güne +%1 üstü boşlukla açıldı ve gün yükseğine yakın kapattı (üst %30)\", lambda d: (d.bosluk >= 0.01) & (d.clpos >= 0.7))",
@@ -417,6 +389,34 @@
    "getiri_fark": -0.349,
    "ornek": 20824,
    "durum": "elendi"
+  }
+ },
+ {
+  "id": "uc_gun_dusus_hacimsiz",
+  "aciklama": "Üst üste 3 kırmızı gün, hacim ortalamanın altında, RSI 40 altı (sessiz düşüş yorgunluğu)",
+  "kod": "ek(\"uc_gun_dusus_hacimsiz\", \"Üst üste 3 kırmızı gün, hacim ortalamanın altında, RSI 40 altı (sessiz düşüş yorgunluğu)\", lambda d: (d.ret1 < 0) & (d.ret1.shift(1) < 0) & (d.ret1.shift(2) < 0) & (d.rv < 0.8) & (d.rsi < 40))",
+  "tarih": "07.12",
+  "ilk_olcum": {
+   "oran": 0.2225,
+   "stop": 0.4308,
+   "fark": -0.009,
+   "getiri_fark": -0.157,
+   "ornek": 23305,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "adx_guclu_geri_cekilme",
+  "aciklama": "Güçlü trendde (ADX 25+) fiyat EMA20 üstünde iken son 5 günde -%3 ve fazla geri çekilme",
+  "kod": "ek(\"adx_guclu_geri_cekilme\", \"Güçlü trendde (ADX 25+) fiyat EMA20 üstünde iken son 5 günde -%3 ve fazla geri çekilme\", lambda d: (d.adx >= 25) & (d.ema20 < 0) & (d.ret5 <= -0.03))",
+  "tarih": "07.12",
+  "ilk_olcum": {
+   "oran": 0.2686,
+   "stop": 0.481,
+   "fark": 0.0371,
+   "getiri_fark": -0.077,
+   "ornek": 21534,
+   "durum": "test"
   }
  }
 ]
