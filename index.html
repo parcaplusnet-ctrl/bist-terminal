@@ -282,7 +282,7 @@ tr.grp td{background:rgba(255,255,255,.035);color:var(--mut);font:600 11px "IBM 
   <div class="ksG">
    <div class="ksL"><div class="sh" style="border-top:1px solid var(--line)"><h2 style="font-size:14px">Açık pozisyonlar</h2><p id="ksAT">—</p></div>
    <div class="tw"><table id="ksA"></table></div></div>
-   <aside class="ksR"><div class="sh" style="border-top:1px solid var(--line)"><h2 style="font-size:14px">Son hareketler</h2><p id="ksHrT">—</p></div>
+   <aside class="ksR"><div class="sh gkh" style="border-top:1px solid var(--line)"><h2 style="font-size:14px">Son hareketler</h2><p id="ksHrT">—</p><button type="button" id="hrC" class="vxc" title="Son hareketleri görsel olarak kopyala" aria-label="Son hareketler görselini kopyala"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
    <div class="tw kay sonuc ksHW"><table id="ksHr"></table></div></aside>
   </div>
   <div class="sh" style="border-top:1px solid var(--line)"><h2 style="font-size:14px">Kapanan işlemler</h2><p id="ksHT">—</p></div>
@@ -1647,6 +1647,34 @@ const st2=document.createElement("style");
   try{const dl=await window.claude?.use?.("downloads");if(dl){await dl.save({filename:"vix_"+(Number(ch)>=0?"korku":"guven")+".png",data:blob});bil("ok");return}}catch(e){if(e&&e.code==="declined")return}
   kartOnizle(cv)}
  document.getElementById("vxC").addEventListener("click",vixKopyala);
+ function hrGorsel(){const T=document.getElementById("ksHr"),R=[...(T.tBodies[0]||{rows:[]}).rows].filter(r=>r.cells.length>=4);if(!R.length)throw new Error("hareket yok");
+  const cs=getComputedStyle(document.documentElement),v=(n,d)=>(cs.getPropertyValue(n)||"").trim()||d;
+  const C={bg:"#0b1119",fg:v("--fg","#e6edf3"),mut:"#8896a6",line:"rgba(255,255,255,.09)",up:v("--up","#22c55e"),dn:v("--dn","#ef4444"),warn:v("--warn","#f59e0b"),acc:v("--acc","#3b82f6")};
+  const SANS=v("--sans","system-ui,sans-serif"),MONO=v("--mono","ui-monospace,monospace"),W=720,S=2,PAD=28,IW=W-2*PAD,RH=58;
+  const tx=id=>String((document.getElementById(id)||{}).textContent||"").trim();
+  const ana=td=>{const s=td.querySelector(".sub");let t=td.textContent;if(s)t=t.slice(0,t.length-s.textContent.length);return[t.trim(),s?s.textContent.trim():""]};
+  const H=PAD+70+36+R.length*RH+64,cv=document.createElement("canvas");cv.width=W*S;cv.height=H*S;const x=cv.getContext("2d");x.scale(S,S);x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+  const Tx=(t,px,py,f,c,al)=>{x.font=f;x.fillStyle=c;x.textAlign=al||"left";x.textBaseline="alphabetic";x.fillText(t,px,py)};
+  let y=PAD+22;Tx("Son hareketler",PAD,y,"700 24px "+SANS,C.fg);Tx(tx("ksT"),W-PAD,y,"400 13px "+SANS,C.mut,"right");
+  y+=26;Tx(tx("ksHrT"),PAD,y,"400 14px "+SANS,C.mut);
+  y+=22;x.fillStyle="#0e1623";x.fillRect(PAD,y,IW,36);const X1=PAD+12,X2=PAD+200,X3=W-PAD-190,X4=W-PAD-12,fH="600 12px "+SANS;
+  Tx("HİSSE",X1,y+23,fH,C.mut);Tx("HAREKET",X2,y+23,fH,C.mut);Tx("İŞLEM FİYATI",X3,y+23,fH,C.mut,"right");Tx("SONUÇ",X4,y+23,fH,C.mut,"right");y+=36;
+  R.forEach((r,ri)=>{if(ri%2){x.fillStyle="rgba(255,255,255,.025)";x.fillRect(PAD,y,IW,RH)}x.fillStyle=C.line;x.fillRect(PAD,y+RH-1,IW,1);
+   const[k,ks]=ana(r.cells[0]);Tx(k,X1,y+25,"700 16px "+SANS,C.fg);if(ks)Tx(ks,X1,y+44,"400 12px "+SANS,C.mut);
+   const ch=r.cells[1].querySelector(".ch"),bt=ch?ch.textContent.trim():"",bc=!ch?C.mut:ch.classList.contains("new")?C.acc:ch.classList.contains("bad")?C.dn:ch.classList.contains("ok")?C.up:C.warn,[,hs]=ana(r.cells[1]);
+   x.font="600 12px "+SANS;const bw=x.measureText(bt).width+16;x.globalAlpha=.16;x.fillStyle=bc;if(x.roundRect){x.beginPath();x.roundRect(X2,y+10,bw,21,4);x.fill()}else x.fillRect(X2,y+10,bw,21);x.globalAlpha=1;Tx(bt,X2+8,y+25,"600 12px "+SANS,bc);if(hs)Tx(hs,X2,y+46,"400 12px "+SANS,C.mut);
+   Tx(ana(r.cells[2])[0],X3,y+34,"500 15px "+MONO,C.fg,"right");
+   const[st,ss]=ana(r.cells[3]),sc=/\bup\b/.test(r.cells[3].className)?C.up:/\bdn\b/.test(r.cells[3].className)?C.dn:C.fg;Tx(st,X4,y+25,"500 15px "+MONO,sc,"right");if(ss)Tx(ss,X4,y+44,"400 12px "+MONO,/\bmut\b/.test(r.cells[3].className)?C.mut:sc,"right");
+   y+=RH});
+  x.fillStyle="rgba(255,255,255,.08)";x.fillRect(PAD,H-PAD-22,IW,1);Tx("Sanal portföy · Veriler 15 dk gecikmelidir",PAD,H-PAD,"400 13px "+SANS,C.mut);Tx("Borsa Tarama Terminali",W-PAD,H-PAD,"700 14px "+SANS,v("--au","#d4a94a"),"right");
+  return cv}
+ async function hrKopyala(){const b=document.getElementById("hrC");const bil=(c)=>{b.classList.remove("ok","er");b.classList.add(c);clearTimeout(bil.t);bil.t=setTimeout(()=>b.classList.remove("ok","er"),2000)};
+  let cv;try{try{await document.fonts.ready}catch(e){}cv=hrGorsel()}catch(e){console.error(e);bil("er");b.title="Kopyalanacak hareket yok";return}
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png"));if(!blob){kartOnizle(cv);return}
+  try{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);bil("ok");b.title="Kopyalandı";return}catch(e){}
+  try{const dl=await window.claude?.use?.("downloads");if(dl){await dl.save({filename:"son_hareketler.png",data:blob});bil("ok");return}}catch(e){if(e&&e.code==="declined")return}
+  kartOnizle(cv)}
+ document.getElementById("hrC").addEventListener("click",hrKopyala);window.hrGorsel=hrGorsel;
  window.xuYaz=xuYaz;
  const orig=tvCek; tvCek=async function(){await orig();flash();blink();xuCanli()}; setInterval(blink,5000); setTimeout(blink,2000); setTimeout(xuCanli,500); setTimeout(vixCanli,300); setInterval(xuCanli,30000); setTimeout(()=>{if(!window.VXL&&window.render)try{render()}catch(e){}},6500);
 })();
