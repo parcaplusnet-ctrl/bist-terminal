@@ -1,0 +1,28 @@
+name: Amazon MX tarama
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * *"
+permissions:
+  contents: write
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r amazon-mx-tarayici/requirements.txt
+      - run: python amazon-mx-tarayici/tarayici.py tara
+        env:
+          SPAPI_CLIENT_ID: ${{ secrets.SPAPI_CLIENT_ID }}
+          SPAPI_CLIENT_SECRET: ${{ secrets.SPAPI_CLIENT_SECRET }}
+          SPAPI_REFRESH_TOKEN: ${{ secrets.SPAPI_REFRESH_TOKEN }}
+          SPAPI_SELLER_ID: ${{ secrets.SPAPI_SELLER_ID }}
+      - run: |
+          git config user.name "tarayici"
+          git config user.email "tarayici@users.noreply.github.com"
+          git add amazon-mx-tarayici/sonuclar
+          git diff --cached --quiet || (git commit -m "Amazon MX tarama sonucu" && git push)
