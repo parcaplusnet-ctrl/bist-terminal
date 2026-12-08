@@ -686,10 +686,12 @@ def _model_secim(a, B, V, KK, MJ, K, BAN, ACIK0, SECA, tarih, ban_elenen):
     kk_e = _kk_esik_gozden(V, tarih); tum = {s["kod"]: s for s in B.get("tum", [])}
     ret = {}; gecen = []; karar_gerek = []
     def el(n): ret[n] = ret.get(n, 0) + 1
-    for kod, sk in sirali[:kesim]:
+    # 08.12: yasaklı hisseler kalıcı olarak alınamaz; ilk sira_max sırayı işgal etmesinler diye aday sırası yasaklılar çıkarıldıktan sonra sayılır
+    # (08.12 17:16: ilk 3 sıranın ikisi yasaklıydı (TEHOL, GRTHO); bu haliyle aday yeri kalıcı olarak 1'e düşüyordu). Olumsuz haber ve açık takip sırayı tutar (geçici durum).
+    for kod, sk in [kv for kv in sirali if kv[0] in BAN][:10]: ban_elenen.append(kod)
+    for kod, sk in [kv for kv in sirali if kv[0] not in BAN][:kesim]:
         s = tum.get(kod)
         if s is None: el("tarama verisi yok"); continue
-        if kod in BAN: ban_elenen.append(kod); el("yasaklı"); continue
         if kod in ACIK0 or s.get("acik"): el("açık takipte"); continue
         if kk_e is not None and sk < kk_e: el("model eşiği"); continue
         if s.get("derinlik") == "Sığ": el("sığ"); continue
@@ -697,7 +699,13 @@ def _model_secim(a, B, V, KK, MJ, K, BAN, ACIK0, SECA, tarih, ban_elenen):
         k = K.get(kod)
         if not k: karar_gerek.append(kod); continue
         hp = float(k.get("haber_puan", 0))
-        if hp < 0: el("olumsuz KAP/haber"); continue
+        # 08.12: olumsuz haber kararı 5 gün hatırlanır. Haber kararını her tarama yeniden veriyordu; OZATD 08.12'de 12:16, 13:16 ve 16:16'da VBTS tedbiri nedeniyle elendi ama 15:16'da seçildi.
+        # Bir tarama olumsuz dediyse, sonraki taramalar aynı hisseyi 5 gün boyunca olumsuz sayar (karar.json'da "haber_temiz": true ile açıkça kaldırılabilir).
+        HO = V.setdefault("haber_olumsuz", {}); an_ = time.time()
+        for kk_ in [x for x, v in HO.items() if an_ - v.get("ts", 0) > 5 * 86400]: HO.pop(kk_, None)
+        if k.get("haber_temiz"): HO.pop(kod, None)
+        if hp < 0: HO[kod] = {"ts": an_, "tarih": tarih, "neden": str(k.get("haber", ""))[:200]}; el("olumsuz KAP/haber"); continue
+        if kod in HO: el("olumsuz KAP/haber (kayıtlı %s)" % HO[kod].get("tarih")); continue
         s = dict(s); s["pk"] = dict(s.get("pk") or {}); s["pk"]["KAP"] = hp; s["haber"] = k.get("haber", ""); s["model"] = sk; s["sira"] = sira[kod]; s["model_lab"] = sk
         # 07.12: stop, modelin eğitildiği kuralla aynı (sabit %2,5; saatlik kapanış). Radarın hisseye özel daha dar stopu model kuralıyla uyumsuzdu.
         s["stop"] = round(s["fiyat"] * (1 - STOP_TAVAN), 4); s["stop_yuzde"] = -STOP_TAVAN; s["stop_neden"] = "model kuralı (sabit, saatlik kapanış)"; s["hedef"] = round(s["fiyat"] * 1.05, 4)
@@ -715,7 +723,11 @@ def cmd_modeladay(a):
     dg = MJ.get("dogrulama") or {}; q = int(dg.get("kademe_yuzde") or 3); sirali = sorted(KK.items(), key=lambda kv: -kv[1]); kesim = max(1, round(len(sirali) * q / 100))
     sm = int(_secim_ayar().get("sira_max") or 0)
     if sm > 0: kesim = min(kesim, sm)
-    kod = [k for k, v in sirali[:kesim + 3]]
+    try: BAN = _ban_listesi(V)
+    except Exception: BAN = set()
+    HO = V.get("haber_olumsuz") or {}
+    kod = [k for k, v in [kv for kv in sirali if kv[0] not in BAN][:kesim + 3]]
+    if HO: print("KAYITLI OLUMSUZ HABER (5 gün geçerli; motor bu kodları kendisi eler, karar.json'a haber_puan 0 yazman yeterli; olumsuzluk kalktıysa \"haber_temiz\": true ekle):", " ".join(k for k in kod if k in HO) or "yok")
     print(f"MODEL ADAYLARI: {' '.join(kod)}")
     print(f"(evren {len(sirali)}, aday ilk {kesim} sıra + 3 yedek; bu kodlar için `haber --piyasa bist` çalıştırıp karar.json'a ekle)")
 

@@ -267,3 +267,12 @@ Kullanıcı isteği (07.12 akşam): "Sistemi baştan sona analiz et. En iyi şek
 - `rules.json secim.sira_max = 3`: aday yalnızca model sıralamasının ilk 3 hissesi. Üst sıralar filtreye (haber, açık takip, yasak) takılırsa alt sıralarla doldurulmaz; 0 seçim normaldir. Günlük üst sınır 5 (kullanıcı kararı) aynen kalır.
 - Anlık görüntülerle eğitim canlıya alınmadı: getirisi kapanış modeliyle aynı (+0,31 / +0,28), eğitim süresi 9 kat. 21.12 denetiminde canlı sonuçlarla yeniden bakılır.
 - Sınıflandırıcı hedef, mutlak getiri modeli ve rejim süzgeci reddedildi (yukarıdaki tablo).
+
+### 08.12 (akşam) İki günlük sonuç denetimi: iki süreç kusuru düzeltildi
+
+Kullanıcı sorusu: "öğrenmede hatalar var, iki gündür zarar ediyor sistem?" Ölçüm: kasa 07.12 -%0,31, 08.12 -%0,62 (iki günde yaklaşık -%0,9); BIST 100 aynı iki günde yaklaşık -%2,5. Ölçü 3 modelin 10 seçiminden 3'ü sonuçlandı (1 hedef, 2 stop), 7'si açık. İki gün ve 3 sonuç, modelin iyi ya da kötü olduğunu göstermez; ileri testte de düşen piyasada modelin seçimleri ekside kalıyordu (son 60 gün). Model ya da etiket hatası bulunmadı; iki süreç kusuru bulundu:
+
+1. **Haber kararı tutarsızdı.** Haber kararını her tarama yeniden veriyor. OZATD 08.12'de 12:16, 13:16 ve 16:16'da VBTS tedbiri nedeniyle elendi, 15:16'da seçildi. Düzeltme: olumsuz haber kararı `veri.json haber_olumsuz` içinde 5 gün hatırlanır; motor o hisseyi sonraki taramalarda kendisi eler (`karar.json` içinde `"haber_temiz": true` ile kaldırılabilir).
+2. **Yasaklı hisseler aday sırasını işgal ediyordu.** `sira_max = 3` yasaklılar dahil sayılıyordu; 08.12 17:16'da ilk 3 sıranın ikisi yasaklıydı (TEHOL, GRTHO). Düzeltme: aday sırası yasaklılar çıkarıldıktan sonra sayılır. Olumsuz haber ve açık takip sırayı tutmaya devam eder (geçici durum; alt sıralarla doldurulmaz).
+
+Bilinen sınır: ileri testte haber süzgeci yok. Modelin en üst sıraları sık sık tedbirli / spekülatif hisseler; canlıda bunlar elenince seçilenler, testteki "ilk 3" ile birebir aynı küme değil. Bunun etkisi ancak canlı sonuçlarla ölçülür (21.12 denetimi).
