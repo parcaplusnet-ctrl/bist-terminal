@@ -801,7 +801,7 @@ $("toast").addEventListener("click",()=>$("toast").hidden=true);
 
 /* TradingView canlı fiyat akışı: tarayıcı doğrudan TradingView'den okur (15 dk gecikmeli ama sürekli), görev/limit kullanmaz */
 let TV=null,TVET="",TVERR=0,TVIL=true,TVUY=new Set(),TVSON="";
-function tvKodlar(){const s=new Set();if(!D)return[];((D.kasa||{}).acik||[]).forEach(p=>s.add(p.kod));(D.history||[]).forEach(r=>{if(r.sonuc==="Bekliyor")s.add(r.kod)});return[...s]}
+function tvKodlar(){const s=new Set(),S=D||window.DP;if(!S)return[];((S.kasa||{}).acik||[]).forEach(p=>s.add(p.kod));(S.history||[]).forEach(r=>{if(r.sonuc==="Bekliyor")s.add(r.kod)});return[...s]}
 function tvApply(){if(!D||!TV)return;const K=D.kasa;
  (D.history||[]).forEach(r=>{if(r.sonuc!=="Bekliyor")return;const f=TV.f[r.kod];if(!f||!r.giris)return;const d=f/r.giris-1;r.degisim=d;r.kontrol_fiyat=f;r.kontrol="TV "+TV.hm;if(r.max_degisim==null||d>r.max_degisim)r.max_degisim=d;if(r.min_degisim==null||d<r.min_degisim)r.min_degisim=d});
  if(K&&K.ozet&&K.acik){const km=K.komisyon||0;let av=0,ak=0;K.acik.forEach(p=>{const f=TV.f[p.kod];if(f){p.fiyat=f;p.deger=p.adet*f;p.kar_tl=p.deger-p.maliyet-p.deger*km;p.kar_yuzde=p.kar_tl/p.maliyet}av+=p.deger;ak+=p.kar_tl});
@@ -958,7 +958,7 @@ let SP=[];function onLive(d){LIVE=d;const was=liveOn;liveOn=d&&d.durum==="tarani
 
 /* ilk çizim: kartlar önce eski (tarama anı) rakamla çizilip sonra canlı fiyatla değişmesin diye TradingView ilk yanıtı en fazla 2,5 sn beklenir */
 let ILK=false;function canliBekle(){if(ILK)return Promise.resolve();return new Promise(res=>{const t0=Date.now();(function k(){const h=(TV||TVERR>0)&&window.XUL&&window.VXL;if(h||Date.now()-t0>2500){ILK=true;res()}else setTimeout(k,50)})()})}
-function load(){fetch("veri.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;return canliBekle().then(()=>{D=j;eskiDuzelt(D);applyFiyat();render()})}).catch(()=>txt($("tT"),"Tarama verisi okunamadı, sayfayı yenileyin."))}
+function load(){fetch("veri.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;window.DP=j;if(!ILK&&!TV)tvCek();return canliBekle().then(()=>{D=j;eskiDuzelt(D);applyFiyat();tvApply();render()})}).catch(()=>txt($("tT"),"Tarama verisi okunamadı, sayfayı yenileyin."))}
 load();setInterval(()=>{if(!liveOn)load()},60000);setInterval(()=>{if(LIVE)onLive(LIVE);txt($("nxt"),nextScan())},60000);
 (async()=>{try{const db=await window.claude?.use?.("db");if(!db)return;db.doc("canli/durum").onSnapshot(s=>{if(s.exists)onLive(s.data())},()=>{});db.doc("canli/fiyat").onSnapshot(s=>{if(s.exists)onFiyat(s.data())},()=>{});db.doc("canli/lab").onSnapshot(s=>{if(s.exists){LC=s.data();labSec()}},()=>{})}catch(e){}})();
 /* GitHub: Claude veritabanı yok; canlı belgeler depodaki canli/*.json dosyalarından okunur (eşitleme görevi günceller) */
