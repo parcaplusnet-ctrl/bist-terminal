@@ -1,33 +1,5 @@
 [
  {
-  "id": "bosluk_guclu_kapanis",
-  "aciklama": "Güne +%1 üstü boşlukla açıldı ve gün yükseğine yakın kapattı (üst %30)",
-  "kod": "ek(\"bosluk_guclu_kapanis\", \"Güne +%1 üstü boşlukla açıldı ve gün yükseğine yakın kapattı (üst %30)\", lambda d: (d.bosluk >= 0.01) & (d.clpos >= 0.7))",
-  "tarih": "19.11",
-  "ilk_olcum": {
-   "oran": 0.2481,
-   "stop": 0.4236,
-   "fark": 0.043,
-   "getiri_fark": 0.085,
-   "ornek": 6575,
-   "durum": "test"
-  }
- },
- {
-  "id": "sikisma_yesil_mum",
-  "aciklama": "Bollinger bantları 6 ayın en dar seviyesine yakınken +%2 üstü yeşil mum",
-  "kod": "ek(\"sikisma_yesil_mum\", \"Bollinger bantları 6 ayın en dar seviyesine yakınken +%2 üstü yeşil mum\", lambda d: (d.bbw_min120 == 1) & (d.govde >= 0.02))",
-  "tarih": "20.11",
-  "ilk_olcum": {
-   "oran": 0.2643,
-   "stop": 0.3923,
-   "fark": 0.0313,
-   "getiri_fark": 0.152,
-   "ornek": 2804,
-   "durum": "test"
-  }
- },
- {
   "id": "cekic_dip_yakin",
   "aciklama": "Uzun alt fitilli mum (aralığın yarısından fazlası) ve fiyat 20 günlük dibe %5 içinde",
   "kod": "ek(\"cekic_dip_yakin\", \"Uzun alt fitilli mum (aralığın yarısından fazlası) ve fiyat 20 günlük dibe %5 içinde\", lambda d: (d.alt_fitil >= 0.5) & (d.dist_dip20 <= 0.05))",
@@ -417,6 +389,34 @@
    "getiri_fark": -0.077,
    "ornek": 21534,
    "durum": "test"
+  }
+ },
+ {
+  "id": "bosluk_asagi_guclu_donus",
+  "aciklama": "Güne -%2 ve altı boşlukla açıldı ama gün +%2 ve üstü yeşil gövdeyle kapandı (düşüşü geri aldı)",
+  "kod": "ek(\"bosluk_asagi_guclu_donus\", \"Güne -%2 ve altı boşlukla açıldı ama gün +%2 ve üstü yeşil gövdeyle kapandı (düşüşü geri aldı)\", lambda d: (d.bosluk <= -0.02) & (d.govde >= 0.02))",
+  "tarih": "08.12",
+  "ilk_olcum": {
+   "oran": 0.2439,
+   "stop": 0.5514,
+   "fark": 0.0126,
+   "getiri_fark": -0.41,
+   "ornek": 9148,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "sakin_tepe_kirilimi",
+  "aciklama": "55 günün en yükseğinde kapanış, ATR %3 altı ve hacim ortalamanın 1,5 katından az (sessiz kırılım)",
+  "kod": "ek(\"sakin_tepe_kirilimi\", \"55 günün en yükseğinde kapanış, ATR %3 altı ve hacim ortalamanın 1,5 katından az (sessiz kırılım)\", lambda d: (d.yeni_tepe55 > 0) & (d.atrp < 0.03) & (d.rv < 1.5))",
+  "tarih": "08.12",
+  "ilk_olcum": {
+   "oran": 0.1772,
+   "stop": 0.2529,
+   "fark": -0.0541,
+   "getiri_fark": 0.152,
+   "ornek": 1558,
+   "durum": "elendi"
   }
  }
 ]
