@@ -842,7 +842,7 @@ function s2Lab(){if(!S2||!$("skT"))return;const K=S2.karsilastirma||{},T=S2.test
  const I=(T.son_104||{}).ic||{},J=(T.son_26||{}).ic||{},AD={net5:"Net akış (5 gün)",ivme:"İvme",rs:"Göreli güç",kayma:"Para kayması (5 gün)",uyum:"Uyum"},AG=S2.agirlik||{},AK={net5:"net",ivme:"ivme",rs:"rs",kayma:"kayma",uyum:"uyum"};
  table($("skB"),[["Parça","l"],"Skor ağırlığı","Son 104 hafta","Son 26 hafta"],Object.keys(AD).map(a=>r=>{cell(r,AD[a],"l");cell(r,num(AG[AK[a]]),"num");cell(r,f2(I[a]),"num "+cls(I[a]));cell(r,f2(J[a]),"num "+cls(J[a]))}));
  txt($("skN"),(dec?`Karar gerekçesi: ${k.neden} `:"")+"Karar kuralı: 4 canlı hafta dolunca ortalama sıra korelasyonu yüksek olan kalır (fark 0,05 altındaysa ilk 3 + son 3 isabeti, o da eşitse v1 kalır). Kaybeden sürüm sayfadan kaldırılır. Sıra korelasyonu 0 rastgele, +1 kusursuz demektir; 0,10 altı ayırt edici değildir. "+(S2.not||"")+" ABD sektörleri v1 ile devam eder.")}
-function s2Yukle(){fetch("sektor2.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sektorler){S2=j;try{bistCiz();s2Lab()}catch(e){console.error(e)}}}).catch(()=>{})}
+function s2Yukle(){fetch("sektor2.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sektorler){S2=j;try{bistCiz();s2Lab()}catch(e){console.error(e)}}}).catch(()=>{})}
 s2Yukle();setInterval(s2Yukle,600000);
 /* model canlı sınama (model_canli.json: motor/model_canli.py üretir, gece görevi yeniler) */
 let MC=null;
@@ -854,7 +854,7 @@ function mkCiz(){if(!MC||!$("mkT"))return;const B=MC.bantlar||{},F=MC.en_iyi3_fa
  table($("mkG"),[["Gün","l"],["Model","l"],"Puanlanan","En iyi 1","En iyi 3","Tümü","Sıra korelasyonu"],(MC.gunler||[]).slice().reverse().map(g=>r=>{cell(r,g.gun+" "+(g.saat||""),"l");cell(r,g.model||"eski","l");cell(r,g.puanlanan,"num");if(g.durum!=="sonuçlandı"){const c=cell(r,g.durum,"l wrapt");c.colSpan=4;return}
   cell(r,f2(g["en iyi 1"].ort),"num "+cls(g["en iyi 1"].ort));cell(r,f2(g["en iyi 3"].ort),"num "+cls(g["en iyi 3"].ort));cell(r,f2(g["tümü"].ort),"num "+cls(g["tümü"].ort));cell(r,f2(g.ic),"num "+cls(g.ic))}));
  txt($("mkN"),(MC.ozet?MC.ozet+". ":"")+(F&&F.t!=null?`En iyi 3 ile tümü arasındaki günlük fark t değeri ${num(F.t)} (2 üstü anlamlı). `:"")+(I.ort!=null?`Ortalama günlük sıra korelasyonu ${f2(I.ort)} (${I.gun} gün). `:"")+(MC.rejim&&Object.keys(MC.rejim).length?"Rejim bazında en iyi 3 eksi tümü (günlük ortalama getiri farkı): "+Object.entries(MC.rejim).map(([k,v])=>`${{dusus:"düşüş",yatay:"yatay",yukselis:"yükseliş"}[k]||k} ${f2(v.fark)} (${v.gun} gün)`).join(", ")+". ":"")+(MC.yontem||""))}
-function mkYukle(){fetch("model_canli.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){MC=j;try{mkCiz()}catch(e){console.error(e)}}}).catch(()=>{})}
+function mkYukle(){fetch("model_canli.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){MC=j;try{mkCiz()}catch(e){console.error(e)}}}).catch(()=>{})}
 mkYukle();setInterval(mkYukle,600000);
 let RJ=null;
 const gP=(v,d)=>v==null||isNaN(v)?"—":(v>=0?"+":"")+Number(v).toFixed(d==null?1:d).replace(".",",")+"%";
@@ -941,7 +941,7 @@ async function gkKopyala(){const b=document.getElementById("gkC");const bil=c=>{
  try{const dl=await window.claude?.use?.("downloads");if(dl){await dl.save({filename:"golge_kasa.png",data:blob});bil("ok");return}}catch(e){if(e&&e.code==="declined")return}
  kartOnizle(cv)}
 document.getElementById("gkC").addEventListener("click",gkKopyala);
-function gkYukle(){fetch("rejim.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){RJ=j;gk()}}).catch(()=>{})}
+function gkYukle(){fetch("rejim.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){RJ=j;gk()}}).catch(()=>{})}
 gkYukle();setInterval(gkYukle,600000);
 
 /* canlı tarama (canli/durum) */
@@ -958,7 +958,7 @@ let SP=[];function onLive(d){LIVE=d;const was=liveOn;liveOn=d&&d.durum==="tarani
 
 /* ilk çizim: kartlar önce eski (tarama anı) rakamla çizilip sonra canlı fiyatla değişmesin diye TradingView ilk yanıtı en fazla 2,5 sn beklenir */
 let ILK=false;function canliBekle(){if(ILK)return Promise.resolve();return new Promise(res=>{const t0=Date.now();(function k(){const h=(TV||TVERR>0)&&window.XUL&&window.VXL;if(h||Date.now()-t0>2500){ILK=true;res()}else setTimeout(k,50)})()})}
-function load(){fetch("veri.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;return canliBekle().then(()=>{D=j;eskiDuzelt(D);applyFiyat();render()})}).catch(()=>txt($("tT"),"Tarama verisi okunamadı, sayfayı yenileyin."))}
+function load(){fetch("veri.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;return canliBekle().then(()=>{D=j;eskiDuzelt(D);applyFiyat();render()})}).catch(()=>txt($("tT"),"Tarama verisi okunamadı, sayfayı yenileyin."))}
 load();setInterval(()=>{if(!liveOn)load()},60000);setInterval(()=>{if(LIVE)onLive(LIVE);txt($("nxt"),nextScan())},60000);
 (async()=>{try{const db=await window.claude?.use?.("db");if(!db)return;db.doc("canli/durum").onSnapshot(s=>{if(s.exists)onLive(s.data())},()=>{});db.doc("canli/fiyat").onSnapshot(s=>{if(s.exists)onFiyat(s.data())},()=>{});db.doc("canli/lab").onSnapshot(s=>{if(s.exists){LC=s.data();labSec()}},()=>{})}catch(e){}})();
 /* GitHub: Claude veritabanı yok; canlı belgeler depodaki canli/*.json dosyalarından okunur (eşitleme görevi günceller) */
@@ -1170,7 +1170,7 @@ function hisse(kod){SKOD=kod;const B=$("modB");B.innerHTML="";
 /* güncel aday/izleme kaydı olmayan hisseler için son taramadan (gözlem arşivi) not üret */
 let ARSK="",ARSP=null;
 function arsivYukle(){const m=String((D.son_tarama||{}).tarama||D.guncelleme||"").match(/(\d{2})\.(\d{2})/);if(!m)return Promise.resolve(null);const u=`arsiv/gozlem_bist_${new Date().getFullYear()}-${m[2]}-${m[1]}.json`,k=u+"|"+D.guncelleme;
- if(ARSP&&ARSK===k)return ARSP;ARSK=k;ARSP=fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(a=>a?{a,gun:m[1]+"."+m[2]}:null).catch(()=>null);return ARSP}
+ if(ARSP&&ARSK===k)return ARSP;ARSK=k;ARSP=fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(a=>a?{a,gun:m[1]+"."+m[2]}:null).catch(()=>null);return ARSP}
 function arsivNot(kod,p){arsivYukle().then(R=>{if(!p.isConnected)return;
  if(!R){p.textContent="Son tarama arşivi okunamadı. Hisse son taramada aday ya da izleme listesinde değildi.";return}
  const a=R.a,T=a.taramalar||[],s=T[T.length-1],ix=i=>a.cols.indexOf(i);const row=s&&(s.rows||[]).find(r=>UC(r[0])===kod);
