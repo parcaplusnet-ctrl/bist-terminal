@@ -6581,7 +6581,7 @@
    ]
   }
  },
- "guncelleme": "08.12 13:18",
+ "guncelleme": "08.12 14:18",
  "gun_sayisi": 14,
  "nedenler": {
   "PASEU": {
@@ -11828,6 +11828,106 @@
    {
     "ts": 1782446356,
     "baslik": "Birlik Mensucat'a ilişkin pay devri ve toptan alış satış işlemi tamamlandı"
+   }
+  ],
+  "2026-12-08|MAGEN": [
+   {
+    "ts": 1795492782,
+    "baslik": "VBTS kapsamında MAGEN.E, LYDYE.E, ISVEA.E, BULGS.E ve IHLGM.E payları seans başından 23 Aralık seans sonuna kadar açığa satışa ve kredili iş"
+   },
+   {
+    "ts": 1794801745,
+    "baslik": "Margün Enerji: Hez Enerji, Aydın/Germenci'de kurulmasi planlanan HEZ MORALI JES-2 elektrik üretim tesisi için önlisans başvurusunda bulundu"
+   },
+   {
+    "ts": 1794251007,
+    "baslik": "• MAGEN Margün Enerji Üretim Sanayi ve Tic. konsolide bilanço 2026 9 aylık net karı 659,875,979 TL (Önceki: 409,826,283 TL net kar)"
+   },
+   {
+    "ts": 1790763411,
+    "baslik": "ÇED duyurusu - Margün Jeotermal Enerji Üretim"
+   },
+   {
+    "ts": 1789984093,
+    "baslik": "ÇED Duyurusu -  Margün Jeotermal Enerji"
+   },
+   {
+    "ts": 1787167621,
+    "baslik": "MAGEN Margün Enerji Üretim Sanayi ve Tic. konsolide bilanço 2026 6 aylık net karı 1,141,260,432 TL (Önceki: 571,328,385 TL net kar)"
+   },
+   {
+    "ts": 1784606445,
+    "baslik": "Margün Enerji Jeotermal Sondaj Proje Yönetimi ve Kuyu Mühendisliği Hizmet Sözleşmesi İmzaladı"
+   },
+   {
+    "ts": 1783051168,
+    "baslik": "BIST Geri Alım Endeksi dönemsel değişiklikleri açıklandı"
+   },
+   {
+    "ts": 1781755213,
+    "baslik": "SPK tarafından verilen idari para cezaları - 3"
+   },
+   {
+    "ts": 1781582375,
+    "baslik": "Borsa İstanbul, endekslerde kullanılan fiili dolaşımdaki pay oranı değişikliklerini açıkladı"
+   },
+   {
+    "ts": 1781246090,
+    "baslik": "Margün Enerji, geri alım programı başlatılmasına karar verdi"
+   },
+   {
+    "ts": 1781150393,
+    "baslik": "VBTS kapsamında MAGEN.E payları seans başından 10 Temmuz seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   }
+  ],
+  "2026-12-08|EMKEL": [
+   {
+    "ts": 1794283213,
+    "baslik": "SPK, 17 şirkete 30.09.2026 tarihli finansal raporlarının KAP'a bildirimi ile ilgili olarak ek süre verdi"
+   },
+   {
+    "ts": 1794196754,
+    "baslik": "EMEK Elektrik: Şirketimiz gecikmiş maaşları ödemiş olup, üretim devam etmektedir"
+   },
+   {
+    "ts": 1787153446,
+    "baslik": "EMKEL Emek Elektrik Endüstrisi konsolide bilanço 2026 6 aylık net zararı 172,852,717 TL (Önceki: 8,272,436 TL net kar)"
+   },
+   {
+    "ts": 1779422375,
+    "baslik": "Borsa İstanbul , BIST KOBİ Sanayi Endeksi Dönemsel Endeks değişikliklerini açıkladı"
+   },
+   {
+    "ts": 1774497612,
+    "baslik": "VBTS kapsamında EMKEL.E, FONET.E ve MSGYO.E payları seans başından 24 Nisan seans sonuna kadar açığa satışa ve kredili işlemlere konu edilem"
+   },
+   {
+    "ts": 1771350452,
+    "baslik": "EMKEL Emek Elektrik Endüstrisi konsolide bilanço 2025 Yıllık net zararı 56,667,893 TL (Önceki: 14,784,201 TL net zarar)"
+   },
+   {
+    "ts": 1768484729,
+    "baslik": "KAP: EMKEL  [ ] EMEK ELEKTRİK ENDÜSTRİSİ A.Ş.  Kredi Derecelendirmesi"
+   },
+   {
+    "ts": 1768479983,
+    "baslik": "KAP: JCRAV  [EMKEL ] JCR AVRASYA DERECELENDİRME A.Ş.  Kredi Derecelendirmesi"
+   },
+   {
+    "ts": 1768398853,
+    "baslik": "KAP:   [EMKEL ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
+   },
+   {
+    "ts": 1767844837,
+    "baslik": "VBTS kapsamında BIGTK.E ve EMKEL.E payları seans başından 6 Şubat seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1767799911,
+    "baslik": "KAP:   [BIGTK EMKEL ] BORSA İSTANBUL A.Ş.  BISTECH Pay Piyasası Alım Satım Sistemi Duyurusu"
+   },
+   {
+    "ts": 1762833824,
+    "baslik": "VBTS kapsamında ADESE.E ve EMKEL.E payları seans başından 10 Aralık seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
    }
   ]
  },
