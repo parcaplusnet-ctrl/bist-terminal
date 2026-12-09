@@ -7229,7 +7229,7 @@
    ]
   }
  },
- "guncelleme": "09.12 15:18",
+ "guncelleme": "09.12 16:21",
  "gun_sayisi": 15,
  "nedenler": {
   "PASEU": {
@@ -13248,6 +13248,106 @@
    {
     "ts": 1781582375,
     "baslik": "Borsa İstanbul, endekslerde kullanılan fiili dolaşımdaki pay oranı değişikliklerini açıkladı"
+   }
+  ],
+  "2026-12-09|SKTAS": [
+   {
+    "ts": 1794247218,
+    "baslik": "SKTAS Söktaş Tekstil Sanayi ve Tic. konsolide bilanço 2026 9 aylık net karı 5,816,514 TL (Önceki: 119,652,554 TL net zarar)"
+   },
+   {
+    "ts": 1786997137,
+    "baslik": "SKTAS Söktaş Tekstil Sanayi ve Tic. konsolide bilanço 2026 6 aylık net karı 17,449,380 TL (Önceki: 162,162,201 TL net zarar)"
+   },
+   {
+    "ts": 1776657538,
+    "baslik": "Mart ayında Dahilde İşleme İzin Belgesi alan BİST firmaları"
+   },
+   {
+    "ts": 1771354818,
+    "baslik": "SKTAS Söktaş Tekstil Sanayi ve Tic. konsolide bilanço 2025 Yıllık net zararı 240,241,452 TL (Önceki: 607,810,891 TL net zarar)"
+   },
+   {
+    "ts": 1769788242,
+    "baslik": "KAP: SKTAS  [ ] SÖKTAŞ TEKSTİL SANAYİ VE TİCARET A.Ş.  Kredi Derecelendirmesi"
+   },
+   {
+    "ts": 1769786211,
+    "baslik": "KAP: JCRAV  [SKTAS ] JCR AVRASYA DERECELENDİRME A.Ş.  Kredi Derecelendirmesi"
+   },
+   {
+    "ts": 1768803061,
+    "baslik": "KAP:   [DSTKF EUREN LIDFA LYDHO PP4 SKTAS TERA TP2 TRA ] KAMUYU AYDINLATMA PLATFORMU  Kamuyu Aydınlatma Platformu Duyurusu"
+   },
+   {
+    "ts": 1768398873,
+    "baslik": "KAP:   [SKTAS ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
+   },
+   {
+    "ts": 1765857630,
+    "baslik": "Söktaş, Ar-Ge faaliyetlerine istinaden, İzmir/Karşıyaka'da şube açılmasına karar verdi"
+   },
+   {
+    "ts": 1763351968,
+    "baslik": "VBT kapsamında SKTAS.E payları seans başından 16 Aralık seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1762833674,
+    "baslik": "SKTAS Söktaş Tekstil Sanayi ve Tic. konsolide bilanço 2025 9 aylık net zararı 92,230,911 TL (Önceki: 265,893,425 TL net zarar)"
+   },
+   {
+    "ts": 1761105576,
+    "baslik": "Söktaş Tekstil'in fabrika çatı alanlarında kurulu Söktaş-1 GES ve Söktaş-2 GES projeleri tamamlandı"
+   }
+  ],
+  "2026-12-09|BRKVY": [
+   {
+    "ts": 1793373562,
+    "baslik": "BRKVY Birikim Varlık Yönetim solo bilanço 2026 9 aylık net karı 237,978,000 TL (Önceki: 241,681,000 TL net kar)"
+   },
+   {
+    "ts": 1792727976,
+    "baslik": "Garanti Bankası, Birikim Varlık Yönetim'in kazandığı 1 ticari nitelikli pörtföyün ihalesini iptal etti"
+   },
+   {
+    "ts": 1792382358,
+    "baslik": "Birikim Varlık Yönetim, Garanti Bankası'nın tahsili gecikmiş alacak satışında 1 ticari nitelikli portföyün ihalesini kazandı"
+   },
+   {
+    "ts": 1790222365,
+    "baslik": "Birikim Varlık ING Bank'ın tahsili gecikmiş alacak satışında 1 bireysel nitelikli  portföyün ihalesini kazandı"
+   },
+   {
+    "ts": 1789703987,
+    "baslik": "Birikim Varlık Yönetim, yurt içinde nitelikli yatırımcılara yönelik olarak toplam 3 milyar TL’ye kadar borçlanma aracı ihraç edilmesi amacıy"
+   },
+   {
+    "ts": 1789358395,
+    "baslik": "Birikim Varlık Yönetim, Garanti Bankası'nın tahsili gecikmiş alacak satışında toplam 1 bireysel nitelikli  portföyün ihalesini kazandı"
+   },
+   {
+    "ts": 1787198354,
+    "baslik": "Birikim Varlık, İş Bankası'nın tahsili gecikmiş alacak satışında toplam 377,4 milyon TL anaparaya sahip 1 bireysel nitelikli  portföyün ihal"
+   },
+   {
+    "ts": 1786374883,
+    "baslik": "BRKVY Birikim Varlık Yönetim solo bilanço 2026 6 aylık net karı 188,820,000 TL (Önceki: 177,322,000 TL net kar)"
+   },
+   {
+    "ts": 1783915181,
+    "baslik": "Birikim Varlık, Denizbank'ın tahsili gecikmiş alacak satışında toplam 425,7 milyon TL anaparaya sahip 1 bireysel nitelikli  portföyün ihales"
+   },
+   {
+    "ts": 1782273613,
+    "baslik": "İş Bankası, takipteki krediler portföyünün 3.9 milyar TL tutarındaki kısmını oluşturan alacaklarını 727.1 milyon TL'ye 9 farklı şirkete devr"
+   },
+   {
+    "ts": 1781236762,
+    "baslik": "Birikim Varlık, Denizbank'ın tahsili gecikmiş alacak satışında toplam 204,9 milyon TL anaparaya sahip 1 bireysel nitelikli  portföyün ihales"
+   },
+   {
+    "ts": 1780631953,
+    "baslik": "Birikim Varlık Yönetim, İş Bankası'nın tahsili gecikmiş alacak satışında toplam 380,7 milyon TL anaparaya sahip 1 bireysel nitelikli  portfö"
    }
   ]
  },
