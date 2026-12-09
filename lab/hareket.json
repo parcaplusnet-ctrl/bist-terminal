@@ -7229,7 +7229,7 @@
    ]
   }
  },
- "guncelleme": "09.12 17:18",
+ "guncelleme": "09.12 21:45",
  "gun_sayisi": 15,
  "nedenler": {
   "PASEU": {
@@ -12892,6 +12892,10 @@
   ],
   "2026-12-09|KGYO": [
    {
+    "ts": 1796788756,
+    "baslik": "VBTS kapsamında KGYO.E payları seans başından 8 Ocak seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
     "ts": 1795492782,
     "baslik": "Koray GYO, İstanbul/Göktürk'de bulunan konut niteliğindeki 7 adet bağımsız bölüm için \"Sat ve Geri Kirala\" adı altında finansman işlemi yapa"
    },
@@ -12934,10 +12938,6 @@
    {
     "ts": 1786075163,
     "baslik": "Koray GYO, ihraç etiği finansman bonolarının geri alınmasına ve bu kapsamda kaynak ayrılmasına karar verdi"
-   },
-   {
-    "ts": 1785729572,
-    "baslik": "Koray GYO, kredi teminatı kapsamında bir taşınmazı üzerinde ipotek tesis edilmesini kararlaştırdı"
    }
   ],
   "2026-12-09|SOHOE": [
@@ -13539,185 +13539,185 @@
  ],
  "oto_seri": {
   "modül Dip=+|modül Hacim=+": {
-   "gun": "2026-12-08",
-   "sayi": 8
+   "gun": "2026-12-09",
+   "sayi": 9
   },
   "hafta=≥+%10": {
-   "gun": "2026-12-08",
-   "sayi": 7
+   "gun": "2026-12-09",
+   "sayi": 8
   },
   "sinyal=hacimle yükseldi": {
-   "gun": "2026-12-08",
-   "sayi": 7
+   "gun": "2026-12-09",
+   "sayi": 8
   },
   "modül Hacim=+|teknik G=Nötr": {
-   "gun": "2026-12-08",
-   "sayi": 7
+   "gun": "2026-12-09",
+   "sayi": 8
   },
   "gün=<-%3": {
-   "gun": "2026-12-08",
-   "sayi": 6
+   "gun": "2026-12-09",
+   "sayi": 7
   },
   "hafta=≥+%10|modül Hacim=+": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "1 ay zirve=zirveye %5-15|hafta=≥+%10": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "hafta=≥+%10|piyasa değeri=1,5-10 mlr": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "3P kriter=8-10|hafta=≥+%10": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "3P kriter=11-12|modül Hacim=+": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "1 ay zirve=zirveye %5-15|1 ay=≥+%25": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "gün=<-%3|puan=<3": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "3P kriter=0-3|gün=<-%3": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "1 ay zirve=zirveye >%15|gün=<-%3": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "gün=<-%3|modül Trend=0": {
-   "gun": "2026-12-08",
-   "sayi": 5
+   "gun": "2026-12-09",
+   "sayi": 6
   },
   "hafta=≥+%10|modül Dip=+": {
-   "gun": "2026-12-08",
-   "sayi": 4
+   "gun": "2026-12-09",
+   "sayi": 5
   },
   "1 ay zirve=zirveye >%15|puan=3-5": {
-   "gun": "2026-12-08",
-   "sayi": 4
+   "gun": "2026-12-09",
+   "sayi": 5
   },
   "RSI G=45-55|hafta=≥+%10": {
-   "gun": "2026-12-08",
-   "sayi": 4
+   "gun": "2026-12-09",
+   "sayi": 5
   },
   "RSI G=55-65|piyasa değeri=1,5-10 mlr": {
-   "gun": "2026-12-08",
-   "sayi": 4
+   "gun": "2026-12-09",
+   "sayi": 5
   },
   "gün=+%1/+%3|teknik 1S=Al": {
-   "gun": "2026-12-08",
-   "sayi": 4
+   "gun": "2026-12-09",
+   "sayi": 5
   },
   "1 ay zirve=zirveye %5-15|RSI G=55-65": {
-   "gun": "2026-12-08",
-   "sayi": 4
+   "gun": "2026-12-09",
+   "sayi": 5
   },
   "modül Hacim=+|puan=5-6": {
-   "gun": "2026-12-08",
-   "sayi": 4
+   "gun": "2026-12-09",
+   "sayi": 5
   },
   "likidite (günlük ciro)=<5 mn|teknik 1S=Güçlü Sat": {
-   "gun": "2026-12-08",
-   "sayi": 4
+   "gun": "2026-12-09",
+   "sayi": 5
   },
   "likidite (günlük ciro)=<5 mn|teknik 4S=Güçlü Sat": {
-   "gun": "2026-12-08",
-   "sayi": 4
+   "gun": "2026-12-09",
+   "sayi": 5
   },
   "3P kriter=8-10|modül Hacim=+": {
-   "gun": "2026-12-08",
-   "sayi": 3
+   "gun": "2026-12-09",
+   "sayi": 4
   },
   "likidite (günlük ciro)=≥100 mn|teknik G=Nötr": {
-   "gun": "2026-12-08",
-   "sayi": 3
+   "gun": "2026-12-09",
+   "sayi": 4
   },
   "gün=+%1/+%3|hafta=≥+%10": {
-   "gun": "2026-12-08",
-   "sayi": 3
+   "gun": "2026-12-09",
+   "sayi": 4
   },
   "RSI G=55-65|likidite (günlük ciro)=20-50 mn": {
-   "gun": "2026-12-08",
-   "sayi": 3
+   "gun": "2026-12-09",
+   "sayi": 4
   },
   "gün=<-%3|modül Hacim=0": {
-   "gun": "2026-12-08",
-   "sayi": 2
+   "gun": "2026-12-09",
+   "sayi": 3
   },
   "gün=<-%3|hacim=<0,5x": {
-   "gun": "2026-12-08",
-   "sayi": 2
+   "gun": "2026-12-09",
+   "sayi": 3
   },
   "gün=<-%3|teknik 1S=Güçlü Sat": {
-   "gun": "2026-12-08",
-   "sayi": 2
+   "gun": "2026-12-09",
+   "sayi": 3
   },
   "gün=<-%3|piyasa değeri=<1,5 mlr": {
-   "gun": "2026-12-08",
-   "sayi": 2
+   "gun": "2026-12-09",
+   "sayi": 3
   },
   "gün=<-%3|hafta=<-%5": {
-   "gun": "2026-12-08",
-   "sayi": 2
+   "gun": "2026-12-09",
+   "sayi": 3
   },
   "1 ay zirve=zirveye >%15|RSI G=45-55": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "gün=<-%3|teknik 4S=Güçlü Sat": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "günlük trend=aşağı|hacim=1,5-3x": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "hafta=≥+%10|puan=5-6": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "1 ay=≥+%25|likidite (günlük ciro)=20-50 mn": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "3P kriter=11-12|günlük trend=aşağı": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "hafta=≥+%10|likidite (günlük ciro)=20-50 mn": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "1 ay zirve=zirveye >%15|3P kriter=8-10": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "1 ay zirve=zirveye >%15|RSI 1S=<30": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "hafta=+%5/+%10|modül RSI-MACD=+": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "RSI 1S=<30|piyasa değeri=<1,5 mlr": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   },
   "1 ay=<-%10|RSI 1S=<30": {
-   "gun": "2026-12-08",
-   "sayi": 1
+   "gun": "2026-12-09",
+   "sayi": 2
   }
  },
- "oto_son": "08.12 21:46"
+ "oto_son": "09.12 21:45"
 }
