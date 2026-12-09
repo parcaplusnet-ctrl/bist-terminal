@@ -1,47 +1,5 @@
 [
  {
-  "id": "cekic_dip_yakin",
-  "aciklama": "Uzun alt fitilli mum (aralığın yarısından fazlası) ve fiyat 20 günlük dibe %5 içinde",
-  "kod": "ek(\"cekic_dip_yakin\", \"Uzun alt fitilli mum (aralığın yarısından fazlası) ve fiyat 20 günlük dibe %5 içinde\", lambda d: (d.alt_fitil >= 0.5) & (d.dist_dip20 <= 0.05))",
-  "tarih": "20.11",
-  "ilk_olcum": {
-   "oran": 0.185,
-   "stop": 0.3095,
-   "fark": -0.048,
-   "getiri_fark": 0.004,
-   "ornek": 21577,
-   "durum": "elendi"
-  }
- },
- {
-  "id": "rsi_dip_donus_guclu",
-  "aciklama": "RSI 40 altındayken 3+ puan yükselip günü aralığın üst %40'ında kapattı",
-  "kod": "ek(\"rsi_dip_donus_guclu\", \"RSI 40 altındayken 3+ puan yükselip günü aralığın üst %40'ında kapattı\", lambda d: (d.rsi < 40) & (d.rsi_d >= 3) & (d.clpos >= 0.6))",
-  "tarih": "20.11",
-  "ilk_olcum": {
-   "oran": 0.2545,
-   "stop": 0.3675,
-   "fark": 0.0215,
-   "getiri_fark": 0.177,
-   "ornek": 11743,
-   "durum": "test"
-  }
- },
- {
-  "id": "zayif_gun_guclu_hisse",
-  "aciklama": "Hisselerin %35'inden azı yükselen zayıf günde hisse günü aralığın üst %60'ında kapattı",
-  "kod": "ek(\"zayif_gun_guclu_hisse\", \"Hisselerin %35'inden azı yükselen zayıf günde hisse günü aralığın üst %60'ında kapattı\", lambda d: (d.genislik < 0.35) & (d.clpos >= 0.6), kaynak=\"P\")",
-  "tarih": "23.11",
-  "ilk_olcum": {
-   "oran": 0.2256,
-   "stop": 0.4778,
-   "fark": -0.0073,
-   "getiri_fark": -0.297,
-   "ornek": 31005,
-   "durum": "test"
-  }
- },
- {
   "id": "ema_sikisma_hacimli_yesil",
   "aciklama": "EMA20 ile EMA50 arası %2'den yakın iken hisse +%2 yükseldi ve hacim 1,5 kat",
   "kod": "ek(\"ema_sikisma_hacimli_yesil\", \"EMA20 ile EMA50 arası %2'den yakın iken hisse +%2 yükseldi ve hacim 1,5 kat\", lambda d: ((d.ema20 - d.ema50).abs() < 0.02) & (d.ret1 >= 0.02) & (d.rv >= 1.5))",
@@ -417,6 +375,48 @@
    "getiri_fark": 0.152,
    "ornek": 1558,
    "durum": "elendi"
+  }
+ },
+ {
+  "id": "destege_yakin_hacimli_yesil",
+  "aciklama": "Fiyat 20 günlük dibe %3'ten yakın, gün +%1 üstü yeşil gövdeyle ve hacim ortalamanın 1,2 katı üstünde kapandı",
+  "kod": "ek(\"destege_yakin_hacimli_yesil\", \"Fiyat 20 günlük dibe %3'ten yakın, gün +%1 üstü yeşil gövdeyle ve hacim ortalamanın 1,2 katı üstünde kapandı\", lambda d: (d.dist_dip20 <= 0.03) & (d.govde >= 0.01) & (d.rv >= 1.2))",
+  "tarih": "09.12",
+  "ilk_olcum": {
+   "oran": 0.2035,
+   "stop": 0.3204,
+   "fark": -0.0277,
+   "getiri_fark": 0.082,
+   "ornek": 1027,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "ema20_geri_test_yukselen",
+  "aciklama": "Yükselen trendde (EMA50 üstü) fiyat EMA20'ye %2'den yakın geri döndü ve son 5 günde düştü",
+  "kod": "ek(\"ema20_geri_test_yukselen\", \"Yükselen trendde (EMA50 üstü) fiyat EMA20'ye %2'den yakın geri döndü ve son 5 günde düştü\", lambda d: (d.ema50 < 0) & (d.ema20 <= 0.02) & (d.ema20 >= -0.02) & (d.ret5 < 0))",
+  "tarih": "09.12",
+  "ilk_olcum": {
+   "oran": 0.2249,
+   "stop": 0.3925,
+   "fark": -0.0063,
+   "getiri_fark": -0.027,
+   "ornek": 47188,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "tepeye_yakin_hacimli_guclu_kapanis",
+  "aciklama": "Yıllık tepeye %5'ten yakın, günün üst %20'sinde ve hacim ortalamanın 1,3 katı üstünde kapanış",
+  "kod": "ek(\"tepeye_yakin_hacimli_guclu_kapanis\", \"Yıllık tepeye %5'ten yakın, günün üst %20'sinde ve hacim ortalamanın 1,3 katı üstünde kapanış\", lambda d: (d.dist250 >= -0.05) & (d.clpos >= 0.8) & (d.rv >= 1.3))",
+  "tarih": "09.12",
+  "ilk_olcum": {
+   "oran": 0.3238,
+   "stop": 0.4665,
+   "fark": 0.0926,
+   "getiri_fark": 0.245,
+   "ornek": 5395,
+   "durum": "test"
   }
  }
 ]

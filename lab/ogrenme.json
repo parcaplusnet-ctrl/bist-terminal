@@ -88,5 +88,11 @@
   "tarih": "08.12",
   "bulgu": "Özellik laboratuvarı: tur 32, 727 özellik ölçüldü, 12 kullanılıyor, 33 elendi, 39 az örnek; durum değişikliği yok. En iyi kombinasyon: yaygın alım günü + ATR %8 üstü + +%5/+%9,5 günü (+%5 oranı %41, taban %23). Bugünün lab puanı verilen hisse sayısı 0.",
   "degisiklik": "2 yeni özellik: bosluk_asagi_guclu_donus (oran %24,4 / fark +1,3 puan, ileri test +6,6, getiri farkı -0,41, test) ve sakin_tepe_kirilimi (oran %17,7 / fark -5,4 puan, elendi)."
+ },
+ {
+  "no": 16,
+  "tarih": "09.12",
+  "bulgu": "Özellik laboratuvarı: tur 34, 751 özellik ölçüldü, 12 tanesi kullanılıyor (hepsi geniş alım günü kombinasyonu), 32 elendi, bugün 0 hisse bu özellikleri taşıyor. En iyi yeni kombinasyon: yıllık tepeye yakın hacimli güçlü kapanış + günlük +%5/+%9,5 değişim (+%5 oranı %35, taban %23, 2957 örnek).",
+  "degisim": "3 yeni özellik önerildi: destege_yakin_hacimli_yesil (oran %20, fark -2.8, durum test); ema20_geri_test_yukselen (oran %22, fark -0.6, durum test); tepeye_yakin_hacimli_guclu_kapanis (oran %32, fark +9.3, durum test)"
  }
 ]
