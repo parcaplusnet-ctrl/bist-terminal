@@ -104,7 +104,7 @@ tr:last-child td{border-bottom:0}
 .ch{display:inline-block;font:600 11px var(--sans);padding:2px 8px;border-radius:4px;white-space:nowrap;background:var(--line);color:var(--fg)}
 .ch.ok{background:var(--up-bg);color:var(--up)}.ch.bad{background:var(--dn-bg);color:var(--dn)}
 .ch.warn{background:var(--warn-bg);color:var(--warn)}.ch.tr{background:var(--trend-bg);color:var(--trend)}
-.ch.new{background:var(--acc-bg);color:var(--acc)}
+.ch.new{background:var(--acc-bg);color:var(--acc)}.ch.sigt{font-size:9.5px;padding:1px 5px;margin-left:6px;vertical-align:middle;letter-spacing:.3px}
 tr.hit td:first-child{box-shadow:inset 3px 0 0 var(--up)}tr.risk td:first-child{box-shadow:inset 3px 0 0 var(--warn)}tr.near td:first-child{box-shadow:inset 3px 0 0 var(--dn)}
 tr.hit{animation:hl 1.6s ease-in-out infinite}#ksHr tr.hit,#ksHr tr.fresh td{animation:none}@keyframes hl{50%{background:var(--up-bg)}}
 tr.fresh td{animation:fr 1.1s ease-in-out infinite;--fl:rgba(90,169,230,.32)}tr.f-bad td{--fl:rgba(240,95,107,.38)}tr.f-warn td{--fl:rgba(232,176,74,.38)}tr.f-ok td{--fl:rgba(51,196,138,.38)}tr.f-new td{--fl:rgba(90,169,230,.38)}@keyframes fr{50%{background:var(--fl)}}
@@ -529,7 +529,8 @@ addEventListener("resize",()=>{clearTimeout(kes10.t);kes10.t=setTimeout(kes10,15
 function table(T,heads,rows,emp){T.innerHTML="";const h=T.createTHead().insertRow();heads.forEach(x=>{const th=el("th",null,Array.isArray(x)?x[0]:x);if(Array.isArray(x)&&x[1])th.className=x[1];h.appendChild(th)});const b=T.createTBody();
  if(!rows.length){const r=b.insertRow(),c=r.insertCell();c.colSpan=heads.length;c.className="empty";c.textContent=emp||"Kayıt yok.";return b}rows.forEach(f=>f(b.insertRow()));return b}
 function cell(r,v,c){const td=r.insertCell();if(v instanceof Node)td.appendChild(v);else td.textContent=v==null?"—":v;if(c)td.className=c;return td}
-function kodCell(r,kod,sub){const td=r.insertCell();td.appendChild(el("span","kod",String(kod).toLocaleUpperCase("tr-TR")));if(sub)td.appendChild(el("span","sub",sub));return td}
+function sigTahta(kod){const T=(window.D||D||{}).tahta;return !!(T&&T.sig&&T.sig[kod]!=null)}
+function kodCell(r,kod,sub){const td=r.insertCell();td.appendChild(el("span","kod",String(kod).toLocaleUpperCase("tr-TR")));if(sigTahta(kod)){const T=(window.D||D).tahta,e=el("span","ch warn sigt","SIĞ TAHTA");e.title="Sığ tahta: 20 günlük ortalama ciro "+String(T.sig[kod]).replace(".",",")+" mn TL (eşik "+T.esik_mn+" mn TL). Yeni seçim yapılmaz.";td.appendChild(e)}if(sub)td.appendChild(el("span","sub",sub));return td}
 function rng(sy,v){const w=el("span","rng"),t=el("div","t"),z=(0-sy)/(0.05-sy)*100,c=Math.max(0,Math.min(100,(v-sy)/(0.05-sy)*100));t.style.setProperty("--z",z+"%");const i=el("i");i.style.left=c+"%";i.style.background=v>=0?"var(--up)":"var(--dn)";t.appendChild(i);
  const lb=el("div","lb");lb.append(el("span",null,pct(sy)),el("span",null,"0"),el("span",null,"+5%"));w.append(t,lb);return w}
 const trendMi=r=>(D.history||[]).some(x=>x.kod===r.kod&&x.sonuc==="Başarılı"&&x.tarama!==r.tarama);
@@ -1652,7 +1653,7 @@ const st2=document.createElement("style");
   const C={bg:"#0b1119",fg:v("--fg","#e6edf3"),mut:"#8896a6",line:"rgba(255,255,255,.09)",up:v("--up","#22c55e"),dn:v("--dn","#ef4444"),warn:v("--warn","#f59e0b"),acc:v("--acc","#3b82f6")};
   const SANS=v("--sans","system-ui,sans-serif"),MONO=v("--mono","ui-monospace,monospace"),W=720,S=2,PAD=28,IW=W-2*PAD,RH=58;
   const tx=id=>String((document.getElementById(id)||{}).textContent||"").trim();
-  const ana=td=>{const s=td.querySelector(".sub");let t=td.textContent;if(s)t=t.slice(0,t.length-s.textContent.length);return[t.trim(),s?s.textContent.trim():""]};
+  const ana=td=>{const s=td.querySelector(".sub"),k=td.querySelector(".kod");let t=td.textContent;if(k)t=k.textContent;else if(s)t=t.slice(0,t.length-s.textContent.length);return[t.trim(),s?s.textContent.trim():""]};
   const H=PAD+70+36+R.length*RH+64,cv=document.createElement("canvas");cv.width=W*S;cv.height=H*S;const x=cv.getContext("2d");x.scale(S,S);x.fillStyle=C.bg;x.fillRect(0,0,W,H);
   const Tx=(t,px,py,f,c,al)=>{x.font=f;x.fillStyle=c;x.textAlign=al||"left";x.textBaseline="alphabetic";x.fillText(t,px,py)};
   let y=PAD+22;Tx("Son hareketler",PAD,y,"700 24px "+SANS,C.fg);Tx(tx("ksT"),W-PAD,y,"400 13px "+SANS,C.mut,"right");
@@ -1660,7 +1661,7 @@ const st2=document.createElement("style");
   y+=22;x.fillStyle="#0e1623";x.fillRect(PAD,y,IW,36);const X1=PAD+12,X2=PAD+200,X3=W-PAD-190,X4=W-PAD-12,fH="600 12px "+SANS;
   Tx("HİSSE",X1,y+23,fH,C.mut);Tx("HAREKET",X2,y+23,fH,C.mut);Tx("İŞLEM FİYATI",X3,y+23,fH,C.mut,"right");Tx("SONUÇ",X4,y+23,fH,C.mut,"right");y+=36;
   R.forEach((r,ri)=>{if(ri%2){x.fillStyle="rgba(255,255,255,.025)";x.fillRect(PAD,y,IW,RH)}x.fillStyle=C.line;x.fillRect(PAD,y+RH-1,IW,1);
-   const[k,ks]=ana(r.cells[0]);Tx(k,X1,y+25,"700 16px "+SANS,C.fg);if(ks)Tx(ks,X1,y+44,"400 12px "+SANS,C.mut);
+   const[k,ks]=ana(r.cells[0]);Tx(k,X1,y+25,"700 16px "+SANS,C.fg);if(r.cells[0].querySelector(".sigt")){x.font="700 16px "+SANS;const kw=x.measureText(k).width;Tx("SIĞ TAHTA",X1+kw+8,y+24,"600 10px "+SANS,C.warn)}if(ks)Tx(ks,X1,y+44,"400 12px "+SANS,C.mut);
    const ch=r.cells[1].querySelector(".ch"),bt=ch?ch.textContent.trim():"",bc=!ch?C.mut:ch.classList.contains("new")?C.acc:ch.classList.contains("bad")?C.dn:ch.classList.contains("ok")?C.up:C.warn,[,hs]=ana(r.cells[1]);
    x.font="600 12px "+SANS;const bw=x.measureText(bt).width+16;x.globalAlpha=.16;x.fillStyle=bc;if(x.roundRect){x.beginPath();x.roundRect(X2,y+10,bw,21,4);x.fill()}else x.fillRect(X2,y+10,bw,21);x.globalAlpha=1;Tx(bt,X2+8,y+25,"600 12px "+SANS,bc);if(hs)Tx(hs,X2,y+46,"400 12px "+SANS,C.mut);
    Tx(ana(r.cells[2])[0],X3,y+34,"500 15px "+MONO,C.fg,"right");

@@ -276,3 +276,34 @@ Kullanıcı sorusu: "öğrenmede hatalar var, iki gündür zarar ediyor sistem?"
 2. **Yasaklı hisseler aday sırasını işgal ediyordu.** `sira_max = 3` yasaklılar dahil sayılıyordu; 08.12 17:16'da ilk 3 sıranın ikisi yasaklıydı (TEHOL, GRTHO). Düzeltme: aday sırası yasaklılar çıkarıldıktan sonra sayılır. Olumsuz haber ve açık takip sırayı tutmaya devam eder (geçici durum; alt sıralarla doldurulmaz).
 
 Bilinen sınır: ileri testte haber süzgeci yok. Modelin en üst sıraları sık sık tedbirli / spekülatif hisseler; canlıda bunlar elenince seçilenler, testteki "ilk 3" ile birebir aynı küme değil. Bunun etkisi ancak canlı sonuçlarla ölçülür (21.12 denetimi).
+
+## 09.12 Anlık görüntü eğitimi, sığ tahta süzgeci, az işlem (ilk 1 sıra, günde en çok 2)
+
+Kullanıcı kararı (09.12): "En iyi şekilde öğren; çok işlem açmak bize çok kazandırmaz; sığ tahtalar istemediğimiz yapılar, işlem açılmasa da olur; açılırsa terminalde SIĞ TAHTA ifadesi görünsün."
+
+**Araştırma (ileri test, 213 gün, canlı kural: saatlik giriş, stop %2,5 saatlik kapanış, hedef %5, 2 işlem günü, komisyon %0,2):**
+
+- **Sığ tahta ölçüsü: 20 günlük ortalama ciro.** 20-50 mn TL dilimi: 1. sıra net yaklaşık 0, ikinci yarı ekside; avantaj yok. 50 mn TL ve üstü: daha tutarlı. Piyasa değeri / halka açık değer süzgeci denendi ve reddedildi: büyük hisseler (halka açık değer 10 mr TL üstü, BIST 100 üyeleri) bu çıkış kuralında ekside; "derin tahta" ciro ile tanımlanır, şirket büyüklüğü ile değil.
+- **Az işlem.** Araştırma deneyinde "her taramada yalnızca 1. sıra, günde en çok 2" kuralı, "ilk 3 sıra, günde 5" kuralından işlem başına iyi çıktı; yeni modelin iki çalıştırmasında fark tutarlı değil (aşağıdaki tablo).
+- **Model gün içinde yanlış resimle çalışıyordu.** Model gün sonu mumuyla eğitiliyor, sabah taramasında yarım günlük mumla çalışıyordu. Gün içi anlarla (10, 12, 14, 16 ve kapanış) eğitilen model sabah taramalarında belirgin iyi (10:30 anı: +%0,52'ye karşı +%0,06).
+
+**Değişiklikler:**
+
+1. `egit.py` anlık görüntü eğitimi: her hisse-gün için 5 an (10, 12, 14, 16, kapanış); o ana kadarki kısmi günlük mum + nötr hacim; giriş o anın saatlik fiyatı; `saat` özelliği. Gruplar gün x an; ileri test günlere göre, 3 gün boşlukla. Kabul kapısı aynı (ilk 3 net - taban >= 0,2 ve fark t >= 2). `model.json` içinde `"anlik": true`, `"anlar"`, `"likit_min_tl": 5e7`. Eğitim yaklaşık 9 dakika sürer (yaklaşık 900 bin örnek; bellek yaklaşık 3 GB).
+2. Sığ tahta: 20 günlük ortalama ciro 50 mn TL altı hisseler model evrenine girmez (evren yaklaşık 170-180 hisse). `veri.json tahta` = {esik_mn, guncelleme, sig: {kod: ciro mn TL}}; terminal bu listedeki her hissenin yanında "SIĞ TAHTA" etiketi gösterir (açık pozisyonlar, son hareketler, takip tabloları ve kopyalanan görsel). Eski kuraldan kalan açık pozisyonlar satılmaz, yalnızca etiketlenir.
+3. `rules.json secim`: `sira_max = 1`, `gunluk_max = 2`. Aday sırası yasaklılar çıkarıldıktan sonra sayılır; 1. sıra habere ya da açık takibe takılırsa o taramada seçim yapılmaz (alt sırayla doldurulmaz).
+4. `radar.py`: `_oz_notr(M, i, bar)` kısmi mum alır; canlıda `saat` = tarama saati (seans dışı 18).
+
+**Yeni modelin ileri testi (09.12 taze veri, 897 bin örnek, 360 gün, 213 test günü; aynı kod iki kez çalıştırıldı):**
+
+| | 1. çalıştırma | 2. çalıştırma |
+|---|---|---|
+| 1. sıra, an başına net | +%0,43 (t 2,2) | +%0,34 (t 1,6) |
+| ilk 3 net (taban -%0,53) | +%0,24 (fark t 4,6) | +%0,29 (fark t 4,8) |
+| Benzetim: 1. sıra, günde 2 | +%0,52 (t 2,1; son 60 gün -%0,66) | +%0,19 (t 1,0; son 60 gün -%1,46) |
+| Benzetim: 1. sıra, günde 1 | +%0,50 (t 2,1) | +%0,27 (t 1,3) |
+| Benzetim: ilk 3 sıra, günde 5 | +%0,19 (t 0,5) | +%0,27 (t 1,5) |
+
+İki çalıştırma arasındaki fark ölçümün gürültüsünü gösterir (saatlik veri yeniden çekilince küçük farklar tek hisselik seçimi değiştiriyor). Sağlam olan: modelin üst sıraları tabandan iyi (fark t 4,6-4,8, iki çalıştırmada da). Sağlam olmayan: tek hisselik kuralın mutlak getirisi (işlem başına +%0,2 ile +%0,5 arası; istatistik olarak kesin değil). "Az işlem" kuralı işlem başına en az "çok işlem" kadar iyi ve kullanıcı tercihi olduğu için seçildi; üstünlüğü kanıtlanmış değildir.
+
+**Bilinen sınırlar:** (a) Son 60 günde (düşen piyasa) hiçbir kural artıda değil; model "diğerlerinden iyi olanı" bulur, mutlak kâr garantisi vermez. (b) İşlemlerin yaklaşık %38'i stop olur; bu kuralın doğasıdır, sıfır zarar mümkün değildir. (c) Kanıt zayıf-ortadır (t 1,0-2,1); öğrenme aşaması kuralı (30 sonuç, net > 0) koruyucu olarak durur. (d) Benzetimde haber süzgeci yok.

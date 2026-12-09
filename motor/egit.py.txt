@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kalite kapısı eğitimi (MOTOR.md §16; ölçü 2, 06.12). Gerekli: numpy, scikit-learn, radar.py.
+"""Kalite kapısı eğitimi (MOTOR.md §16; ölçü 3; 09.12: saatlik anlık görüntülerle eğitim, bkz. MOTOR.md 09.12). Gerekli: numpy, scikit-learn, radar.py.
 Kullanım: python3 -I egit.py <radar.py yolu> <bist hisse listesi json: cikti/bist.json ya da gözlem arşivi> <çıktı model.json> [eski model.json] [--zorla]
 
 06.12 DÜZELTME (sistem denetimi): eski eğitim etiketi canlı kuralla aynı değildi. Eski etiket: gün içi en yüksek +%5'e değerse "hedef" (önce bakılır), GÜNLÜK KAPANIŞ -%3 altındaysa "stop".
@@ -23,7 +23,7 @@ OLCU_NO = 3   # 07.12: ölçü 3 = giriş resmi kapanış (ölçü 2 son saatlik
 bugun = R.simdi().strftime("%Y-%m-%d")
 try: eski_m = json.load(open(eski_yol))
 except Exception: eski_m = None
-if eski_m and eski_m.get("olcu") == OLCU_NO and eski_m.get("hacim_notr") and eski_m.get("surum") == bugun and not zorla:
+if eski_m and eski_m.get("olcu") == OLCU_NO and eski_m.get("anlik") and eski_m.get("surum") == bugun and not zorla:
     if cikis != eski_yol: json.dump(eski_m, open(cikis, "w"), ensure_ascii=False, separators=(",", ":"))
     t3 = ((eski_m.get("dogrulama") or {}).get("top") or {}).get("3") or {}
     print(f"MODEL: bugün eğitildi (sürüm {bugun}), yeniden eğitilmedi; mevcut model kullanılıyor · en iyi 3 ileri test: hedef %{t3.get('hedef')} stop %{t3.get('stop')} işlem başına net %{t3.get('ev')}"); sys.exit(0)
@@ -34,14 +34,14 @@ kodlar = sorted({r[0] for r in Gz["taramalar"][-1]["rows"]}) if "taramalar" in G
 ham = R._gunluk_hepsi(kodlar); print(len(ham), "hisse günlük")
 
 def saatlik(kod):
-    """Yahoo 60 dk mumlar (en çok 730 gün): {gün: [(en yüksek, kapanış), ...]} sıralı."""
+    """Yahoo 60 dk mumlar (en çok 730 gün): {gün: [(İstanbul saati "SS:DD", açılış, en yüksek, en düşük, kapanış), ...]} sıralı."""
     for host in ("query1", "query2"):
         try:
             j = R.http(f"https://{host}.finance.yahoo.com/v8/finance/chart/{kod}.IS?range=730d&interval=60m", deneme=3, bekle=2.0)
             r = j["chart"]["result"][0]; q = r["indicators"]["quote"][0]; S = {}
-            for t, h, c in zip(r["timestamp"], q["high"], q["close"]):
-                if h is None or c is None: continue
-                S.setdefault(time.strftime("%Y-%m-%d", time.gmtime(t)), []).append((h, c))
+            for t, o, h, l, c in zip(r["timestamp"], q["open"], q["high"], q["low"], q["close"]):
+                if None in (o, h, l, c): continue
+                S.setdefault(time.strftime("%Y-%m-%d", time.gmtime(t)), []).append((time.strftime("%H:%M", time.gmtime(t + 10800)), o, h, l, c))
             if len(S) > 30: return S
         except Exception: continue
     return None
@@ -52,119 +52,165 @@ def reddet(neden):
     print(f"MODEL: reddedildi ({neden}); eski model korunuyor"); sys.exit(0)
 if len(SA) < 300: reddet(f"saatlik veri yalnızca {len(SA)} hissede alınabildi")
 
-def etiket(S, gl, pos, tarih, gc, H=2, ST=ST, HED=HED):
-    """Canlı kural: giriş = o günün kapanışı; sonraki 2 işlem gününün saatlik mumları sırayla. Döner: (net getiri, 'h'|'s'|'n') ya da None."""
-    p = pos.get(tarih)
-    if p is None or p + 2 > len(gl) - 1: return None
-    # 07.12 DÜZELTME (ölçü 3): giriş = resmi gün kapanışı (günlük mum, kapanış seansı dahil). Ölçü 2 girişi son saatlik mumun kapanışından yapıyordu;
-    # özellikler ise kapanış seansı fiyatını bildiği için model "kapanış seansında yükselen" hisseyi seçip o farkı kazanç sayıyordu (sızıntı).
-    # Sızıntısız ileri testte ölçü 2 modelinin en iyi 3 net getirisi +%0,95 değil +%0,02 çıktı (MOTOR.md 07.12).
-    if p + H > len(gl) - 1: return None
-    stp = gc * (1 - ST); hd = gc * (1 + HED); son = None
-    for h, c in [b for k in range(1, H + 1) for b in S[gl[p + k]]]:
-        son = c
-        if c < stp: r = c / gc - 1; return (r - KOM, "s") if abs(r) < .3 else None
-        if h >= hd: return (HED - KOM, "h")
-    r = son / gc - 1
-    return (r - KOM, "n") if abs(r) < .3 else None   # %30'dan büyük 2 günlük fark: bölünme/bedelsiz artığı, örnek atılır
+# 09.12: SAATLİK ANLIK GÖRÜNTÜLERLE EĞİTİM. Seçim seans içindeki taramalarda yapılıyor; model de o anları görerek eğitilir.
+# Her hisse-gün için 4 gün içi an (saatlik mumun kapanışı ~10:30, 12:30, 14:30, 16:30) ve kapanış anı (18). Kısmi günlük mum: açılış = gün açılışı, en yüksek/en düşük = o ana kadarki,
+# kapanış = o anın fiyatı; bugünün hacmi nötr (R._oz_notr). Etiket: giriş = o anın fiyatı; günün kalan saatlik mumları + resmi kapanış, sonra H işlem gününün saatlik mumları ve
+# günlük en yüksek/kapanış; canlı kural (saatlik kapanış stopu, saatlik en yüksek hedef, komisyon dahil).
+ANLAR = {9: 10, 11: 12, 13: 14, 15: 16}     # saatlik mumun başladığı saat (İstanbul) → an etiketi (mumun kapandığı saat)
+CIKIS = (("2g s2,5 h5 (canlı)", 2, ST, HED), ("2g s4 h8", 2, .04, .08), ("2g s5 h10", 2, .05, .10), ("3g s4 h8", 3, .04, .08))
+LIKIT_MIN = 5e7   # 09.12 kullanıcı kararı: sığ tahta istenmiyor. 20 günlük ortalama ciro < 50 mn TL sığ tahta sayılır, modele aday olmaz (ileri test: 20-50 mn diliminde en iyi seçimler kazandırmıyor)
 
-satir = []; gen = {}
-for kod, M in ham.items():
-    S = SA.get(kod); gl = sorted(S) if S else []; pos = {x: n for n, x in enumerate(gl)}
-    for i, tarih, F, so, chg in R._oz_ozellikler(M, R.OZ_SIRA):
-        gen.setdefault(tarih, []).append(M[i][4] / M[i - 1][4] > 1)
-        e = etiket(S, gl, pos, tarih, M[i][4]) if S else None
-        if e: satir.append((tarih, kod, F, e, i, M, S, gl, pos))
-gen = {t: sum(v) / len(v) for t, v in gen.items()}
-# 08.12: özellikler nötr hacimle (R._oz_notr): bugünün hacmi 20 günlük ortalama sayılır, sığlık 20 günlük ortalama cirodan ölçülür. Canlı tarama gün içinde yarım hacimle çalıştığı için
-# tam gün hacmiyle eğitilen model saatten saate farklı hisseleri öne çıkarıyordu (07.12: öğlen küçük hisseler, 16:16'da yalnızca büyük hisseler). İleri testte nötr hacim kayıp getirmedi.
-def _notr_blok(js): return [R._oz_notr(satir[j][5], satir[j][4]) for j in js]
+def oyna(gc, bars, st, hd):
+    son = None
+    for h, c in bars:
+        son = c
+        if c < gc * (1 - st): r = c / gc - 1; return (r - KOM, 2) if abs(r) < .3 else None
+        if h >= gc * (1 + hd): return (hd - KOM, 1)
+    if son is None: return None
+    r = son / gc - 1
+    return (r - KOM, 0) if abs(r) < .3 else None   # %30'dan büyük fark: bölünme/bedelsiz artığı, örnek atılır
+
+def _kod_satir(kod):
+    """Bir hissenin tüm anlık görüntü satırları: [(tarih, an, net %, sonuç 0/1/2, [çıkış kıyası netleri], özellik kaydı)]"""
+    M = ham[kod]; S = SA.get(kod); out = []; XS = []
+    if not S: return out, np.zeros((0, len(names)), np.float32)
+    tar = [time.strftime("%Y-%m-%d", time.gmtime(m[0])) for m in M]; n = len(M)
+    for i in range(141, n - 2):
+        b0 = S.get(tar[i]); b1 = S.get(tar[i + 1]); b2 = S.get(tar[i + 2]); b3 = S.get(tar[i + 3]) if i + 3 < n else None
+        if not b0 or not b1 or not b2: continue
+        gun = lambda b, k: [(x[2], x[4]) for x in b] + [(M[i + k][2], M[i + k][4])]   # o günün saatlik mumları + günlük en yüksek/resmi kapanış
+        il2 = gun(b1, 1) + gun(b2, 2); il3 = il2 + gun(b3, 3) if b3 else None
+        hi = -1e18; lo = 1e18; anlar = []
+        for k, b in enumerate(b0):
+            hi = max(hi, b[2]); lo = min(lo, b[3]); an = ANLAR.get(int(b[0][:2]))
+            if an: anlar.append((an, (M[i][1], max(hi, M[i][1]), min(lo, M[i][1]), b[4]), [(x[2], x[4]) for x in b0[k + 1:]] + [(M[i][4], M[i][4])]))
+        anlar.append((18, (M[i][1], M[i][2], M[i][3], M[i][4]), []))
+        for an, bar, kalan in anlar:
+            e = oyna(bar[3], kalan + il2, ST, HED)
+            if e is None: continue
+            try: rec = R._oz_notr(M, i, bar)
+            except Exception: rec = None
+            if not rec: continue
+            rec["saat"] = an; alt = []
+            for ad_, H_, st_, hd_ in CIKIS:
+                il = il2 if H_ == 2 else il3
+                x = oyna(bar[3], kalan + il, st_, hd_) if il else None
+                alt.append(x[0] * 100 if x else float("nan"))
+            out.append((tar[i], an, e[0] * 100, e[1], alt, kod)); XS.append([rec.get(a, float("nan")) for a in names])
+    return out, np.array(XS, np.float32).reshape(len(out), len(names))   # özellikler hisse başına float32 dizi olarak döner (sözlük listesi 5 GB bellek tutuyordu)
+names = None
+for k_ in SA:   # özellik adları: bir örnek kayıttan (tüm hisselerde aynı küme)
+    try: r_ = R._oz_notr(ham[k_])
+    except Exception: r_ = None
+    if r_: names = sorted(set(r_) | {"saat"}); break
+if not names: reddet("özellik adları çıkarılamadı")
 try:
     from multiprocessing import Pool
-    bl = [list(range(a_, min(a_ + 2000, len(satir)))) for a_ in range(0, len(satir), 2000)]
-    with Pool(4) as hv: recs = [r for x in hv.map(_notr_blok, bl) for r in x]
+    with Pool(4) as hv: parca = hv.map(_kod_satir, list(SA), chunksize=4)
 except Exception as e:
-    print("UYARI: paralel özellik hesabı çalışmadı, tek süreçle devam:", e); recs = _notr_blok(range(len(satir)))
-tut = [j for j, r in enumerate(recs) if r]; satir = [satir[j] for j in tut]; recs = [recs[j] for j in tut]
-for r, row in zip(recs, satir): r["genislik"] = gen[row[0]]
-print(len(recs), "nötr hacimli özellik kaydı", int(time.time() - t0), "sn")
-names = sorted(recs[0].keys())
-X = np.array([[r.get(a, float("nan")) for a in names] for r in recs], float)
-ret = np.array([r[3][0] for r in satir]) * 100; y = np.array([r[3][1] == "h" for r in satir], int); s = np.array([r[3][1] == "s" for r in satir], int); d = np.array([r[0] for r in satir])
-ud = np.unique(d); n = len(ud); print(len(ret), "örnek,", n, "gün", ud[0], "..", ud[-1], int(time.time() - t0), "sn")
-if len(ret) < 40000 or n < 150: reddet(f"saatlik etiketli örnek yetersiz: {len(ret)} örnek, {n} gün")
-gm = {t: ret[d == t].mean() for t in ud}; hedef_y = ret - np.array([gm[t] for t in d])   # günün ortalamasından arındırılmış net getiri
-ci = names.index("chg"); lt = X[:, names.index("lt")]
-tradeable = (X[:, ci] < .09) & (lt >= math.log(2e7))     # tavana yakın/kilitli ve sığ hisseler alınamaz
+    print("UYARI: paralel özellik hesabı çalışmadı, tek süreçle devam:", e); parca = [_kod_satir(k) for k in SA]
+satir = [r for x, _ in parca for r in x]
+if len(satir) < 150000: reddet(f"anlık görüntü örneği yetersiz: {len(satir)}")
+X = np.concatenate([x for _, x in parca if len(x)]); del parca
+assert len(X) == len(satir)
+d = np.array([r[0] for r in satir]); sa = np.array([r[1] for r in satir]); ret = np.array([r[2] for r in satir]); y = np.array([r[3] == 1 for r in satir], int); s = np.array([r[3] == 2 for r in satir], int)
+ALT = np.array([r[4] for r in satir], float); KOD = np.array([r[5] for r in satir]); del satir
+ud = np.unique(d); n = len(ud); dn = np.searchsorted(ud, d); print(len(ret), "örnek,", n, "gün", ud[0], "..", ud[-1], "· an başına:", {int(a): int((sa == a).sum()) for a in np.unique(sa)}, int(time.time() - t0), "sn")
+kap_n = int((sa == 18).sum())
+if n < 150 or any((sa == a).sum() < .5 * kap_n for a in ANLAR.values()): reddet(f"gün içi anlık görüntüler eksik (saatlik mum saatleri beklenenden farklı olabilir): {n} gün")
+ci = names.index("chg"); grp = dn * 100 + sa; ug, gi_ = np.unique(grp, return_inverse=True)
+gs_ = np.bincount(gi_); gm = np.bincount(gi_, weights=ret) / gs_; hedef_y = ret - gm[gi_]                         # o anın tüm hisselerinin ortalamasından arındırılmış net getiri
+X[:, names.index("genislik")] = (np.bincount(gi_, weights=(X[:, ci] > 0)) / gs_)[gi_]                             # piyasa genişliği: o anda artıda olan hisse oranı
+tradeable = (X[:, ci] < .09) & (X[:, names.index("lt")] >= math.log(LIKIT_MIN))                                    # tavana yakın/kilitli ve sığ tahtalar alınamaz
+tr_ok = X[:, ci] < .09
 cuts = [int(n * f) for f in (.4, .55, .7, .85, 1.0)]
 mk = lambda: G(max_iter=250, learning_rate=.04, max_depth=4, min_samples_leaf=300, l2_regularization=10, random_state=7)
-tr_ok = X[:, ci] < .09
 P = np.full(len(ret), np.nan)
 for a, b in zip(cuts[:-1], cuts[1:]):
-    tr = np.isin(d, ud[:a - 2]) & tr_ok; te = np.isin(d, ud[a:b])
+    tr = (dn < a - 3) & tr_ok; te = (dn >= a) & (dn < b)
     P[te] = mk().fit(X[tr], hedef_y[tr]).predict(X[te])
-te = ~np.isnan(P) & tradeable
-tg = [t for t in np.unique(d[te]) if ((d == t) & te).sum() >= 20]; gi = {t: np.where((d == t) & te)[0] for t in tg}
-taban_g = np.array([ret[gi[t]].mean() for t in tg])
-def olc(sec, gunler=None):
-    """sec(i) → o günün seçilen indeksleri. Döner: hedef %, stop %, işlem başına net getiri % (günlük ortalamaların ortalaması), n, tabana göre farkın t değeri."""
-    gs = gunler if gunler is not None else tg; J = [sec(gi[t]) for t in gs]; g = np.array([ret[j].mean() for j in J]); A = np.concatenate(J)
-    f = g - np.array([ret[gi[t]].mean() for t in gs]); sd = f.std(ddof=1) if len(f) > 2 else 0
-    return {"hedef": round(float(y[A].mean() * 100), 1), "stop": round(float(s[A].mean() * 100), 1), "ev": round(float(g.mean()), 2), "n": int(len(A)), "fark_t": round(float(f.mean() / (sd / math.sqrt(len(f)))), 1) if sd else None}
-dog = {"olcu": OLCU, "taban_ev": round(float(taban_g.mean()), 2), "gun": len(tg), "ilk": str(tg[0]), "son": str(tg[-1]), "dönemler": [], "top": {}, "kademe": {}}
+print("ileri test tahminleri", int(time.time() - t0), "sn")
+order = np.argsort(gi_, kind="stable"); sinir = np.searchsorted(gi_[order], np.arange(len(ug) + 1))
+GR = []   # (gün no, an, alınabilir ve tahminli satırlar)
+for g in range(len(ug)):
+    j = order[sinir[g]:sinir[g + 1]]; j = j[tradeable[j] & ~np.isnan(P[j])]
+    if len(j) >= 20: GR.append((int(ug[g] // 100), int(ug[g] % 100), j))
+tgun = sorted({t for t, a_, j in GR}); tg = [str(ud[t]) for t in tgun]
+tv = lambda v: round(float(v.mean() / (v.std(ddof=1) / math.sqrt(len(v)))), 1) if len(v) > 2 and v.std() > 0 else None
+def olc(sec, gunler=None, anlar=None, getiri=None):
+    """sec(j) → o an seçilen satırlar. Her an için seçilenlerin ortalaması → gün ortalaması → günlerin ortalaması. t değerleri 3 günde bir örnekle (örtüşen vadeler)."""
+    rv = ret if getiri is None else getiri; G_ = {}; B_ = {}; A = []
+    for t, a_, j in GR:
+        if (gunler is not None and t not in gunler) or (anlar is not None and a_ not in anlar): continue
+        if getiri is not None:
+            j = j[np.isfinite(rv[j])]
+            if len(j) < 20: continue
+        q = sec(j); G_.setdefault(t, []).append(rv[q].mean()); B_.setdefault(t, []).append(rv[j].mean()); A.append(q)
+    T = sorted(G_); g = np.array([np.mean(G_[t]) for t in T]); b = np.array([np.mean(B_[t]) for t in T]); A = np.concatenate(A)
+    return {"hedef": round(float(y[A].mean() * 100), 1), "stop": round(float(s[A].mean() * 100), 1), "ev": round(float(g.mean()), 2), "n": int(len(A)), "fark_t": tv((g - b)[::3]),
+            "ev_t": tv(g[::3]), "taban": round(float(b.mean()), 2), "gun": len(T), "son60": round(float(g[-60:].mean()), 2)}
+ust = lambda K: (lambda j: j[np.argsort(-P[j])[:K]])
+tum = olc(lambda j: j)
+dog = {"olcu": OLCU + "; saatlik anlık görüntüler (giriş o anın fiyatı), sığ tahta hariç (20 günlük ortalama ciro >= 50 mn TL)", "taban_ev": tum["ev"], "gun": len(tg), "ilk": tg[0], "son": tg[-1], "dönemler": [], "top": {}, "kademe": {}, "anlar": {}}
 for q in (1, 2, 3, 5, 10):
-    dog["kademe"][q] = olc(lambda i, q=q: i[np.argsort(-P[i])[:max(1, int(round(len(i) * q / 100)))]]); print("evrenin en iyi %%%d:" % q, dog["kademe"][q])
+    dog["kademe"][q] = olc(lambda j, q=q: j[np.argsort(-P[j])[:max(1, int(round(len(j) * q / 100)))]]); print("evrenin en iyi %%%d:" % q, dog["kademe"][q])
 for K in (1, 2, 3, 5, 10):
-    dog["top"][K] = olc(lambda i, K=K: i[np.argsort(-P[i])[:K]]); print("top", K, dog["top"][K])
+    dog["top"][K] = olc(ust(K)); print("top", K, dog["top"][K])
+for a_ in sorted(set(x[1] for x in GR)):
+    dog["anlar"][a_] = olc(ust(1), anlar={a_}); print("an", a_, "1. sıra", dog["anlar"][a_])
 for a, b in zip(cuts[:-1], cuts[1:]):
-    gs = [t for t in tg if ud[a] <= t <= ud[b - 1]]
+    gs = {t for t in tgun if a <= t < b}
     if not gs: continue
-    r = olc(lambda i: i[np.argsort(-P[i])[:3]], gs); dog["dönemler"].append({"bas": str(gs[0]), "bit": str(gs[-1]), "hedef": r["hedef"], "stop": r["stop"], "ev": r["ev"], "taban_ev": round(float(np.mean([ret[gi[t]].mean() for t in gs])), 2)})
-    print("dönem", gs[0], gs[-1], "top3", r, "taban", dog["dönemler"][-1]["taban_ev"])
-# öğrenilen sınırlar (elle sayı verilmez): net getirisi pozitif ve en iyinin en az yarısı olan en geniş günlük sayı (en çok 5) ve kademe.
-# 06.12: eski kural "en iyinin %95'i" tek hisselik en gürültülü dilimi seçiyordu; öğrenme için örnek sayısı da gerekir, bu yüzden kanıtı süren en geniş dilim alınır.
+    r = olc(ust(3), gs); r1 = olc(ust(1), gs)
+    dog["dönemler"].append({"bas": str(ud[min(gs)]), "bit": str(ud[max(gs)]), "hedef": r["hedef"], "stop": r["stop"], "ev": r["ev"], "taban_ev": r["taban"], "ev1": r1["ev"]})
+    print("dönem", dog["dönemler"][-1])
+# canlı seçim kuralının benzetimi (rules.json secim: her taramada yalnızca 1. sıra, günde en çok 2; aynı gün aynı hisse bir kez). Gün içi anlar (kapanış anı hariç).
+def politika(sira, ust_sinir):
+    gunluk = []; A = []
+    for t in tgun:
+        al = []; kd = set()
+        for t_, a_, j in GR:
+            if t_ != t or a_ == 18 or len(al) >= ust_sinir: continue
+            for q in j[np.argsort(-P[j])[:sira]]:
+                if len(al) < ust_sinir and KOD[q] not in kd: kd.add(KOD[q]); al.append(q)
+        gunluk.append(ret[al].sum() if al else 0.0); A += al
+    A = np.array(A); g = np.array(gunluk)
+    return {"kural": f"her taramada ilk {sira} sıra, günde en çok {ust_sinir}", "islem": int(len(A)), "islem_basi_net": round(float(ret[A].mean()), 2), "hedef": round(float(y[A].mean() * 100), 1), "stop": round(float(s[A].mean() * 100), 1),
+            "gunluk_toplam": round(float(g.mean()), 2), "t": tv(g[::3]), "yari1": round(float(g[:len(g) // 2].mean()), 2), "yari2": round(float(g[len(g) // 2:].mean()), 2), "son60": round(float(g[-60:].mean()), 2)}
+dog["politika"] = [politika(1, 2), politika(1, 1), politika(3, 5)]
+for p_ in dog["politika"]: print("seçim kuralı benzetimi", p_)
 def genis(E, adaylar):
-    # 07.12: ölçü tabana göre fark (sızıntısız ölçüde mutlak getiri piyasa yönüne bağlı; dilim seçimi modelin ayırt etme gücüne göre yapılır)
     tb = dog["taban_ev"]; en = max(E[k]["ev"] - tb for k in adaylar); uy = [k for k in adaylar if E[k]["ev"] - tb > 0 and E[k]["ev"] - tb >= .5 * en]
     return max(uy) if uy else min(adaylar)
 gunluk_n = genis(dog["top"], (1, 2, 3, 5)); kademe_yuzde = genis(dog["kademe"], (1, 2, 3, 5))
-dog["gunluk_n"] = int(gunluk_n); dog["kademe_yuzde"] = int(kademe_yuzde); print("öğrenilen: günlük en fazla", gunluk_n, "hisse · evrenin en iyi %", kademe_yuzde)
-# 07.12: çıkış kuralı kıyası (aynı model sıralaması, sızıntısız giriş; yalnızca ölçüm, canlı kuralı değiştirmez). MOTOR.md 07.12 karar kuralı bu tabloyu okur.
+dog["gunluk_n"] = int(gunluk_n); dog["kademe_yuzde"] = int(kademe_yuzde); print("ölçülen genişlik (bilgi; seçim sınırları rules.json secim):", gunluk_n, "hisse · evrenin en iyi %", kademe_yuzde)
+# çıkış kuralı kıyası (aynı model sıralaması; yalnızca ölçüm, canlı kuralı değiştirmez). MOTOR.md 07.12 karar kuralı bu tabloyu okur.
 dog["cikis"] = []
-for ad_, H_, st_, hd_ in (("2g s2,5 h5 (canlı)", 2, .025, .05), ("2g s4 h8", 2, .04, .08), ("2g s5 h10", 2, .05, .10), ("3g s4 h8", 3, .04, .08)):
+for k_, (ad_, H_, st_, hd_) in enumerate(CIKIS):
     try:
-        rv = np.array([((etiket(S_, gl_, pos_, t_, M_[i_][4], H_, st_, hd_) or (np.nan,))[0]) for t_, k_, F_, e_, i_, M_, S_, gl_, pos_ in satir], float) * 100
-        gs = [t for t in tg if np.isfinite(rv[gi[t]]).sum() >= 20]
-        if len(gs) < 60: continue
-        g3 = []; tb_ = []
-        for t in gs:
-            j = gi[t][np.isfinite(rv[gi[t]])]; g3.append(rv[j[np.argsort(-P[j])[:3]]].mean()); tb_.append(rv[j].mean())
-        g3 = np.array(g3); f_ = (g3 - np.array(tb_))[::H_]; o_ = g3[::H_]
-        dog["cikis"].append({"kural": ad_, "gun": len(gs), "en_iyi3_ev": round(float(g3.mean()), 2), "gunluk_ev": round(float(g3.mean() / H_), 3), "taban_ev": round(float(np.mean(tb_)), 2),
-                             "fark_t": round(float(f_.mean() / (f_.std(ddof=1) / math.sqrt(len(f_)))), 2), "ev_t": round(float(o_.mean() / (o_.std(ddof=1) / math.sqrt(len(o_)))), 2),
-                             "son60_ev": round(float(g3[-60:].mean()), 2)})
+        r = olc(ust(3), getiri=ALT[:, k_])
+        dog["cikis"].append({"kural": ad_, "gun": r["gun"], "en_iyi3_ev": r["ev"], "gunluk_ev": round(r["ev"] / H_, 3), "taban_ev": r["taban"], "fark_t": r["fark_t"], "ev_t": r["ev_t"], "son60_ev": r["son60"]})
         print("çıkış kıyası", dog["cikis"][-1])
     except Exception as e: print("UYARI: çıkış kıyası", ad_, e)
 # son model: tüm etiketli veri
 m = mk().fit(X[tr_ok], hedef_y[tr_ok]); ag = []
 for it in m._predictors:
     t = it[0].nodes; ag.append([[-1, float(x["value"])] + [0] * 4 if x["is_leaf"] else [int(x["feature_idx"]), float(x["value"]), float(x["num_threshold"]), int(x["left"]), int(x["missing_go_to_left"]), int(x["right"])] for x in t])
-mj = {"surum": bugun, "olcu": OLCU_NO, "hacim_notr": True, "etiket": OLCU + "; hedef değişken günün ortalamasından arındırılmış net getiri (%)", "names": names, "base": float(m._baseline_prediction.ravel()[0]), "trees": ag,
-      "dogrulama": dog, "ornek": int(len(ret)), "gun": int(n), "hisse": len(SA), "likit_min_tl": 2e7}
+mj = {"surum": bugun, "olcu": OLCU_NO, "hacim_notr": True, "anlik": True, "anlar": sorted(ANLAR.values()) + [18], "etiket": dog["olcu"] + "; hedef değişken o anın ortalamasından arındırılmış net getiri (%)", "names": names,
+      "base": float(m._baseline_prediction.ravel()[0]), "trees": ag, "dogrulama": dog, "ornek": int(len(ret)), "gun": int(n), "hisse": len(SA), "likit_min_tl": LIKIT_MIN}
 # doğrulama: saf Python değerlendirici ile sklearn aynı sonucu vermeli
-chk = np.random.RandomState(0).choice(len(ret), 200, replace=False); fark = max(abs(R._agac_tahmin(mj, dict(zip(names, X[i]))) - m.predict(X[i:i + 1])[0]) for i in chk); print("değerlendirici farkı", fark)
+chk = np.random.RandomState(0).choice(len(ret), 200, replace=False); fark = max(abs(R._agac_tahmin(mj, dict(zip(names, [float(v) for v in X[i]]))) - m.predict(X[i:i + 1])[0]) for i in chk); print("değerlendirici farkı", fark)
 assert fark < 1e-6
-# test kapısı (ölçü 3, 07.12): sızıntısız ölçüde mutlak getiri piyasa yönüne bağlıdır; kapı modelin AYIRT ETME gücünü ister:
-# en iyi 3 tabandan en az +0,2 puan iyi ve günlük farkın t değeri >= 2; aynı ölçüyle eğitilmiş eski modelin 0,35 puandan fazla altında değil.
+# test kapısı: model AYIRT ETMELİ: en iyi 3 tabandan en az +0,2 puan iyi ve günlük farkın t değeri >= 2; aynı yöntemle eğitilmiş eski modelin 0,35 puandan fazla altında değil.
 # Kâr şartı canlıda aranır: öğrenme aşaması (radar.py) komisyon sonrası net getiri > 0 olmadan öneri açmaz.
-t3 = dog["top"][3]; kabul = t3["ev"] - dog["taban_ev"] >= 0.2 and (t3["fark_t"] or 0) >= 2
+t3 = dog["top"][3]; t1 = dog["top"][1]; kabul = t3["ev"] - dog["taban_ev"] >= 0.2 and (t3["fark_t"] or 0) >= 2
 eski = None
 try:
-    if eski_m and eski_m.get("olcu") == OLCU_NO:
+    if eski_m and eski_m.get("olcu") == OLCU_NO and eski_m.get("anlik"):
         eski = eski_m["dogrulama"]["top"]["3"]["ev"]
-        if eski_m.get("hacim_notr") and t3["ev"] < eski - .35: kabul = False   # 08.12: nötr hacme geçişte eski (tam hacimli) modelle kıyas yapılmaz
+        if t3["ev"] < eski - .35: kabul = False
 except Exception: eski = None
-ozet = f"en iyi 3 hedef %{t3['hedef']} stop %{t3['stop']} işlem başına net %{t3['ev']} (taban %{dog['taban_ev']}, fark t {t3['fark_t']}; önceki model: {eski if eski is not None else 'eski ölçüyle eğitilmişti, kıyaslanmaz'})"
+ozet = f"1. sıra işlem başına net %{t1['ev']} (hedef %{t1['hedef']} stop %{t1['stop']}) · en iyi 3 net %{t3['ev']} (taban %{dog['taban_ev']}, fark t {t3['fark_t']}; önceki model: {eski if eski is not None else 'farklı yöntemle eğitilmişti, kıyaslanmaz'}) · seçim kuralı benzetimi: {dog['politika'][0]}"
 if kabul:
-    json.dump(mj, open(cikis, "w"), ensure_ascii=False, separators=(",", ":")); print(f"MODEL: kabul edildi · {ozet} · günlük en fazla {gunluk_n} · evrenin en iyi %{kademe_yuzde} · {len(SA)} hisse {len(tg)} ileri test günü · {int(time.time() - t0)} sn")
+    json.dump(mj, open(cikis, "w"), ensure_ascii=False, separators=(",", ":")); print(f"MODEL: kabul edildi · {ozet} · {len(SA)} hisse {len(tg)} ileri test günü · {int(time.time() - t0)} sn")
 else: print(f"MODEL: reddedildi (testi geçemedi) · {ozet}; eski model korunuyor")

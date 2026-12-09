@@ -531,6 +531,7 @@ def _kalite_kapisi(a, B, V):
     if not os.path.exists(yol): return None, None
     mj = json.load(open(yol)); gen = (B.get("ozet") or {}).get("yukselen") or .5
     kodlar = sorted({s["kod"] for s in B.get("tum", [])}); C = _gunluk_hepsi(kodlar); out = {}; lt_min = math.log(mj.get("likit_min_tl", 2e7))
+    h_ = simdi(); saat_an = h_.hour if (h_.weekday() < 5 and 10 <= h_.hour <= 17) else 18; tahta = {}
     for k, M in C.items():
         if len(M) < 140: continue
         try:
@@ -538,6 +539,8 @@ def _kalite_kapisi(a, B, V):
                 rec = _oz_notr(M)
                 if not rec: continue
                 rec["genislik"] = gen
+                if mj.get("anlik"): rec["saat"] = saat_an   # 09.12: model gün içi anlık görüntülerle eğitildi; taramanın saati özelliktir (seans dışı = kapanış anı 18)
+                tahta[k] = round(math.exp(rec["lt"]) / 1e6, 1)
             else:
                 o = _oz_ozellikler(M, OZ_SIRA, canli=True)
                 if not o: continue
@@ -546,6 +549,8 @@ def _kalite_kapisi(a, B, V):
             out[k] = round(_agac_tahmin(mj, rec), 3)
         except Exception as e: print("UYARI: kalite kapısı", k, e)
     dg = mj.get("dogrulama") or {}
+    if tahta:   # 09.12 kullanıcı kararı: sığ tahta (20 günlük ortalama ciro eşik altı) seçilmez; açık kayıtlarda terminal "SIĞ TAHTA" etiketi gösterir
+        em = round(mj.get("likit_min_tl", 2e7) / 1e6); V["tahta"] = {"esik_mn": em, "guncelleme": simdi().strftime("%d.%m %H:%M"), "sig": {k: v for k, v in sorted(tahta.items()) if v < em}}
     V["kalite_kapisi"] = {"surum": mj.get("surum"), "evren": len(out), "gunluk_n": dg.get("gunluk_n"), "kademe_yuzde": dg.get("kademe_yuzde"), "dogrulama": (dg.get("top") or {}).get("3"), "olcu": mj.get("olcu", 1), "taban_ev": dg.get("taban_ev"), "test_gun": dg.get("gun"),
                           "en_iyi": sorted(out.items(), key=lambda kv: -kv[1])[:15]}
     iz = {p_["kod"] for p_ in (V.get("kasa") or {}).get("acik", [])} | {h["kod"] for h in V.get("history", []) if h.get("sonuc") == "Bekliyor"}
@@ -1507,7 +1512,7 @@ def _oz_vektor(M, F, gen, i=None):
     except Exception: pass
     return rec
 
-def _oz_notr(M, i=None):
+def _oz_notr(M, i=None, bar=None):
     """Hacmi nötr özellik kaydı (08.12): bar i'nin hacmi 20 günlük ortalama sayılır; lt = 20 günlük ortalama ciro; rvd = dünkü göreli hacim.
     Neden: seçim seans içindeki her taramada yapılır; o anda günün hacmi yarımdır. Model tam gün hacmiyle eğitilip yarım gün hacmiyle çalıştırılınca
     hacim özellikleri ve sığlık süzgeci saatten saate kayıyordu. Eğitim (egit.py) ve canlı tarama aynı fonksiyonu kullanır; gün içi fiyat (kısmi mum) aynen kalır."""
@@ -1515,7 +1520,9 @@ def _oz_notr(M, i=None):
     if i < 21: return None
     av = sum(m[5] for m in M[i - 20:i]) / 20
     if av <= 0: return None
-    b = M[i]; Mp = M[max(0, i - 420):i] + [(b[0], b[1], b[2], b[3], b[4], av)]
+    b = M[i]
+    if bar: b = (b[0], bar[0], bar[1], bar[2], bar[3])   # 09.12: gün içi anlık görüntü (açılış, o ana kadarki en yüksek/en düşük, o anın fiyatı); eğitim (egit.py) kullanır
+    Mp = M[max(0, i - 420):i] + [(b[0], b[1], b[2], b[3], b[4], av)]
     o = _oz_ozellikler(Mp, OZ_SIRA, canli=True)
     if not o: return None
     rec = _oz_vektor(Mp, o[-1][2], .5); rec["lt"] = math.log(max(av * b[4], 1)); rec["rvd"] = M[i - 1][5] / av
