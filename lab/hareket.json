@@ -7229,7 +7229,7 @@
    ]
   }
  },
- "guncelleme": "10.12 16:18",
+ "guncelleme": "10.12 17:18",
  "gun_sayisi": 15,
  "nedenler": {
   "PASEU": {
@@ -13236,6 +13236,106 @@
    {
     "ts": 1754892141,
     "baslik": "Bilanço analizi-Eczacıbaşı Yatırım Holding (Marbaş Menkul Değerler )"
+   }
+  ],
+  "2026-12-10|RYGYO": [
+   {
+    "ts": 1793183645,
+    "baslik": "RYGYO Reysaş Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 9 aylık net karı 3,832,787,920 TL (Önceki: 13,555,979,107 TL net kar)"
+   },
+   {
+    "ts": 1793183601,
+    "baslik": "RYGYO Reysaş Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2026 9 aylık net karı 3,824,100,764 TL (Önceki: 13,554,878,813 TL net kar)"
+   },
+   {
+    "ts": 1792589769,
+    "baslik": "Reysaş GYO, Tuzla’daki depo projesi için yapı ruhsatı aldı, yapım sürecine 2 Kasım 2026 tarihi itibarıyla başlanması, projenin ise 30 Eylül "
+   },
+   {
+    "ts": 1791359430,
+    "baslik": "Reysaş/Döven: Domates üretiminde frene basmadan gideceğiz,  %100 ihracat yapıyoruz- CNBC-e"
+   },
+   {
+    "ts": 1791359269,
+    "baslik": "Reysaş/Döven: Çatıların güneş enerjisi sistemleri orta ölçekli bir baraj kadar elektrik üretiyor - CNBC-e"
+   },
+   {
+    "ts": 1791359182,
+    "baslik": "Reysaş/Döven:  246 civarında depo kiracımız var, bunun 45 tanesi lojistik şirketi - CNBC-e"
+   },
+   {
+    "ts": 1791359040,
+    "baslik": "Reysaş/Döven:  Şu andaki yaptığımız inşaatın %90'ının müşterisi var ve müşteri 8-14 ay sonrasını beklemek zorunda - CNBC-e"
+   },
+   {
+    "ts": 1791358725,
+    "baslik": "Reysaş/Döven: Marmara'da bir kaç AVM ile görüşüyoruz, Rekabet Kurumu'na da müracaat ettik - CNBC-e"
+   },
+   {
+    "ts": 1786724647,
+    "baslik": "RYGYO Reysaş Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 6 aylık net karı 1,991,870,086 TL (Önceki: 12,403,369,628 TL net kar)"
+   },
+   {
+    "ts": 1786724517,
+    "baslik": "RYGYO Reysaş Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2026 6 aylık net karı 1,985,123,076 TL (Önceki: 12,383,824,519 TL net kar)"
+   },
+   {
+    "ts": 1784865848,
+    "baslik": "SPK, 5 şirketin borçlanma aracı ihracına onay verdi"
+   },
+   {
+    "ts": 1782997716,
+    "baslik": "Reysaş GYO, Adana'da yeni depo yatırımı için imar izni alındığını ve projenin 2026 yıl sonuna kadar tamamlanmasının planlandığını bildirdi"
+   }
+  ],
+  "2026-12-10|AKGRT": [
+   {
+    "ts": 1794306494,
+    "baslik": "Sigorta Sektörü (Deniz Yatırım)"
+   },
+   {
+    "ts": 1794196754,
+    "baslik": "Aksigorta'nın 2026 yılı prim üretimi %30 arttı"
+   },
+   {
+    "ts": 1793110607,
+    "baslik": "(Güncelleme) Özel Haber-Borsada 2026 yılı 3. çeyrek bilanço döneminde açıklama tarihleri"
+   },
+   {
+    "ts": 1792768035,
+    "baslik": "Aksigorta, Özel Sağlık Sigortası’nda 10-50 yaş arasındaki sigortalılara yüzde 40 indirim sunan kampanyasını başlattı"
+   },
+   {
+    "ts": 1792766970,
+    "baslik": "Özel Haber-Bilanço dönemi başladı, Matriks Haber anketinde beklentisi bulunan dört şirketin net kârı tahminleri aştı"
+   },
+   {
+    "ts": 1792738354,
+    "baslik": "Yapı Kredi Yatırım AKGRT için 8.4 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 10 TL)"
+   },
+   {
+    "ts": 1792738216,
+    "baslik": "Bilanço analizi -AKGRT (Yapı Kredi Yatırım)"
+   },
+   {
+    "ts": 1792737274,
+    "baslik": "Garanti BBVA Yatırım AKGRT için 11 TL hedef fiyat belirledi ve Endeks Üstü Getiri tavsiyesini korudu. (Önceki hedef fiyat: 11 TL)"
+   },
+   {
+    "ts": 1792737152,
+    "baslik": "Bilanço Analizi - AKGRT (Garanti BBVA Yatırım)"
+   },
+   {
+    "ts": 1792737034,
+    "baslik": "İş Yatırım AKGRT için 9.68 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 9.68 TL)"
+   },
+   {
+    "ts": 1792736914,
+    "baslik": "Bilanço Analizi - AKGRT  (İş Yatırım)"
+   },
+   {
+    "ts": 1792735834,
+    "baslik": "Deniz Yatırım AKGRT için 10.2 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 11 TL)"
    }
   ]
  },
