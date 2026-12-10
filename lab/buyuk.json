@@ -1,20 +1,20 @@
 {
- "guncelleme": "09.12 21:46",
+ "guncelleme": "10.12 21:46",
  "versiyon": "1.0",
  "tanim": "Olay: bir günün kapanışından sonraki 10 işlem günü içinde kapanış en az +%20. Evren: günlük ort. ciro ≥ 5 mn TL, o gün tavan (≥ %9) değil. Gözlem: her hisse-gün (olay içi günler hariç). Kaldıraç = özellik varken olay başlama oranı / tüm gözlemlerde oran. Kapı: ≥ 25 olay, kaldıraç ≥ 1.6, z ≥ 4, iki dönemde de ≥ 1,2, ve yön ayrımı: aynı özellikte -%16 düşüş olayı oranından en az 1,25 kat daha fazla yükseliş (salt oynaklık elenir).",
- "donem": "26.09.2025 - 25.11.2026",
+ "donem": "29.09.2025 - 26.11.2026",
  "hisse": 601,
  "gozlem": 127802,
- "olay": 1612,
+ "olay": 1611,
  "taban": 0.0126,
  "gun": 293,
  "durum": "Kanıt var",
  "kume": {
-  "gun": "25.11",
-  "pay": 0.69,
-  "n": 29
+  "gun": "26.11",
+  "pay": 0.72,
+  "n": 31
  },
- "kume_not": "Canlı olayların %69'i aynı gün (25.11) başladı: bu bireysel hisse hikayesi değil, piyasa geneli dip sonrası toparlanma / spekülatif dalga. Neden analizinde bu ayrım önemli.",
+ "kume_not": "Canlı olayların %72'i aynı gün (26.11) başladı: bu bireysel hisse hikayesi değil, piyasa geneli dip sonrası toparlanma / spekülatif dalga. Neden analizinde bu ayrım önemli.",
  "yogunluk": {
   "olay_gunu": 276,
   "ilk10_pay": 0.18,
@@ -41,135 +41,147 @@
    }
   ]
  },
- "taban_dus": 0.0891,
+ "taban_dus": 0.0893,
  "tek": [
   {
    "ozellik": "gün=<-%3",
-   "n": 18560,
+   "n": 18491,
    "olay": 704,
-   "oran": 0.0379,
-   "kaldirac": 3.01,
-   "z": 30.9,
+   "oran": 0.0381,
+   "kaldirac": 3.02,
+   "z": 31.0,
    "kaldirac_dus": 2.2,
    "asimetri": 1.37,
-   "kaldirac_ilk": 2.79,
-   "kaldirac_son": 3.09
+   "kaldirac_ilk": 2.8,
+   "kaldirac_son": 3.12
   },
   {
    "ozellik": "60 gün=≥+%70",
-   "n": 2070,
+   "n": 2049,
    "olay": 65,
-   "oran": 0.0314,
-   "kaldirac": 2.49,
-   "z": 7.7,
+   "oran": 0.0317,
+   "kaldirac": 2.52,
+   "z": 7.8,
    "kaldirac_dus": 1.89,
-   "asimetri": 1.32,
-   "kaldirac_ilk": 2.91,
-   "kaldirac_son": 2.03
+   "asimetri": 1.33,
+   "kaldirac_ilk": 2.92,
+   "kaldirac_son": 2.07
+  },
+  {
+   "ozellik": "5g endeks farkı=<-6 puan",
+   "n": 21973,
+   "olay": 671,
+   "oran": 0.0305,
+   "kaldirac": 2.42,
+   "z": 23.8,
+   "kaldirac_dus": 1.94,
+   "asimetri": 1.25,
+   "kaldirac_ilk": 2.17,
+   "kaldirac_son": 2.62
   },
   {
    "ozellik": "60 gün=+%30/+%70",
-   "n": 7978,
-   "olay": 166,
-   "oran": 0.0208,
+   "n": 7906,
+   "olay": 164,
+   "oran": 0.0207,
    "kaldirac": 1.65,
-   "z": 6.6,
+   "z": 6.5,
    "kaldirac_dus": 1.3,
    "asimetri": 1.27,
-   "kaldirac_ilk": 1.65,
-   "kaldirac_son": 1.67
+   "kaldirac_ilk": 1.66,
+   "kaldirac_son": 1.64
   }
  ],
  "asimetrik": [
   {
    "ozellik": "kapanış konumu (gün)=günün altında",
-   "n": 61387,
-   "olay": 1074,
+   "n": 61285,
+   "olay": 1073,
    "oran": 0.0175,
    "kaldirac": 1.39,
-   "z": 10.8,
+   "z": 10.9,
    "kaldirac_dus": 1.0,
    "asimetri": 1.39,
-   "kaldirac_ilk": 1.38,
-   "kaldirac_son": 1.39
+   "kaldirac_ilk": 1.37,
+   "kaldirac_son": 1.4
   },
   {
    "ozellik": "gün=<-%3",
-   "n": 18560,
+   "n": 18491,
    "olay": 704,
-   "oran": 0.0379,
-   "kaldirac": 3.01,
-   "z": 30.9,
+   "oran": 0.0381,
+   "kaldirac": 3.02,
+   "z": 31.0,
    "kaldirac_dus": 2.2,
    "asimetri": 1.37,
-   "kaldirac_ilk": 2.79,
-   "kaldirac_son": 3.09
+   "kaldirac_ilk": 2.8,
+   "kaldirac_son": 3.12
   },
   {
    "ozellik": "son 5 günde yükselen gün=1",
-   "n": 30039,
-   "olay": 518,
-   "oran": 0.0172,
+   "n": 30086,
+   "olay": 519,
+   "oran": 0.0173,
    "kaldirac": 1.37,
    "z": 7.2,
    "kaldirac_dus": 1.01,
    "asimetri": 1.35,
-   "kaldirac_ilk": 1.4,
+   "kaldirac_ilk": 1.41,
    "kaldirac_son": 1.33
   },
   {
    "ozellik": "60 gün=≥+%70",
-   "n": 2070,
+   "n": 2049,
    "olay": 65,
-   "oran": 0.0314,
-   "kaldirac": 2.49,
-   "z": 7.7,
+   "oran": 0.0317,
+   "kaldirac": 2.52,
+   "z": 7.8,
    "kaldirac_dus": 1.89,
-   "asimetri": 1.32,
-   "kaldirac_ilk": 2.91,
-   "kaldirac_son": 2.03
+   "asimetri": 1.33,
+   "kaldirac_ilk": 2.92,
+   "kaldirac_son": 2.07
   },
   {
    "ozellik": "60 gün=+%30/+%70",
-   "n": 7978,
-   "olay": 166,
-   "oran": 0.0208,
+   "n": 7906,
+   "olay": 164,
+   "oran": 0.0207,
    "kaldirac": 1.65,
-   "z": 6.6,
+   "z": 6.5,
    "kaldirac_dus": 1.3,
    "asimetri": 1.27,
-   "kaldirac_ilk": 1.65,
-   "kaldirac_son": 1.67
+   "kaldirac_ilk": 1.66,
+   "kaldirac_son": 1.64
   },
   {
    "ozellik": "5g endeks farkı=<-6 puan",
-   "n": 21983,
-   "olay": 669,
-   "oran": 0.0304,
-   "kaldirac": 2.41,
-   "z": 23.7,
-   "kaldirac_dus": 1.95,
-   "asimetri": 1.24,
-   "kaldirac_ilk": 2.15,
-   "kaldirac_son": 2.61
+   "n": 21973,
+   "olay": 671,
+   "oran": 0.0305,
+   "kaldirac": 2.42,
+   "z": 23.8,
+   "kaldirac_dus": 1.94,
+   "asimetri": 1.25,
+   "kaldirac_ilk": 2.17,
+   "kaldirac_son": 2.62
   },
   {
    "ozellik": "5 gün=<-%8",
-   "n": 17659,
-   "olay": 630,
-   "oran": 0.0357,
-   "kaldirac": 2.83,
+   "n": 17779,
+   "olay": 633,
+   "oran": 0.0356,
+   "kaldirac": 2.82,
    "z": 27.5,
-   "kaldirac_dus": 2.35,
+   "kaldirac_dus": 2.33,
    "asimetri": 1.21,
-   "kaldirac_ilk": 2.74,
-   "kaldirac_son": 2.83
+   "kaldirac_ilk": 2.73,
+   "kaldirac_son": 2.84
   }
  ],
  "direnc": [
   {
    "ozellik": "10g endeks farkı=+3/+10",
-   "n": 19021,
+   "n": 19037,
    "olay": 140,
    "oran": 0.0074,
    "kaldirac": 0.58,
@@ -181,218 +193,218 @@
   },
   {
    "ozellik": "10g endeks farkı=-10/-3",
-   "n": 43176,
+   "n": 43145,
    "olay": 483,
    "oran": 0.0112,
    "kaldirac": 0.89,
-   "z": -2.7,
+   "z": -2.6,
    "kaldirac_dus": 0.79,
    "asimetri": 1.13,
-   "kaldirac_ilk": 0.95,
+   "kaldirac_ilk": 0.96,
    "kaldirac_son": 0.82
   },
   {
    "ozellik": "10g endeks farkı=<-10 puan",
-   "n": 18461,
-   "olay": 569,
-   "oran": 0.0308,
-   "kaldirac": 2.44,
-   "z": 22.2,
+   "n": 18427,
+   "olay": 570,
+   "oran": 0.0309,
+   "kaldirac": 2.45,
+   "z": 22.3,
    "kaldirac_dus": 2.17,
-   "asimetri": 1.12,
+   "asimetri": 1.13,
    "kaldirac_ilk": 2.06,
-   "kaldirac_son": 2.71
+   "kaldirac_son": 2.74
   },
   {
    "ozellik": "10g endeks farkı=±3",
-   "n": 42298,
-   "olay": 373,
+   "n": 42328,
+   "olay": 371,
    "oran": 0.0088,
    "kaldirac": 0.7,
-   "z": -7.0,
+   "z": -7.1,
    "kaldirac_dus": 0.71,
    "asimetri": 0.99,
-   "kaldirac_ilk": 0.79,
-   "kaldirac_son": 0.62
+   "kaldirac_ilk": 0.78,
+   "kaldirac_son": 0.61
   },
   {
    "ozellik": "10g endeks farkı=≥+10 puan",
-   "n": 4382,
+   "n": 4401,
    "olay": 41,
-   "oran": 0.0094,
+   "oran": 0.0093,
    "kaldirac": 0.74,
-   "z": -1.9,
+   "z": -2.0,
    "kaldirac_dus": 1.32,
    "asimetri": 0.56,
-   "kaldirac_ilk": 1.03,
-   "kaldirac_son": 0.52
+   "kaldirac_ilk": 1.02,
+   "kaldirac_son": 0.51
   },
   {
    "ozellik": "5g endeks farkı=+2/+6",
-   "n": 18781,
+   "n": 18799,
    "olay": 140,
-   "oran": 0.0075,
+   "oran": 0.0074,
    "kaldirac": 0.59,
    "z": -6.3,
    "kaldirac_dus": 0.86,
    "asimetri": 0.69,
-   "kaldirac_ilk": 0.72,
-   "kaldirac_son": 0.47
+   "kaldirac_ilk": 0.73,
+   "kaldirac_son": 0.46
   },
   {
    "ozellik": "5g endeks farkı=-6/-2",
-   "n": 36116,
-   "olay": 436,
-   "oran": 0.0121,
-   "kaldirac": 0.96,
-   "z": -0.9,
+   "n": 36077,
+   "olay": 434,
+   "oran": 0.012,
+   "kaldirac": 0.95,
+   "z": -1.0,
    "kaldirac_dus": 0.82,
    "asimetri": 1.17,
-   "kaldirac_ilk": 1.05,
-   "kaldirac_son": 0.86
+   "kaldirac_ilk": 1.04,
+   "kaldirac_son": 0.87
   },
   {
    "ozellik": "5g endeks farkı=<-6 puan",
-   "n": 21983,
-   "olay": 669,
-   "oran": 0.0304,
-   "kaldirac": 2.41,
-   "z": 23.7,
-   "kaldirac_dus": 1.95,
-   "asimetri": 1.24,
-   "kaldirac_ilk": 2.15,
-   "kaldirac_son": 2.61
+   "n": 21973,
+   "olay": 671,
+   "oran": 0.0305,
+   "kaldirac": 2.42,
+   "z": 23.8,
+   "kaldirac_dus": 1.94,
+   "asimetri": 1.25,
+   "kaldirac_ilk": 2.17,
+   "kaldirac_son": 2.62
   },
   {
    "ozellik": "5g endeks farkı=±2",
-   "n": 42140,
-   "olay": 316,
+   "n": 42159,
+   "olay": 315,
    "oran": 0.0075,
    "kaldirac": 0.59,
    "z": -9.4,
    "kaldirac_dus": 0.69,
-   "asimetri": 0.87,
+   "asimetri": 0.86,
    "kaldirac_ilk": 0.63,
-   "kaldirac_son": 0.56
+   "kaldirac_son": 0.55
   },
   {
    "ozellik": "5g endeks farkı=≥+6 puan",
-   "n": 8318,
+   "n": 8330,
    "olay": 45,
    "oran": 0.0054,
    "kaldirac": 0.43,
    "z": -5.9,
-   "kaldirac_dus": 1.22,
+   "kaldirac_dus": 1.23,
    "asimetri": 0.35,
-   "kaldirac_ilk": 0.49,
+   "kaldirac_ilk": 0.48,
    "kaldirac_son": 0.38
   },
   {
    "ozellik": "VIX betası (20g)=aynı yönlü",
-   "n": 7771,
-   "olay": 151,
-   "oran": 0.0194,
-   "kaldirac": 1.54,
+   "n": 7692,
+   "olay": 150,
+   "oran": 0.0195,
+   "kaldirac": 1.55,
    "z": 5.4,
-   "kaldirac_dus": 1.98,
+   "kaldirac_dus": 1.99,
    "asimetri": 0.78,
-   "kaldirac_ilk": 0.99,
-   "kaldirac_son": 2.33
+   "kaldirac_ilk": 0.98,
+   "kaldirac_son": 2.35
   },
   {
    "ozellik": "VIX betası (20g)=hafif ters",
-   "n": 77278,
-   "olay": 952,
+   "n": 77448,
+   "olay": 953,
    "oran": 0.0123,
    "kaldirac": 0.98,
    "z": -0.7,
    "kaldirac_dus": 0.9,
    "asimetri": 1.09,
-   "kaldirac_ilk": 1.07,
+   "kaldirac_ilk": 1.08,
    "kaldirac_son": 0.9
   },
   {
    "ozellik": "VIX betası (20g)=nötr",
-   "n": 41075,
-   "olay": 463,
+   "n": 40988,
+   "olay": 462,
    "oran": 0.0113,
    "kaldirac": 0.89,
    "z": -2.4,
    "kaldirac_dus": 0.92,
-   "asimetri": 0.98,
-   "kaldirac_ilk": 0.87,
-   "kaldirac_son": 0.94
+   "asimetri": 0.97,
+   "kaldirac_ilk": 0.86,
+   "kaldirac_son": 0.95
   },
   {
    "ozellik": "VIX betası (20g)=ters (<-0,3)",
-   "n": 1678,
+   "n": 1674,
    "olay": 46,
-   "oran": 0.0274,
-   "kaldirac": 2.17,
-   "z": 5.4,
+   "oran": 0.0275,
+   "kaldirac": 2.18,
+   "z": 5.5,
    "kaldirac_dus": 3.14,
    "asimetri": 0.69,
-   "kaldirac_ilk": 3.64,
-   "kaldirac_son": 1.73
+   "kaldirac_ilk": 3.59,
+   "kaldirac_son": 1.75
   },
   {
    "ozellik": "VIX korelasyonu (20g)=aynı yönlü",
-   "n": 31686,
-   "olay": 388,
-   "oran": 0.0122,
+   "n": 31578,
+   "olay": 387,
+   "oran": 0.0123,
    "kaldirac": 0.97,
    "z": -0.6,
    "kaldirac_dus": 1.12,
    "asimetri": 0.87,
-   "kaldirac_ilk": 0.78,
-   "kaldirac_son": 1.33
+   "kaldirac_ilk": 0.77,
+   "kaldirac_son": 1.34
   },
   {
    "ozellik": "VIX korelasyonu (20g)=güçlü ters (<-0,4)",
-   "n": 11706,
+   "n": 11734,
    "olay": 158,
    "oran": 0.0135,
    "kaldirac": 1.07,
-   "z": 0.9,
+   "z": 0.8,
    "kaldirac_dus": 0.81,
    "asimetri": 1.32,
-   "kaldirac_ilk": 1.09,
-   "kaldirac_son": 1.05
+   "kaldirac_ilk": 1.11,
+   "kaldirac_son": 1.04
   },
   {
    "ozellik": "VIX korelasyonu (20g)=ilişkisiz",
-   "n": 37398,
-   "olay": 493,
-   "oran": 0.0132,
-   "kaldirac": 1.05,
-   "z": 1.0,
+   "n": 37347,
+   "olay": 491,
+   "oran": 0.0131,
+   "kaldirac": 1.04,
+   "z": 0.9,
    "kaldirac_dus": 1.0,
    "asimetri": 1.05,
    "kaldirac_ilk": 1.11,
-   "kaldirac_son": 0.98
+   "kaldirac_son": 0.97
   },
   {
    "ozellik": "VIX korelasyonu (20g)=ters",
-   "n": 47012,
-   "olay": 573,
+   "n": 47143,
+   "olay": 575,
    "oran": 0.0122,
    "kaldirac": 0.97,
    "z": -0.8,
    "kaldirac_dus": 0.97,
-   "asimetri": 0.99,
+   "asimetri": 1.0,
    "kaldirac_ilk": 1.1,
    "kaldirac_son": 0.87
   },
   {
    "ozellik": "direnç (son 10 gün)=dirençli (≥%75 tuttu)",
-   "n": 22496,
-   "olay": 190,
+   "n": 22498,
+   "olay": 189,
    "oran": 0.0084,
    "kaldirac": 0.67,
-   "z": -5.6,
-   "kaldirac_dus": 0.77,
-   "asimetri": 0.87,
-   "kaldirac_ilk": 0.74,
+   "z": -5.7,
+   "kaldirac_dus": 0.78,
+   "asimetri": 0.86,
+   "kaldirac_ilk": 0.73,
    "kaldirac_son": 0.6
   },
   {
@@ -403,17 +415,17 @@
    "kaldirac": 0.85,
    "z": -3.0,
    "kaldirac_dus": 0.58,
-   "asimetri": 1.45,
-   "kaldirac_ilk": 1.05,
-   "kaldirac_son": 0.52
+   "asimetri": 1.46,
+   "kaldirac_ilk": 1.04,
+   "kaldirac_son": 0.53
   },
   {
    "ozellik": "direnç (son 10 gün)=karışık",
-   "n": 43267,
-   "olay": 512,
+   "n": 43319,
+   "olay": 513,
    "oran": 0.0118,
    "kaldirac": 0.94,
-   "z": -1.5,
+   "z": -1.4,
    "kaldirac_dus": 0.98,
    "asimetri": 0.95,
    "kaldirac_ilk": 0.94,
@@ -421,220 +433,220 @@
   },
   {
    "ozellik": "direnç (son 10 gün)=zayıf (<%35 tuttu)",
-   "n": 31789,
-   "olay": 587,
+   "n": 31735,
+   "olay": 586,
    "oran": 0.0185,
    "kaldirac": 1.46,
-   "z": 9.3,
+   "z": 9.4,
    "kaldirac_dus": 1.58,
    "asimetri": 0.93,
-   "kaldirac_ilk": 1.27,
+   "kaldirac_ilk": 1.29,
    "kaldirac_son": 1.56
   },
   {
    "ozellik": "direnç hacmi=hacimli (≥1,3x)",
-   "n": 5950,
+   "n": 5941,
    "olay": 64,
    "oran": 0.0108,
    "kaldirac": 0.85,
    "z": -1.3,
    "kaldirac_dus": 1.04,
    "asimetri": 0.82,
-   "kaldirac_ilk": 0.88,
-   "kaldirac_son": 0.83
+   "kaldirac_ilk": 0.87,
+   "kaldirac_son": 0.84
   },
   {
    "ozellik": "direnç hacmi=normal",
-   "n": 13932,
-   "olay": 157,
-   "oran": 0.0113,
+   "n": 13885,
+   "olay": 156,
+   "oran": 0.0112,
    "kaldirac": 0.89,
    "z": -1.4,
    "kaldirac_dus": 0.85,
-   "asimetri": 1.05,
+   "asimetri": 1.04,
    "kaldirac_ilk": 0.97,
    "kaldirac_son": 0.82
   },
   {
    "ozellik": "direnç hacmi=sessiz (<0,8x)",
-   "n": 14891,
-   "olay": 108,
-   "oran": 0.0073,
-   "kaldirac": 0.58,
+   "n": 14855,
+   "olay": 107,
+   "oran": 0.0072,
+   "kaldirac": 0.57,
    "z": -5.9,
    "kaldirac_dus": 0.75,
-   "asimetri": 0.77,
-   "kaldirac_ilk": 0.76,
+   "asimetri": 0.76,
+   "kaldirac_ilk": 0.75,
    "kaldirac_son": 0.42
   }
  ],
  "cift": [
   {
    "ozellik": "60 gün=≥+%70 + gün=<-%3",
-   "n": 407,
+   "n": 402,
    "olay": 32,
-   "oran": 0.0786,
-   "kaldirac": 6.23,
-   "z": 11.9,
-   "kaldirac_ilk": 7.51,
-   "kaldirac_son": 4.88,
+   "oran": 0.0796,
+   "kaldirac": 6.31,
+   "z": 12.0,
+   "kaldirac_ilk": 7.62,
+   "kaldirac_son": 4.92,
    "kaldirac_dus": 2.65,
-   "asimetri": 2.36
+   "asimetri": 2.39
   },
   {
    "ozellik": "gün=<-%3 + sektör=Commercial Services",
    "n": 445,
    "olay": 30,
    "oran": 0.0674,
-   "kaldirac": 5.34,
+   "kaldirac": 5.35,
    "z": 10.4,
-   "kaldirac_ilk": 5.4,
-   "kaldirac_son": 5.26,
-   "kaldirac_dus": 4.11,
+   "kaldirac_ilk": 5.42,
+   "kaldirac_son": 5.27,
+   "kaldirac_dus": 4.13,
    "asimetri": 1.3
   },
   {
    "ozellik": "10g endeks farkı=<-10 puan + gün=<-%3",
-   "n": 6009,
+   "n": 6002,
    "olay": 383,
-   "oran": 0.0637,
-   "kaldirac": 5.05,
-   "z": 35.5,
-   "kaldirac_ilk": 4.61,
-   "kaldirac_son": 5.15,
+   "oran": 0.0638,
+   "kaldirac": 5.06,
+   "z": 35.6,
+   "kaldirac_ilk": 4.58,
+   "kaldirac_son": 5.2,
    "kaldirac_dus": 3.91,
-   "asimetri": 1.29
+   "asimetri": 1.3
   },
   {
    "ozellik": "60g zirveye=zirveye >%25 + SMA200=≥%40 üstünde",
-   "n": 785,
+   "n": 780,
    "olay": 47,
-   "oran": 0.0599,
-   "kaldirac": 4.75,
+   "oran": 0.0603,
+   "kaldirac": 4.78,
    "z": 11.9,
    "kaldirac_ilk": 4.51,
-   "kaldirac_son": 5.19,
-   "kaldirac_dus": 3.16,
-   "asimetri": 1.5
+   "kaldirac_son": 5.25,
+   "kaldirac_dus": 3.17,
+   "asimetri": 1.51
   },
   {
    "ozellik": "5g endeks farkı=<-6 puan + gün=<-%3",
-   "n": 7391,
-   "olay": 435,
-   "oran": 0.0589,
-   "kaldirac": 4.67,
-   "z": 35.6,
-   "kaldirac_ilk": 4.23,
-   "kaldirac_son": 4.8,
+   "n": 7380,
+   "olay": 436,
+   "oran": 0.0591,
+   "kaldirac": 4.69,
+   "z": 35.8,
+   "kaldirac_ilk": 4.22,
+   "kaldirac_son": 4.86,
    "kaldirac_dus": 3.49,
    "asimetri": 1.34
   },
   {
    "ozellik": "5 gün=<-%8 + gün=<-%3",
    "n": 8274,
-   "olay": 482,
-   "oran": 0.0583,
-   "kaldirac": 4.62,
-   "z": 37.2,
-   "kaldirac_ilk": 4.52,
-   "kaldirac_son": 4.58,
-   "kaldirac_dus": 3.29,
+   "olay": 483,
+   "oran": 0.0584,
+   "kaldirac": 4.63,
+   "z": 37.3,
+   "kaldirac_ilk": 4.51,
+   "kaldirac_son": 4.62,
+   "kaldirac_dus": 3.28,
    "asimetri": 1.41
   },
   {
    "ozellik": "SMA200=≥%40 üstünde + gün=<-%3",
-   "n": 1369,
+   "n": 1359,
    "olay": 79,
-   "oran": 0.0577,
-   "kaldirac": 4.58,
+   "oran": 0.0581,
+   "kaldirac": 4.61,
    "z": 15.0,
-   "kaldirac_ilk": 5.05,
-   "kaldirac_son": 4.05,
-   "kaldirac_dus": 2.76,
+   "kaldirac_ilk": 5.16,
+   "kaldirac_son": 3.98,
+   "kaldirac_dus": 2.77,
    "asimetri": 1.66
   },
   {
    "ozellik": "5 gün=<-%8 + SMA200=≥%40 üstünde",
-   "n": 964,
+   "n": 956,
    "olay": 55,
-   "oran": 0.0571,
-   "kaldirac": 4.52,
-   "z": 12.4,
-   "kaldirac_ilk": 5.49,
-   "kaldirac_son": 3.41,
-   "kaldirac_dus": 2.86,
+   "oran": 0.0575,
+   "kaldirac": 4.56,
+   "z": 12.5,
+   "kaldirac_ilk": 5.5,
+   "kaldirac_son": 3.47,
+   "kaldirac_dus": 2.88,
    "asimetri": 1.58
   },
   {
    "ozellik": "60 gün=+%30/+%70 + 60g zirveye=zirveye >%25",
-   "n": 748,
+   "n": 740,
    "olay": 41,
-   "oran": 0.0548,
-   "kaldirac": 4.35,
-   "z": 10.3,
-   "kaldirac_ilk": 3.62,
-   "kaldirac_son": 5.62,
+   "oran": 0.0554,
+   "kaldirac": 4.4,
+   "z": 10.4,
+   "kaldirac_ilk": 3.65,
+   "kaldirac_son": 5.67,
    "kaldirac_dus": 1.95,
-   "asimetri": 2.23
+   "asimetri": 2.25
   },
   {
    "ozellik": "SMA200=≥%40 üstünde + SMA20=<-%4 altı",
-   "n": 1428,
+   "n": 1415,
    "olay": 77,
-   "oran": 0.0539,
-   "kaldirac": 4.27,
-   "z": 14.0,
-   "kaldirac_ilk": 4.81,
-   "kaldirac_son": 3.64,
-   "kaldirac_dus": 2.51,
+   "oran": 0.0544,
+   "kaldirac": 4.32,
+   "z": 14.1,
+   "kaldirac_ilk": 4.83,
+   "kaldirac_son": 3.69,
+   "kaldirac_dus": 2.53,
    "asimetri": 1.7
   },
   {
    "ozellik": "60 gün=+%30/+%70 + gün=<-%3",
-   "n": 1295,
+   "n": 1273,
    "olay": 69,
-   "oran": 0.0533,
-   "kaldirac": 4.22,
-   "z": 13.1,
-   "kaldirac_ilk": 3.45,
-   "kaldirac_son": 5.14,
-   "kaldirac_dus": 1.9,
-   "asimetri": 2.23
+   "oran": 0.0542,
+   "kaldirac": 4.3,
+   "z": 13.3,
+   "kaldirac_ilk": 3.73,
+   "kaldirac_son": 4.97,
+   "kaldirac_dus": 1.92,
+   "asimetri": 2.24
   },
   {
    "ozellik": "5 gün=<-%8 + 60 gün=+%30/+%70",
-   "n": 969,
+   "n": 960,
    "olay": 51,
-   "oran": 0.0526,
-   "kaldirac": 4.17,
-   "z": 11.2,
-   "kaldirac_ilk": 4.34,
-   "kaldirac_son": 4.0,
+   "oran": 0.0531,
+   "kaldirac": 4.21,
+   "z": 11.3,
+   "kaldirac_ilk": 4.38,
+   "kaldirac_son": 4.04,
    "kaldirac_dus": 1.89,
-   "asimetri": 2.21
+   "asimetri": 2.23
   },
   {
    "ozellik": "10g endeks farkı=<-10 puan + SMA200=≥%40 üstünde",
-   "n": 1106,
+   "n": 1091,
    "olay": 56,
-   "oran": 0.0506,
-   "kaldirac": 4.01,
-   "z": 11.3,
-   "kaldirac_ilk": 4.33,
-   "kaldirac_son": 3.58,
-   "kaldirac_dus": 2.45,
+   "oran": 0.0513,
+   "kaldirac": 4.07,
+   "z": 11.5,
+   "kaldirac_ilk": 4.35,
+   "kaldirac_son": 3.67,
+   "kaldirac_dus": 2.48,
    "asimetri": 1.64
   },
   {
    "ozellik": "5g endeks farkı=<-6 puan + SMA200=≥%40 üstünde",
-   "n": 1566,
+   "n": 1557,
    "olay": 79,
-   "oran": 0.0504,
-   "kaldirac": 4.0,
-   "z": 13.4,
-   "kaldirac_ilk": 4.37,
-   "kaldirac_son": 3.57,
-   "kaldirac_dus": 2.49,
+   "oran": 0.0507,
+   "kaldirac": 4.03,
+   "z": 13.5,
+   "kaldirac_ilk": 4.34,
+   "kaldirac_son": 3.64,
+   "kaldirac_dus": 2.5,
    "asimetri": 1.61
   },
   {
@@ -642,66 +654,66 @@
    "n": 8210,
    "olay": 398,
    "oran": 0.0485,
-   "kaldirac": 3.84,
+   "kaldirac": 3.85,
    "z": 29.1,
-   "kaldirac_ilk": 3.12,
-   "kaldirac_son": 3.92,
-   "kaldirac_dus": 3.01,
+   "kaldirac_ilk": 3.1,
+   "kaldirac_son": 3.96,
+   "kaldirac_dus": 3.0,
    "asimetri": 1.28
   }
  ],
  "dusuk": [
   {
    "ozellik": "gün=+%3/+%6",
-   "n": 8820,
+   "n": 8858,
    "olay": 28,
    "oran": 0.0032,
    "kaldirac": 0.25,
-   "z": -7.9,
+   "z": -8.0,
    "kaldirac_dus": 1.18,
    "asimetri": 0.21,
-   "kaldirac_ilk": 0.32,
+   "kaldirac_ilk": 0.31,
    "kaldirac_son": 0.19
   },
   {
-   "ozellik": "son 5 günde yükselen gün=4",
-   "n": 11583,
-   "olay": 53,
-   "oran": 0.0046,
-   "kaldirac": 0.36,
-   "z": -7.8,
-   "kaldirac_dus": 0.92,
-   "asimetri": 0.39,
-   "kaldirac_ilk": 0.45,
-   "kaldirac_son": 0.25
-  },
-  {
    "ozellik": "gün=+%1/+%3",
-   "n": 21565,
+   "n": 21693,
    "olay": 98,
    "oran": 0.0045,
    "kaldirac": 0.36,
-   "z": -10.6,
-   "kaldirac_dus": 0.85,
+   "z": -10.7,
+   "kaldirac_dus": 0.84,
    "asimetri": 0.43,
    "kaldirac_ilk": 0.44,
    "kaldirac_son": 0.28
   },
   {
+   "ozellik": "son 5 günde yükselen gün=4",
+   "n": 11572,
+   "olay": 53,
+   "oran": 0.0046,
+   "kaldirac": 0.36,
+   "z": -7.7,
+   "kaldirac_dus": 0.92,
+   "asimetri": 0.4,
+   "kaldirac_ilk": 0.44,
+   "kaldirac_son": 0.26
+  },
+  {
    "ozellik": "oynaklık (20g)=<%1,5",
-   "n": 12117,
+   "n": 12116,
    "olay": 62,
    "oran": 0.0051,
    "kaldirac": 0.41,
    "z": -7.4,
    "kaldirac_dus": 0.34,
    "asimetri": 1.2,
-   "kaldirac_ilk": 0.48,
-   "kaldirac_son": 0.31
+   "kaldirac_ilk": 0.47,
+   "kaldirac_son": 0.32
   },
   {
    "ozellik": "kapanış konumu (gün)=üstünde",
-   "n": 28561,
+   "n": 28593,
    "olay": 151,
    "oran": 0.0053,
    "kaldirac": 0.42,
@@ -713,82 +725,82 @@
   },
   {
    "ozellik": "5g endeks farkı=≥+6 puan",
-   "n": 8318,
+   "n": 8330,
    "olay": 45,
    "oran": 0.0054,
    "kaldirac": 0.43,
    "z": -5.9,
-   "kaldirac_dus": 1.22,
+   "kaldirac_dus": 1.23,
    "asimetri": 0.35,
-   "kaldirac_ilk": 0.49,
+   "kaldirac_ilk": 0.48,
    "kaldirac_son": 0.38
   },
   {
    "ozellik": "5 gün=+%3/+%8",
-   "n": 19113,
+   "n": 19105,
    "olay": 111,
    "oran": 0.0058,
    "kaldirac": 0.46,
    "z": -8.4,
    "kaldirac_dus": 0.87,
    "asimetri": 0.53,
-   "kaldirac_ilk": 0.59,
-   "kaldirac_son": 0.29
+   "kaldirac_ilk": 0.6,
+   "kaldirac_son": 0.27
   },
   {
    "ozellik": "RSI14=60-70",
-   "n": 10885,
+   "n": 10867,
    "olay": 73,
    "oran": 0.0067,
    "kaldirac": 0.53,
    "z": -5.5,
    "kaldirac_dus": 0.86,
    "asimetri": 0.62,
-   "kaldirac_ilk": 0.44,
-   "kaldirac_son": 0.72
+   "kaldirac_ilk": 0.45,
+   "kaldirac_son": 0.71
   },
   {
    "ozellik": "SMA20=≥%4 üstünde",
-   "n": 18813,
+   "n": 18789,
    "olay": 133,
    "oran": 0.0071,
    "kaldirac": 0.56,
    "z": -6.8,
-   "kaldirac_dus": 0.91,
+   "kaldirac_dus": 0.92,
    "asimetri": 0.61,
-   "kaldirac_ilk": 0.52,
-   "kaldirac_son": 0.64
+   "kaldirac_ilk": 0.53,
+   "kaldirac_son": 0.63
   },
   {
-   "ozellik": "10g endeks farkı=+3/+10",
-   "n": 19021,
-   "olay": 140,
-   "oran": 0.0074,
-   "kaldirac": 0.58,
-   "z": -6.5,
-   "kaldirac_dus": 0.94,
-   "asimetri": 0.62,
-   "kaldirac_ilk": 0.67,
-   "kaldirac_son": 0.51
+   "ozellik": "direnç hacmi=sessiz (<0,8x)",
+   "n": 14855,
+   "olay": 107,
+   "oran": 0.0072,
+   "kaldirac": 0.57,
+   "z": -5.9,
+   "kaldirac_dus": 0.75,
+   "asimetri": 0.76,
+   "kaldirac_ilk": 0.75,
+   "kaldirac_son": 0.42
   }
  ],
  "olaylar": [
   {
    "kod": "BIGEN",
    "sektor": "Utilities",
-   "baslangic": "25.11",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 11.67,
-   "getiri": 158.6,
-   "simdi": 158.6,
-   "ciro_mn": 123.6,
+   "baslangic_fiyat": 12.83,
+   "getiri": 135.2,
+   "simdi": 111.8,
+   "ciro_mn": 135.6,
    "ozellik": [
     "20 gün=≥+%30",
     "60g zirveye=zirveye >%25",
     "52h aralık=alt %20",
     "SMA50=<-%8 altı",
-    "RSI14=30-40",
-    "hacim (1g/20g)=≥2,5x",
+    "RSI14=40-50",
+    "hacim (1g/20g)=1,5-2,5x",
     "aralık sıkışması=genişleme (≥1,15)",
     "Bollinger dar=hayır"
    ],
@@ -800,42 +812,18 @@
   {
    "kod": "KTLEV",
    "sektor": "Finance",
-   "baslangic": "25.11",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 6.63,
-   "getiri": 101.7,
-   "simdi": 101.7,
-   "ciro_mn": 2484.3,
+   "baslangic_fiyat": 7.29,
+   "getiri": 83.4,
+   "simdi": 65.2,
+   "ciro_mn": 2462.6,
    "ozellik": [
     "20 gün=≥+%30",
     "60g zirveye=zirveye >%25",
     "52h aralık=alt %20",
     "SMA50=<-%8 altı",
     "RSI14=40-50",
-    "hacim (1g/20g)=<0,6x",
-    "aralık sıkışması=normal",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [
-    "26.11 SPK, Emlak Katılım'ın Katılımevim'de çağrı muafiyeti talebine onay verdi"
-   ],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "KNFRT",
-   "sektor": "Consumer Non-Durables",
-   "baslangic": "25.11",
-   "gun_once": 10,
-   "baslangic_fiyat": 6.1,
-   "getiri": 62.0,
-   "simdi": 62.0,
-   "ciro_mn": 13.8,
-   "ozellik": [
-    "20 gün=-%15/-%5",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
-    "RSI14=30-40",
     "hacim (1g/20g)=<0,6x",
     "aralık sıkışması=normal",
     "Bollinger dar=hayır"
@@ -846,20 +834,20 @@
   {
    "kod": "ANELE",
    "sektor": "Industrial Services",
-   "baslangic": "25.11",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 9.34,
-   "getiri": 57.1,
-   "simdi": 57.1,
-   "ciro_mn": 192.9,
+   "baslangic_fiyat": 9.15,
+   "getiri": 72.0,
+   "simdi": 72.0,
+   "ciro_mn": 210.6,
    "ozellik": [
-    "20 gün=±%5",
+    "20 gün=+%5/+%15",
     "60g zirveye=zirveye >%25",
     "52h aralık=alt %20",
     "SMA50=<-%8 altı",
-    "RSI14=30-40",
-    "hacim (1g/20g)=1-1,5x",
-    "aralık sıkışması=normal",
+    "RSI14=<30",
+    "hacim (1g/20g)=1,5-2,5x",
+    "aralık sıkışması=genişleme (≥1,15)",
     "Bollinger dar=hayır"
    ],
    "haber": [
@@ -868,14 +856,14 @@
    "haber_kontrol": true
   },
   {
-   "kod": "POLHO",
-   "sektor": "Process Industries",
-   "baslangic": "25.11",
+   "kod": "KNFRT",
+   "sektor": "Consumer Non-Durables",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 12.94,
-   "getiri": 52.7,
-   "simdi": 52.7,
-   "ciro_mn": 12.2,
+   "baslangic_fiyat": 6.51,
+   "getiri": 56.5,
+   "simdi": 56.5,
+   "ciro_mn": 14.0,
    "ozellik": [
     "20 gün=±%5",
     "60g zirveye=zirveye >%25",
@@ -883,6 +871,28 @@
     "SMA50=<-%8 altı",
     "RSI14=30-40",
     "hacim (1g/20g)=0,6-1x",
+    "aralık sıkışması=normal",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "POLHO",
+   "sektor": "Process Industries",
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 12.81,
+   "getiri": 54.3,
+   "simdi": 38.9,
+   "ciro_mn": 12.4,
+   "ozellik": [
+    "20 gün=±%5",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=<-%8 altı",
+    "RSI14=30-40",
+    "hacim (1g/20g)=<0,6x",
     "aralık sıkışması=genişleme (≥1,15)",
     "Bollinger dar=hayır"
    ],
@@ -892,20 +902,88 @@
   {
    "kod": "GZNMI",
    "sektor": "Consumer Services",
-   "baslangic": "25.11",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 16.66,
-   "getiri": 52.6,
-   "simdi": 26.1,
-   "ciro_mn": 24.3,
+   "baslangic_fiyat": 18.32,
+   "getiri": 38.8,
+   "simdi": 8.4,
+   "ciro_mn": 24.0,
    "ozellik": [
-    "20 gün=±%5",
+    "20 gün=+%5/+%15",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=<-%8 altı",
+    "RSI14=40-50",
+    "hacim (1g/20g)=<0,6x",
+    "aralık sıkışması=normal",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [
+    "10.12 Gezinomi 2 milyar TL'lik borçlanma aracı ihracı için SPK'ya başvuracak"
+   ],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "SMART",
+   "sektor": "Technology Services",
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 15.17,
+   "getiri": 38.0,
+   "simdi": 38.0,
+   "ciro_mn": 35.3,
+   "ozellik": [
+    "20 gün=≥+%30",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=üstünde %0-8",
+    "RSI14=50-60",
+    "hacim (1g/20g)=<0,6x",
+    "aralık sıkışması=normal",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "ESCAR",
+   "sektor": "Finance",
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 8.9,
+   "getiri": 32.9,
+   "simdi": 10.3,
+   "ciro_mn": 37.4,
+   "ozellik": [
+    "20 gün=+%5/+%15",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=<-%8 altı",
+    "RSI14=30-40",
+    "hacim (1g/20g)=1-1,5x",
+    "aralık sıkışması=normal",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "INFO",
+   "sektor": "Finance",
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 0.72,
+   "getiri": 30.6,
+   "simdi": 23.6,
+   "ciro_mn": 192.7,
+   "ozellik": [
+    "20 gün=+%5/+%15",
     "60g zirveye=zirveye >%25",
     "52h aralık=alt %20",
     "SMA50=<-%8 altı",
     "RSI14=30-40",
     "hacim (1g/20g)=<0,6x",
-    "aralık sıkışması=sıkışma (0,6-0,85)",
+    "aralık sıkışması=normal",
     "Bollinger dar=hayır"
    ],
    "haber": [],
@@ -914,16 +992,16 @@
   {
    "kod": "FZLGY",
    "sektor": "Consumer Durables",
-   "baslangic": "25.11",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 6.5,
-   "getiri": 42.8,
-   "simdi": 42.8,
-   "ciro_mn": 117.1,
+   "baslangic_fiyat": 7.15,
+   "getiri": 29.8,
+   "simdi": 16.9,
+   "ciro_mn": 123.5,
    "ozellik": [
     "20 gün=≥+%30",
     "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
+    "52h aralık=%20-40",
     "SMA50=≥%8 üstünde",
     "RSI14=50-60",
     "hacim (1g/20g)=1-1,5x",
@@ -934,101 +1012,13 @@
    "haber_kontrol": true
   },
   {
-   "kod": "QUAGR",
-   "sektor": "Non-Energy Minerals",
-   "baslangic": "25.11",
-   "gun_once": 10,
-   "baslangic_fiyat": 1.33,
-   "getiri": 39.1,
-   "simdi": 16.5,
-   "ciro_mn": 57.5,
-   "ozellik": [
-    "20 gün=±%5",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
-    "RSI14=30-40",
-    "hacim (1g/20g)=<0,6x",
-    "aralık sıkışması=sıkışma (0,6-0,85)",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "SMART",
-   "sektor": "Technology Services",
-   "baslangic": "25.11",
-   "gun_once": 10,
-   "baslangic_fiyat": 14.89,
-   "getiri": 37.5,
-   "simdi": 27.9,
-   "ciro_mn": 34.6,
-   "ozellik": [
-    "20 gün=≥+%30",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=üstünde %0-8",
-    "RSI14=40-50",
-    "hacim (1g/20g)=0,6-1x",
-    "aralık sıkışması=normal",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "ODINE",
-   "sektor": "Technology Services",
-   "baslangic": "25.11",
-   "gun_once": 10,
-   "baslangic_fiyat": 61.95,
-   "getiri": 37.4,
-   "simdi": 37.4,
-   "ciro_mn": 584.3,
-   "ozellik": [
-    "20 gün=<-%15",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
-    "RSI14=<30",
-    "hacim (1g/20g)=1-1,5x",
-    "aralık sıkışması=genişleme (≥1,15)",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "BIENY",
-   "sektor": "Non-Energy Minerals",
-   "baslangic": "25.11",
-   "gun_once": 10,
-   "baslangic_fiyat": 11.54,
-   "getiri": 36.6,
-   "simdi": 13.3,
-   "ciro_mn": 15.9,
-   "ozellik": [
-    "20 gün=+%5/+%15",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
-    "RSI14=30-40",
-    "hacim (1g/20g)=<0,6x",
-    "aralık sıkışması=sıkışma (0,6-0,85)",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
    "kod": "PASEU",
    "sektor": "Transportation",
    "baslangic": "30.11",
-   "gun_once": 7,
+   "gun_once": 8,
    "baslangic_fiyat": 21.78,
    "getiri": 29.8,
-   "simdi": 19.5,
+   "simdi": 13.0,
    "ciro_mn": 659.4,
    "ozellik": [
     "20 gün=±%5",
@@ -1046,88 +1036,66 @@
    "haber_kontrol": true
   },
   {
-   "kod": "BAHKM",
-   "sektor": "Process Industries",
-   "baslangic": "25.11",
+   "kod": "BIENY",
+   "sektor": "Non-Energy Minerals",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 175.8,
-   "getiri": 29.3,
-   "simdi": 13.2,
-   "ciro_mn": 123.7,
-   "ozellik": [
-    "20 gün=+%15/+%30",
-    "60g zirveye=zirveye %8-15",
-    "52h aralık=üst %20",
-    "SMA50=≥%8 üstünde",
-    "RSI14=50-60",
-    "hacim (1g/20g)=<0,6x",
-    "aralık sıkışması=normal",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "INFO",
-   "sektor": "Finance",
-   "baslangic": "25.11",
-   "gun_once": 10,
-   "baslangic_fiyat": 0.73,
-   "getiri": 28.8,
-   "simdi": 27.4,
-   "ciro_mn": 195.2,
-   "ozellik": [
-    "20 gün=±%5",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
-    "RSI14=30-40",
-    "hacim (1g/20g)=0,6-1x",
-    "aralık sıkışması=normal",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "HDFGS",
-   "sektor": "Finance",
-   "baslangic": "25.11",
-   "gun_once": 10,
-   "baslangic_fiyat": 1.02,
-   "getiri": 28.4,
-   "simdi": 22.5,
-   "ciro_mn": 108.0,
-   "ozellik": [
-    "20 gün=±%5",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
-    "RSI14=30-40",
-    "hacim (1g/20g)=<0,6x",
-    "aralık sıkışması=normal",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "ESCAR",
-   "sektor": "Finance",
-   "baslangic": "25.11",
-   "gun_once": 10,
-   "baslangic_fiyat": 9.26,
-   "getiri": 27.8,
-   "simdi": 8.0,
-   "ciro_mn": 36.1,
+   "baslangic_fiyat": 12.17,
+   "getiri": 29.5,
+   "simdi": 7.6,
+   "ciro_mn": 17.0,
    "ozellik": [
     "20 gün=+%5/+%15",
     "60g zirveye=zirveye >%25",
     "52h aralık=alt %20",
     "SMA50=<-%8 altı",
-    "RSI14=30-40",
+    "RSI14=40-50",
+    "hacim (1g/20g)=1,5-2,5x",
+    "aralık sıkışması=sıkışma (0,6-0,85)",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "HEDEF",
+   "sektor": "Finance",
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 4.02,
+   "getiri": 29.4,
+   "simdi": 29.4,
+   "ciro_mn": 1267.0,
+   "ozellik": [
+    "20 gün=<-%15",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=<-%8 altı",
+    "RSI14=<30",
     "hacim (1g/20g)=<0,6x",
     "aralık sıkışması=normal",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "QUAGR",
+   "sektor": "Non-Energy Minerals",
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 1.43,
+   "getiri": 29.4,
+   "simdi": 8.4,
+   "ciro_mn": 62.6,
+   "ozellik": [
+    "20 gün=+%5/+%15",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=<-%8 altı",
+    "RSI14=40-50",
+    "hacim (1g/20g)=1,5-2,5x",
+    "aralık sıkışması=sıkışma (0,6-0,85)",
     "Bollinger dar=hayır"
    ],
    "haber": [],
@@ -1136,12 +1104,12 @@
   {
    "kod": "OTTO",
    "sektor": "Process Industries",
-   "baslangic": "25.11",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 71.85,
-   "getiri": 27.8,
-   "simdi": 5.1,
-   "ciro_mn": 26.5,
+   "baslangic_fiyat": 71.2,
+   "getiri": 29.0,
+   "simdi": 2.8,
+   "ciro_mn": 25.3,
    "ozellik": [
     "20 gün=<-%15",
     "60g zirveye=zirveye >%25",
@@ -1158,17 +1126,61 @@
   {
    "kod": "MHRGY",
    "sektor": "Finance",
-   "baslangic": "25.11",
+   "baslangic": "26.11",
    "gun_once": 10,
    "baslangic_fiyat": 1.73,
    "getiri": 27.7,
-   "simdi": 23.7,
-   "ciro_mn": 9.4,
+   "simdi": 22.5,
+   "ciro_mn": 9.5,
    "ozellik": [
     "20 gün=±%5",
     "60g zirveye=zirveye >%25",
     "52h aralık=alt %20",
     "SMA50=altında",
+    "RSI14=40-50",
+    "hacim (1g/20g)=0,6-1x",
+    "aralık sıkışması=normal",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "AKHAN",
+   "sektor": "Process Industries",
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 21.86,
+   "getiri": 27.5,
+   "simdi": 23.5,
+   "ciro_mn": 34.1,
+   "ozellik": [
+    "20 gün=±%5",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=<-%8 altı",
+    "RSI14=30-40",
+    "hacim (1g/20g)=0,6-1x",
+    "aralık sıkışması=genişleme (≥1,15)",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "HDFGS",
+   "sektor": "Finance",
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 1.04,
+   "getiri": 26.9,
+   "simdi": 26.9,
+   "ciro_mn": 108.4,
+   "ozellik": [
+    "20 gün=+%5/+%15",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=<-%8 altı",
     "RSI14=40-50",
     "hacim (1g/20g)=<0,6x",
     "aralık sıkışması=normal",
@@ -1180,41 +1192,19 @@
   {
    "kod": "DSTKF",
    "sektor": "Finance",
-   "baslangic": "27.11",
-   "gun_once": 8,
-   "baslangic_fiyat": 82.0,
-   "getiri": 26.6,
-   "simdi": 26.6,
-   "ciro_mn": 256.2,
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 91.1,
+   "getiri": 25.2,
+   "simdi": 25.2,
+   "ciro_mn": 241.2,
    "ozellik": [
     "20 gün=-%15/-%5",
     "60g zirveye=zirveye >%25",
     "52h aralık=alt %20",
     "SMA50=<-%8 altı",
     "RSI14=<30",
-    "hacim (1g/20g)=1-1,5x",
-    "aralık sıkışması=normal",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "TKNSA",
-   "sektor": "Retail Trade",
-   "baslangic": "25.11",
-   "gun_once": 10,
-   "baslangic_fiyat": 10.1,
-   "getiri": 26.0,
-   "simdi": 8.2,
-   "ciro_mn": 12.9,
-   "ozellik": [
-    "20 gün=-%15/-%5",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
-    "RSI14=30-40",
-    "hacim (1g/20g)=0,6-1x",
+    "hacim (1g/20g)=1,5-2,5x",
     "aralık sıkışması=sıkışma (0,6-0,85)",
     "Bollinger dar=hayır"
    ],
@@ -1222,36 +1212,14 @@
    "haber_kontrol": true
   },
   {
-   "kod": "HEDEF",
-   "sektor": "Finance",
+   "kod": "ODINE",
+   "sektor": "Technology Services",
    "baslangic": "26.11",
-   "gun_once": 9,
-   "baslangic_fiyat": 4.02,
-   "getiri": 25.9,
-   "simdi": 17.7,
-   "ciro_mn": 1267.0,
-   "ozellik": [
-    "20 gün=<-%15",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
-    "RSI14=<30",
-    "hacim (1g/20g)=<0,6x",
-    "aralık sıkışması=normal",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "VKING",
-   "sektor": "Consumer Non-Durables",
-   "baslangic": "25.11",
    "gun_once": 10,
-   "baslangic_fiyat": 10.29,
-   "getiri": 25.4,
-   "simdi": -0.3,
-   "ciro_mn": 4.3,
+   "baslangic_fiyat": 68.1,
+   "getiri": 25.0,
+   "simdi": 12.5,
+   "ciro_mn": 601.6,
    "ozellik": [
     "20 gün=±%5",
     "60g zirveye=zirveye >%25",
@@ -1259,6 +1227,72 @@
     "SMA50=<-%8 altı",
     "RSI14=30-40",
     "hacim (1g/20g)=0,6-1x",
+    "aralık sıkışması=genişleme (≥1,15)",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "ETILR",
+   "sektor": "Consumer Services",
+   "baslangic": "27.11",
+   "gun_once": 9,
+   "baslangic_fiyat": 5.25,
+   "getiri": 24.6,
+   "simdi": 24.6,
+   "ciro_mn": 25.6,
+   "ozellik": [
+    "20 gün=-%15/-%5",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=%40-60",
+    "SMA50=<-%8 altı",
+    "RSI14=30-40",
+    "hacim (1g/20g)=1,5-2,5x",
+    "aralık sıkışması=genişleme (≥1,15)",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "RUZYE",
+   "sektor": "Process Industries",
+   "baslangic": "26.11",
+   "gun_once": 10,
+   "baslangic_fiyat": 3.42,
+   "getiri": 24.0,
+   "simdi": 24.0,
+   "ciro_mn": 32.8,
+   "ozellik": [
+    "20 gün=±%5",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=<-%8 altı",
+    "RSI14=40-50",
+    "hacim (1g/20g)=<0,6x",
+    "aralık sıkışması=sıkışma (0,6-0,85)",
+    "Bollinger dar=hayır"
+   ],
+   "haber": [],
+   "haber_kontrol": true
+  },
+  {
+   "kod": "MANAS",
+   "sektor": "Producer Manufacturing",
+   "baslangic": "30.11",
+   "gun_once": 8,
+   "baslangic_fiyat": 3.47,
+   "getiri": 23.9,
+   "simdi": 23.9,
+   "ciro_mn": 156.0,
+   "ozellik": [
+    "20 gün=≥+%30",
+    "60g zirveye=zirveye >%25",
+    "52h aralık=alt %20",
+    "SMA50=<-%8 altı",
+    "RSI14=30-40",
+    "hacim (1g/20g)=<0,6x",
     "aralık sıkışması=genişleme (≥1,15)",
     "Bollinger dar=hayır"
    ],
@@ -1268,40 +1302,18 @@
   {
    "kod": "DMSAS",
    "sektor": "Producer Manufacturing",
-   "baslangic": "25.11",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 5.51,
-   "getiri": 25.0,
-   "simdi": 25.0,
-   "ciro_mn": 7.4,
+   "baslangic_fiyat": 5.58,
+   "getiri": 23.5,
+   "simdi": 17.0,
+   "ciro_mn": 7.8,
    "ozellik": [
     "20 gün=±%5",
     "60g zirveye=zirveye >%25",
     "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
+    "SMA50=altında",
     "RSI14=30-40",
-    "hacim (1g/20g)=<0,6x",
-    "aralık sıkışması=sıkışma (0,6-0,85)",
-    "Bollinger dar=hayır"
-   ],
-   "haber": [],
-   "haber_kontrol": true
-  },
-  {
-   "kod": "KRONT",
-   "sektor": "Communications",
-   "baslangic": "30.11",
-   "gun_once": 7,
-   "baslangic_fiyat": 13.94,
-   "getiri": 25.0,
-   "simdi": 25.0,
-   "ciro_mn": 10.6,
-   "ozellik": [
-    "20 gün=-%15/-%5",
-    "60g zirveye=zirveye >%25",
-    "52h aralık=alt %20",
-    "SMA50=<-%8 altı",
-    "RSI14=<30",
     "hacim (1g/20g)=1-1,5x",
     "aralık sıkışması=normal",
     "Bollinger dar=hayır"
@@ -1310,22 +1322,22 @@
    "haber_kontrol": true
   },
   {
-   "kod": "CGCAM",
-   "sektor": "Consumer Durables",
-   "baslangic": "25.11",
+   "kod": "VKING",
+   "sektor": "Consumer Non-Durables",
+   "baslangic": "26.11",
    "gun_once": 10,
-   "baslangic_fiyat": 18.38,
-   "getiri": 23.8,
-   "simdi": 5.0,
-   "ciro_mn": 76.4,
+   "baslangic_fiyat": 10.48,
+   "getiri": 23.1,
+   "simdi": 1.6,
+   "ciro_mn": 4.3,
    "ozellik": [
-    "20 gün=+%5/+%15",
+    "20 gün=±%5",
     "60g zirveye=zirveye >%25",
     "52h aralık=alt %20",
-    "SMA50=altında",
-    "RSI14=40-50",
-    "hacim (1g/20g)=0,6-1x",
-    "aralık sıkışması=genişleme (≥1,15)",
+    "SMA50=<-%8 altı",
+    "RSI14=30-40",
+    "hacim (1g/20g)=<0,6x",
+    "aralık sıkışması=normal",
     "Bollinger dar=hayır"
    ],
    "haber": [],
@@ -1334,229 +1346,244 @@
  ],
  "izleme": [
   {
-   "kod": "BAHKM",
-   "sektor": "Process Industries",
-   "fiyat": 199.0,
-   "ch": -4.69,
+   "kod": "AKFIS",
+   "sektor": "Industrial Services",
+   "fiyat": 14.8,
+   "ch": -3.27,
    "eslesen": [
-    "gün=<-%3"
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
    ],
    "cift": [
-    "5g endeks farkı=<-6 puan + gün=<-%3",
-    "5 gün=<-%8 + gün=<-%3",
-    "SMA200=≥%40 üstünde + gün=<-%3"
-   ],
-   "skor": 13
-  },
-  {
-   "kod": "PRZMA",
-   "sektor": "Commercial Services",
-   "fiyat": 3.73,
-   "ch": -9.9,
-   "eslesen": [
-    "gün=<-%3"
-   ],
-   "cift": [
-    "gün=<-%3 + sektör=Commercial Services",
     "10g endeks farkı=<-10 puan + gün=<-%3",
-    "5g endeks farkı=<-6 puan + gün=<-%3"
+    "5g endeks farkı=<-6 puan + gün=<-%3",
+    "5 gün=<-%8 + gün=<-%3"
    ],
-   "skor": 11
+   "skor": 10
   },
   {
    "kod": "ARMGD",
    "sektor": "Consumer Non-Durables",
-   "fiyat": 48.6,
+   "fiyat": 43.74,
    "ch": -10.0,
    "eslesen": [
-    "gün=<-%3"
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
    ],
    "cift": [
     "10g endeks farkı=<-10 puan + gün=<-%3",
     "5g endeks farkı=<-6 puan + gün=<-%3",
     "5 gün=<-%8 + gün=<-%3"
    ],
-   "skor": 9
+   "skor": 10
   },
   {
-   "kod": "CRDFA",
+   "kod": "AVGYO",
    "sektor": "Finance",
-   "fiyat": 5.52,
-   "ch": -9.95,
+   "fiyat": 13.0,
+   "ch": -5.25,
    "eslesen": [
-    "gün=<-%3"
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
    ],
    "cift": [
     "10g endeks farkı=<-10 puan + gün=<-%3",
     "5g endeks farkı=<-6 puan + gün=<-%3",
     "5 gün=<-%8 + gün=<-%3"
    ],
-   "skor": 9
+   "skor": 10
   },
   {
-   "kod": "FRIGO",
-   "sektor": "Consumer Non-Durables",
-   "fiyat": 2.09,
-   "ch": -3.69,
+   "kod": "BINHO",
+   "sektor": "Technology Services",
+   "fiyat": 2.9,
+   "ch": -5.54,
    "eslesen": [
-    "gün=<-%3"
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
    ],
    "cift": [
     "10g endeks farkı=<-10 puan + gün=<-%3",
     "5g endeks farkı=<-6 puan + gün=<-%3",
     "5 gün=<-%8 + gün=<-%3"
    ],
-   "skor": 9
+   "skor": 10
   },
   {
-   "kod": "GEREL",
-   "sektor": "Producer Manufacturing",
-   "fiyat": 18.28,
-   "ch": -3.38,
+   "kod": "BIOEN",
+   "sektor": "Utilities",
+   "fiyat": 11.32,
+   "ch": -6.91,
    "eslesen": [
-    "gün=<-%3"
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
    ],
    "cift": [
     "10g endeks farkı=<-10 puan + gün=<-%3",
     "5g endeks farkı=<-6 puan + gün=<-%3",
     "5 gün=<-%8 + gün=<-%3"
    ],
-   "skor": 9
+   "skor": 10
   },
   {
-   "kod": "GUNDG",
-   "sektor": "Consumer Non-Durables",
-   "fiyat": 64.55,
-   "ch": -9.97,
-   "eslesen": [
-    "gün=<-%3"
-   ],
-   "cift": [
-    "10g endeks farkı=<-10 puan + gün=<-%3",
-    "5g endeks farkı=<-6 puan + gün=<-%3",
-    "5 gün=<-%8 + gün=<-%3"
-   ],
-   "skor": 9
-  },
-  {
-   "kod": "IZFAS",
-   "sektor": "Producer Manufacturing",
-   "fiyat": 8.77,
-   "ch": -4.67,
-   "eslesen": [
-    "gün=<-%3"
-   ],
-   "cift": [
-    "10g endeks farkı=<-10 puan + gün=<-%3",
-    "5g endeks farkı=<-6 puan + gün=<-%3",
-    "5 gün=<-%8 + gün=<-%3"
-   ],
-   "skor": 9
-  },
-  {
-   "kod": "KRVGD",
-   "sektor": "Consumer Non-Durables",
-   "fiyat": 1.47,
-   "ch": -3.92,
-   "eslesen": [
-    "gün=<-%3"
-   ],
-   "cift": [
-    "10g endeks farkı=<-10 puan + gün=<-%3",
-    "5g endeks farkı=<-6 puan + gün=<-%3",
-    "5 gün=<-%8 + gün=<-%3"
-   ],
-   "skor": 9
-  },
-  {
-   "kod": "PEKGY",
+   "kod": "BORLS",
    "sektor": "Finance",
-   "fiyat": 0.72,
-   "ch": -10.0,
+   "fiyat": 1.28,
+   "ch": -7.25,
    "eslesen": [
-    "gün=<-%3"
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
    ],
    "cift": [
     "10g endeks farkı=<-10 puan + gün=<-%3",
     "5g endeks farkı=<-6 puan + gün=<-%3",
     "5 gün=<-%8 + gün=<-%3"
    ],
-   "skor": 9
+   "skor": 10
   },
   {
-   "kod": "RYGYO",
-   "sektor": "Finance",
-   "fiyat": 37.2,
-   "ch": -3.83,
-   "eslesen": [
-    "gün=<-%3"
-   ],
-   "cift": [
-    "10g endeks farkı=<-10 puan + gün=<-%3",
-    "5g endeks farkı=<-6 puan + gün=<-%3",
-    "5 gün=<-%8 + gün=<-%3"
-   ],
-   "skor": 9
-  },
-  {
-   "kod": "TCELL",
-   "sektor": "Communications",
-   "fiyat": 76.2,
-   "ch": -6.56,
-   "eslesen": [
-    "gün=<-%3"
-   ],
-   "cift": [
-    "10g endeks farkı=<-10 puan + gün=<-%3",
-    "5g endeks farkı=<-6 puan + gün=<-%3",
-    "5 gün=<-%8 + gün=<-%3"
-   ],
-   "skor": 9
-  },
-  {
-   "kod": "TUCLK",
+   "kod": "BSOKE",
    "sektor": "Non-Energy Minerals",
-   "fiyat": 0.87,
-   "ch": -7.45,
+   "fiyat": 4.98,
+   "ch": -5.68,
    "eslesen": [
-    "gün=<-%3"
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
    ],
    "cift": [
     "10g endeks farkı=<-10 puan + gün=<-%3",
     "5g endeks farkı=<-6 puan + gün=<-%3",
     "5 gün=<-%8 + gün=<-%3"
    ],
-   "skor": 9
+   "skor": 10
   },
   {
-   "kod": "ZERGY",
-   "sektor": "Finance",
-   "fiyat": 3.21,
-   "ch": -5.59,
-   "eslesen": [
-    "gün=<-%3"
-   ],
-   "cift": [
-    "10g endeks farkı=<-10 puan + gün=<-%3",
-    "5g endeks farkı=<-6 puan + gün=<-%3",
-    "5 gün=<-%8 + gün=<-%3"
-   ],
-   "skor": 9
-  },
-  {
-   "kod": "BIENY",
+   "kod": "BUCIM",
    "sektor": "Non-Energy Minerals",
-   "fiyat": 13.08,
-   "ch": -6.64,
+   "fiyat": 1.6,
+   "ch": -18.16,
    "eslesen": [
-    "gün=<-%3"
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
    ],
    "cift": [
+    "10g endeks farkı=<-10 puan + gün=<-%3",
     "5g endeks farkı=<-6 puan + gün=<-%3",
-    "5 gün=<-%8 + gün=<-%3",
-    "endeks 20g=düşüşte (<-%4) + gün=<-%3"
+    "5 gün=<-%8 + gün=<-%3"
    ],
-   "skor": 7
+   "skor": 10
+  },
+  {
+   "kod": "DERHL",
+   "sektor": "Consumer Non-Durables",
+   "fiyat": 0.9,
+   "ch": -3.23,
+   "eslesen": [
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
+   ],
+   "cift": [
+    "10g endeks farkı=<-10 puan + gün=<-%3",
+    "5g endeks farkı=<-6 puan + gün=<-%3",
+    "5 gün=<-%8 + gün=<-%3"
+   ],
+   "skor": 10
+  },
+  {
+   "kod": "DGNMO",
+   "sektor": "Consumer Durables",
+   "fiyat": 4.82,
+   "ch": -3.6,
+   "eslesen": [
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
+   ],
+   "cift": [
+    "10g endeks farkı=<-10 puan + gün=<-%3",
+    "5g endeks farkı=<-6 puan + gün=<-%3",
+    "5 gün=<-%8 + gün=<-%3"
+   ],
+   "skor": 10
+  },
+  {
+   "kod": "DOGUB",
+   "sektor": "Non-Energy Minerals",
+   "fiyat": 30.44,
+   "ch": -4.52,
+   "eslesen": [
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
+   ],
+   "cift": [
+    "10g endeks farkı=<-10 puan + gün=<-%3",
+    "5g endeks farkı=<-6 puan + gün=<-%3",
+    "5 gün=<-%8 + gün=<-%3"
+   ],
+   "skor": 10
+  },
+  {
+   "kod": "DUNYH",
+   "sektor": "Consumer Non-Durables",
+   "fiyat": 13.3,
+   "ch": -87.81,
+   "eslesen": [
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
+   ],
+   "cift": [
+    "10g endeks farkı=<-10 puan + gün=<-%3",
+    "5g endeks farkı=<-6 puan + gün=<-%3",
+    "5 gün=<-%8 + gün=<-%3"
+   ],
+   "skor": 10
+  },
+  {
+   "kod": "EGEPO",
+   "sektor": "Health Services",
+   "fiyat": 3.42,
+   "ch": -5.79,
+   "eslesen": [
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
+   ],
+   "cift": [
+    "10g endeks farkı=<-10 puan + gün=<-%3",
+    "5g endeks farkı=<-6 puan + gün=<-%3",
+    "5 gün=<-%8 + gün=<-%3"
+   ],
+   "skor": 10
+  },
+  {
+   "kod": "ETYAT",
+   "sektor": "Finance",
+   "fiyat": 7.03,
+   "ch": -9.99,
+   "eslesen": [
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
+   ],
+   "cift": [
+    "10g endeks farkı=<-10 puan + gün=<-%3",
+    "5g endeks farkı=<-6 puan + gün=<-%3",
+    "5 gün=<-%8 + gün=<-%3"
+   ],
+   "skor": 10
+  },
+  {
+   "kod": "FADE",
+   "sektor": "Consumer Non-Durables",
+   "fiyat": 7.86,
+   "ch": -3.68,
+   "eslesen": [
+    "gün=<-%3",
+    "5g endeks farkı=<-6 puan"
+   ],
+   "cift": [
+    "10g endeks farkı=<-10 puan + gün=<-%3",
+    "5g endeks farkı=<-6 puan + gün=<-%3",
+    "5 gün=<-%8 + gün=<-%3"
+   ],
+   "skor": 10
   }
  ],
  "uyari": "Yalnızca bugün işlem gören hisseler (hayatta kalma yanlılığı), kapanış bazlı, komisyon ve kayma yok; TL enflasyonu nominal fiyatları büyütür. Yatırım tavsiyesi değildir."
