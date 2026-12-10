@@ -94,5 +94,11 @@
   "tarih": "09.12",
   "bulgu": "Özellik laboratuvarı: tur 34, 751 özellik ölçüldü, 12 tanesi kullanılıyor (hepsi geniş alım günü kombinasyonu), 32 elendi, bugün 0 hisse bu özellikleri taşıyor. En iyi yeni kombinasyon: yıllık tepeye yakın hacimli güçlü kapanış + günlük +%5/+%9,5 değişim (+%5 oranı %35, taban %23, 2957 örnek).",
   "degisim": "3 yeni özellik önerildi: destege_yakin_hacimli_yesil (oran %20, fark -2.8, durum test); ema20_geri_test_yukselen (oran %22, fark -0.6, durum test); tepeye_yakin_hacimli_guclu_kapanis (oran %32, fark +9.3, durum test)"
+ },
+ {
+  "no": 17,
+  "tarih": "10.12",
+  "bulgu": "Özellik laboratuvarı: tur 36, 1869 grafik (623 hisse x 3 periyot), 773 özellik ölçüldü, 14 kullanılıyor, 688 test, 32 elendi, 39 az örnek. Durum değişimi: rsi_30_40 elendi → test. En iyi kombinasyon: genis_alim+atr_0.08_9+gun_0.05_0.095 (+%5 oranı %41, stop %54, getiri farkı +0,45).",
+  "degisim": "2 yeni özellik önerildi: ust_fitil_asildi (+%5 oranı %27,4, stop %37,1, fark +4,3 puan, getiri farkı +0,29, ilk ölçümde test) ve ust_bant_sakin_hacimli (+%5 oranı %17,5, stop %21,3, fark -5,6 puan, elendi)."
  }
 ]

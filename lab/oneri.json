@@ -1,33 +1,5 @@
 [
  {
-  "id": "ema_sikisma_hacimli_yesil",
-  "aciklama": "EMA20 ile EMA50 arası %2'den yakın iken hisse +%2 yükseldi ve hacim 1,5 kat",
-  "kod": "ek(\"ema_sikisma_hacimli_yesil\", \"EMA20 ile EMA50 arası %2'den yakın iken hisse +%2 yükseldi ve hacim 1,5 kat\", lambda d: ((d.ema20 - d.ema50).abs() < 0.02) & (d.ret1 >= 0.02) & (d.rv >= 1.5))",
-  "tarih": "23.11",
-  "ilk_olcum": {
-   "oran": 0.2715,
-   "stop": 0.4375,
-   "fark": 0.0386,
-   "getiri_fark": 0.053,
-   "ornek": 12943,
-   "durum": "test"
-  }
- },
- {
-  "id": "lider_sektor_hacimli",
-  "aciklama": "Sektörü son 20 günde en güçlü 3 sektörden ve hisse hacmi ortalamanın 1,5 katı ve üstü",
-  "kod": "ek(\"lider_sektor_hacimli\", \"Sektörü son 20 günde en güçlü 3 sektörden ve hisse hacmi ortalamanın 1,5 katı ve üstü\", lambda d: (d.sek_sira <= 3) & (d.rv >= 1.5), kaynak=\"S\")",
-  "tarih": "23.11",
-  "ilk_olcum": {
-   "oran": 0.2626,
-   "stop": 0.494,
-   "fark": 0.0297,
-   "getiri_fark": -0.161,
-   "ornek": 10257,
-   "durum": "test"
-  }
- },
- {
   "id": "sessiz_toparlanma",
   "aciklama": "Son 5 günde -%5 ve üstü düşüş sonrası yeşil mum, günü üst %30 diliminde kapattı, hacim ortalamanın altında",
   "kod": "ek(\"sessiz_toparlanma\", \"Son 5 günde -%5 ve üstü düşüş sonrası yeşil mum, günü üst %30 diliminde kapattı, hacim ortalamanın altında\", lambda d: (d.ret5 <= -0.05) & (d.clpos >= 0.7) & (d.govde > 0) & (d.rv < 1.0))",
@@ -417,6 +389,34 @@
    "getiri_fark": 0.245,
    "ornek": 5395,
    "durum": "test"
+  }
+ },
+ {
+  "id": "ust_fitil_asildi",
+  "aciklama": "Önceki gün uzun üst fitil (satış baskısı) vardı, bugün yükselip günün üst %30'unda kapandı",
+  "kod": "ek(\"ust_fitil_asildi\", \"Önceki gün uzun üst fitil (satış baskısı) vardı, bugün yükselip günün üst %30'unda kapandı\", lambda d: (d.ust_fitil.shift(1) >= 0.5) & (d.ret1 > 0) & (d.clpos >= 0.7))",
+  "tarih": "10.12",
+  "ilk_olcum": {
+   "oran": 0.2744,
+   "stop": 0.3706,
+   "fark": 0.0432,
+   "getiri_fark": 0.285,
+   "ornek": 24971,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "ust_bant_sakin_hacimli",
+  "aciklama": "Bollinger üst bandının %80-%100 bölgesinde, oynaklık %3 altı, hacim ortalama üstü ve fiyat EMA20 üstünde",
+  "kod": "ek(\"ust_bant_sakin_hacimli\", \"Bollinger üst bandının %80-%100 bölgesinde, oynaklık %3 altı, hacim ortalama üstü ve fiyat EMA20 üstünde\", lambda d: (d.pctb >= 0.8) & (d.pctb <= 1.0) & (d.atrp < 0.03) & (d.rv >= 1.0) & (d.ema20 < 0))",
+  "tarih": "10.12",
+  "ilk_olcum": {
+   "oran": 0.1749,
+   "stop": 0.2128,
+   "fark": -0.0563,
+   "getiri_fark": 0.261,
+   "ornek": 5785,
+   "durum": "elendi"
   }
  }
 ]
