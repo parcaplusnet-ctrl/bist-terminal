@@ -100,5 +100,11 @@
   "tarih": "10.12",
   "bulgu": "Özellik laboratuvarı: tur 36, 1869 grafik (623 hisse x 3 periyot), 773 özellik ölçüldü, 14 kullanılıyor, 688 test, 32 elendi, 39 az örnek. Durum değişimi: rsi_30_40 elendi → test. En iyi kombinasyon: genis_alim+atr_0.08_9+gun_0.05_0.095 (+%5 oranı %41, stop %54, getiri farkı +0,45).",
   "degisim": "2 yeni özellik önerildi: ust_fitil_asildi (+%5 oranı %27,4, stop %37,1, fark +4,3 puan, getiri farkı +0,29, ilk ölçümde test) ve ust_bant_sakin_hacimli (+%5 oranı %17,5, stop %21,3, fark -5,6 puan, elendi)."
+ },
+ {
+  "no": 18,
+  "tarih": "11.12",
+  "bulgu": "Özellik laboratuvarı: tur 38, 1869 grafik (623 hisse x 3 periyot), 790 özellik ölçüldü, 15 kullanılıyor, 695 test, 33 elendi, 47 az örnek. Bugün lab puanı taşıyan hisse yok.",
+  "degisim": "2 yeni özellik önerildi: iki_kirmizi_sonra_hacimli_yesil (+%5 oranı %26.3, stop %43.4, fark +3.2 puan, getiri farkı +0.04, test) ve ema5_geri_alindi_dipte (+%5 oranı %29.7, stop %43.5, fark +6.6 puan, getiri farkı +0.21, test)."
  }
 ]
