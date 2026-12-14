@@ -8355,7 +8355,7 @@
    ]
   }
  },
- "guncelleme": "14.12 10:59",
+ "guncelleme": "14.12 11:18",
  "gun_sayisi": 17,
  "nedenler": {
   "KTLEV": {
@@ -8440,568 +8440,6 @@
   }
  },
  "surpriz_haber": {
-  "2026-11-27|BSOKE": [
-   {
-    "ts": 1794246145,
-    "baslik": "• BSOKE Batıçim Çimento Sanayi konsolide bilanço 2026 9 aylık net zararı 456,914,171 TL (Önceki: 226,005,337 TL net zarar)"
-   },
-   {
-    "ts": 1790960065,
-    "baslik": "BSOKE Batıçim Çimento Sanayi konsolide bilanço 2026 6 aylık net zararı 139,866,821 TL (Önceki: 16,423,210 TL net kar)"
-   },
-   {
-    "ts": 1785757049,
-    "baslik": "HSBC, FTSE All-World endeksine Türkiye’den yedi yeni hissenin girmesini bekliyor"
-   },
-   {
-    "ts": 1782791895,
-    "baslik": "Batısöke Söke Çimento ile Batiçim Batı Anadolu Çimento şirketinin ticaret unvanlarında değişiklik yapıldı"
-   },
-   {
-    "ts": 1782705560,
-    "baslik": "Batısöke Söke Çimento Sanayii, şirket unvanının \"Batıçim Çimento Sanayi\" olarak değiştirildiğini bildirdi"
-   },
-   {
-    "ts": 1782705560,
-    "baslik": "Batıçim Batı Anadolu Çimento, şirket unvanının \"Batıçim Batı Anadolu Sanayi ve Ticaret \" olarak değiştirildiğini bildirdi"
-   },
-   {
-    "ts": 1781211570,
-    "baslik": "BSOKE Batısöke Söke Çimento Sanayii konsolide bilanço 2026 3 aylık net zararı 433,674,414 TL (Önceki: 626,677,829 TL net kar)"
-   },
-   {
-    "ts": 1773287973,
-    "baslik": "Toplam 24 şirkete 31.12.2025 tarihli finansal raporların KAP'a bildirimi ile ilgili olarak ek süre verildi"
-   },
-   {
-    "ts": 1771614948,
-    "baslik": "BSOKE Batısöke Söke Çimento Sanayii T.a.ş. konsolide bilanço 2025 Yıllık net zararı 120,381,000 TL (Önceki: 328,206,000 TL net kar)"
-   },
-   {
-    "ts": 1770786212,
-    "baslik": "MSCI, Kiler Holding hisselerini küresel standart endeksine ekledi"
-   },
-   {
-    "ts": 1770782316,
-    "baslik": "MSCI endeks değişiklikleri açıklandı"
-   },
-   {
-    "ts": 1769064969,
-    "baslik": "KAP: BSOKE  [BTCIM ] BATISÖKE SÖKE ÇİMENTO SANAYİİ T.A.Ş.  Pay Satış Bilgi Formu"
-   }
-  ],
-  "2026-11-27|CGCAM": [
-   {
-    "ts": 1795162994,
-    "baslik": "Çağdaş Cam’ın yeşil sanayileşme çalışmaları COP31’de yer aldı"
-   },
-   {
-    "ts": 1793851184,
-    "baslik": "Çağdaş Cam'ın Manisa OSB 1 tesisindeki kapasite artışı yatırımı tamamlandı"
-   },
-   {
-    "ts": 1793373529,
-    "baslik": "CGCAM Çağdaş Cam Sanayi ve Tic. solo bilanço 2026 9 aylık net zararı 302,027,808 TL (Önceki: 209,691,119 TL net kar)"
-   },
-   {
-    "ts": 1792555167,
-    "baslik": "Çağdaş Cam, ABD'de üretim ve pazarlama faaliyetlerinde bulunmak üzere yatırım yapılmasına yönelik çalışmalara başlanmasına karar verdi"
-   },
-   {
-    "ts": 1792468774,
-    "baslik": "Çağdaş Cam, yurtiçi müşterilerden toplam 111.7 milyon TL tutarında yeni sipariş aldı"
-   },
-   {
-    "ts": 1792138987,
-    "baslik": "Çağdaş Cam: Şirketimiz, yurtiçi müşterilerden toplam 63.576.313 TL tutarında yeni sipariş almıştır. Sevkiyatların 2026 yılı Ekim ayında başl"
-   },
-   {
-    "ts": 1790145133,
-    "baslik": "Çağdaş Cam, azami 1 yıl süreyle geçerli geri alım programı başlatacak"
-   },
-   {
-    "ts": 1790135955,
-    "baslik": "(Yenileme) Çağdaş Cam solar cam üretim kapasitesini 2,8 kat artırıyor"
-   },
-   {
-    "ts": 1790058714,
-    "baslik": "Çağdaş Cam:  Türkiye'de ilk defa yerli ve milli imkanlarla 1,6 mm solar cam üretecek yeni üretim hattımızın 2 Kasım 2026 tarihi itibarıyla f"
-   },
-   {
-    "ts": 1787054399,
-    "baslik": "Çağdaş Cam CEO’su Pirinç: 2026 yılının ilk yarısında açıkladığımız sonuçlar da güçlü özkaynak yapımızı ve net nakit pozisyonumuzu koruduğumu"
-   },
-   {
-    "ts": 1787025560,
-    "baslik": "Çağdaş Cam, yurtiçinde yerleşik müşterisinden yeni sipariş aldı"
-   },
-   {
-    "ts": 1786450457,
-    "baslik": "Çağdaş Cam, 2026 yılının ilk yarısında 1,3 milyar TL'nin üzerinde hasılat elde ederken, 114,3 milyon TL FAVÖK ve 41,4 milyon TL esas faaliye"
-   }
-  ],
-  "2026-11-27|EUPWR": [
-   {
-    "ts": 1794238914,
-    "baslik": "EUPWR Europower Enerji ve Otomasyon Teknolojileri Sanayi Tic. konsolide bilanço 2026 9 aylık net karı 866,965,000 TL (Önceki: 820,997,000 TL"
-   },
-   {
-    "ts": 1792068336,
-    "baslik": "Girişim Elektrik: Açıklama  Şirketimiz, TEİAŞ'ın ''İTM-563 REF. 154KV ÇUKURCA TM (HAKKARİ) YAPIMI YAPIM İŞİ'' konulu ihalede en avantajlı fi"
-   },
-   {
-    "ts": 1789735309,
-    "baslik": "Europower Enerji: Euroes Teknoloji TEİAŞ'ın Konya Kuzey - IGA GES EİH Teklif Birim Fiyatlı Komple Tesis Yapım '' konulu ihalede 1. oldu"
-   },
-   {
-    "ts": 1788926371,
-    "baslik": "Europower Enerji'nin yeni Yatırımcı&Analist Sunumu yayımlandı"
-   },
-   {
-    "ts": 1788494373,
-    "baslik": "VBTS kapsamında GESAN.E, LIDER.E, EUPWR.E, DAGI.E ve MARTI.E payları seans başından seans sonuna kadar açığa satışa ve kredili işlemlere kon"
-   },
-   {
-    "ts": 1788407987,
-    "baslik": "Europower, bir Japon ile şirketi Ukrayna'da kullanılmak üzere orta ve yüksek gerilim güç transformatörlerinin tedarikine ilişkin sözleşme im"
-   },
-   {
-    "ts": 1787044217,
-    "baslik": "Bilanço analizi - EUPWR (Ahlatcı Yatırım)"
-   },
-   {
-    "ts": 1787033176,
-    "baslik": "Bilanço analizi - EUPWR  (PhillipCapital)"
-   },
-   {
-    "ts": 1786986694,
-    "baslik": "EUPWR 2026 2. çeyrek net karı 134.53 milyon TL  (Matriks haber anketi medyan beklenti: 844.00 milyon TL net kar )"
-   },
-   {
-    "ts": 1786986652,
-    "baslik": "EUPWR Europower Enerji ve Otomasyon Teknolojileri Sanayi Tic. konsolide bilanço 2026 6 aylık net karı 593,532,000 TL (Önceki: 285,997,000 TL"
-   },
-   {
-    "ts": 1785768454,
-    "baslik": "Girişim Elektrik, Esenler Belediyesi tarafından gerçekleştirilen \"Arazi GES Tedarik ve Yapım İşi\" konulu ihaleyi kazandı, İşin sözleşme bede"
-   },
-   {
-    "ts": 1785474013,
-    "baslik": "Europower World, 100 milyon dolarlık yatırımla küresel pazarda büyüyor"
-   }
-  ],
-  "2026-11-27|BALSU": [
-   {
-    "ts": 1794283179,
-    "baslik": "BALSU Balsu Gıda Sanayi ve Tic. konsolide bilanço 2026 3 aylık net zararı 722,791,151 TL (Önceki: 921,067,732 TL net zarar)"
-   },
-   {
-    "ts": 1789963162,
-    "baslik": "Balsu Gıda Yönetim Kurulu Başkanı Cuneyd Zapsı kamuoyu açıklaması yaptı"
-   },
-   {
-    "ts": 1788844236,
-    "baslik": "Balsu Gıda,  geri alım programı başlatılmasına karar verdi"
-   },
-   {
-    "ts": 1788826596,
-    "baslik": "BALSU Balsu Gıda Sanayi ve Tic. konsolide bilanço 2025 Yıllık net karı 254,329,839 TL (Önceki: 627,195,568 TL net kar)"
-   },
-   {
-    "ts": 1787198354,
-    "baslik": "Hedef Portföy Yönetimi'nin kurucusu olduğu yatırım fonlarının portföylerindeki BALSU hisselerinin sermaye oranı %7,491 sınırından %12,885'e "
-   },
-   {
-    "ts": 1785757049,
-    "baslik": "HSBC, FTSE All-World endeksine Türkiye’den yedi yeni hissenin girmesini bekliyor"
-   },
-   {
-    "ts": 1783051168,
-    "baslik": "Hedef Portföy Yönetimi'nin kurucusu olduğu yatırım fonlarının portföylerindeki BALSU hisselerinin toplamı, %11,648'e yükseldi"
-   },
-   {
-    "ts": 1782791895,
-    "baslik": "Balsu Gıda'da toptan alış satış işlemi kapsamındaki hisse satışı bugün gerçekleşiyor"
-   },
-   {
-    "ts": 1782479488,
-    "baslik": "Balsu: Şirketimiz sermayesinin %32,19'una karşılık gelen payların Toptan Alış Satış İşlemlerine İlişkin Prosedür kapsamında nitelikli yatırı"
-   },
-   {
-    "ts": 1782446356,
-    "baslik": "Balsu Gıda, pay geri alım programının sonlandırılmasına karar verdi"
-   },
-   {
-    "ts": 1781167643,
-    "baslik": "Balsu:  Şili üretim tesisi yatırımında ilk faz tamamlanmış, üretim süreci ve ihracat sevkiyatları başlamıştır, mevcut planlama çerçevesinde,"
-   },
-   {
-    "ts": 1778554814,
-    "baslik": "BALSU Balsu Gıda Sanayi ve Ticaret  konsolide bilanço 1 Temmuz 2025-31 Mart 2026 dönemi net zararı 160.816.512 TL (Önceki: 329.416.098 TL ne"
-   }
-  ],
-  "2026-11-27|AKSEN": [
-   {
-    "ts": 1795503407,
-    "baslik": "ÇED duyurusu - Aksa Göynük Enerji"
-   },
-   {
-    "ts": 1795438688,
-    "baslik": "ÇED Duyurusu -  Aksa Göynük Enerji"
-   },
-   {
-    "ts": 1794396398,
-    "baslik": "Toplantı notu - AKSEN (OYAK Yatırım)"
-   },
-   {
-    "ts": 1794381028,
-    "baslik": "Aksa Enerji, Gabon’daki Proje Kapasitesini 225 MW’a Çıkarıyor"
-   },
-   {
-    "ts": 1794378602,
-    "baslik": "KAP Bülteni (Anadolu Yatırım)"
-   },
-   {
-    "ts": 1794376919,
-    "baslik": "ÇED duyurusu - Aksa Yenilenebilir Enerji Üretim"
-   },
-   {
-    "ts": 1794314773,
-    "baslik": "Toplantı Notu - AKSEN (Ahlatcı Yatırım)"
-   },
-   {
-    "ts": 1794297034,
-    "baslik": "Vakıf Yatırım AKSEN için 112.8 TL hedef fiyat belirledi ve Endeks Üstü Getiri tavsiyesini korudu. (Önceki hedef fiyat: 112.8 TL)"
-   },
-   {
-    "ts": 1794296134,
-    "baslik": "Yapı Kredi Yatırım AKSEN için 98 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 98 TL)"
-   },
-   {
-    "ts": 1794295084,
-    "baslik": "Gedik Yatırım AKSEN için 118.3 TL hedef fiyat belirledi ve Endekse Paralel Getiri tavsiyesini korudu. (Önceki hedef fiyat: 118.3 TL)"
-   },
-   {
-    "ts": 1794294952,
-    "baslik": "Bilanço analizi - AKSEN(Gedik Yatırım)"
-   },
-   {
-    "ts": 1794293134,
-    "baslik": "Global MD AKSEN için 140.9 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 140.9 TL)"
-   }
-  ],
-  "2026-11-27|TOASO": [
-   {
-    "ts": 1795187950,
-    "baslik": "Tofaş, Fabrika Direktörü Zeki Erdal Şimşek 31 Aralık itibarıyla emekli olacak, yerine 1 Ocak 2027 itibariyle Orçun Sarıca atanacak-KAP"
-   },
-   {
-    "ts": 1794816622,
-    "baslik": "Otomotiv Sektörü (Deniz Yatırım)"
-   },
-   {
-    "ts": 1794408073,
-    "baslik": "Otomotiv sektörü raporu (Destek Yatırım)"
-   },
-   {
-    "ts": 1794320794,
-    "baslik": "Ziraat Yatırım: TOASO için hedef fiyat 414 TL, tavsiye AL"
-   },
-   {
-    "ts": 1794320233,
-    "baslik": "Bilanço analizi -TOASO (Ziraat Yatırım)"
-   },
-   {
-    "ts": 1794308580,
-    "baslik": "Özel Haber-Bilanço sezonu tamamlandı, 3. çeyrekte sonuçlar beklentilerin üzerinde gerçekleşti - (1)"
-   },
-   {
-    "ts": 1794205975,
-    "baslik": "Toplantı notları - TOASO (Gedik Yatırım)"
-   },
-   {
-    "ts": 1793976102,
-    "baslik": "Bilanço analizi -TOASO (Kuzey Menkul Değerler)"
-   },
-   {
-    "ts": 1793962951,
-    "baslik": "OYAK Yatırım TOASO için 415 TL hedef fiyat belirledi ve Endeks Üstü Getiri tavsiyesini korudu. (Önceki hedef fiyat: 415 TL)"
-   },
-   {
-    "ts": 1793962743,
-    "baslik": "Bilanço analizi - TOASO (OYAK Yatırım)"
-   },
-   {
-    "ts": 1793952361,
-    "baslik": "Ak Yatırım TOASO için 530 TL hedef fiyat belirledi ve Endeks Üstü Getiri tavsiyesini korudu. (Önceki hedef fiyat: 530 TL)"
-   },
-   {
-    "ts": 1793951821,
-    "baslik": "Bilanço analizi -TOASO (Akbank Ekonomik Araştırmalar ve Ak Yatırım)"
-   }
-  ],
-  "2026-11-27|TGSAS": [
-   {
-    "ts": 1794238787,
-    "baslik": "TGSAS Tgs Dış Tic. konsolide bilanço 2026 9 aylık net karı 33,802,498 TL (Önceki: 15,559,240 TL net zarar)"
-   },
-   {
-    "ts": 1789385581,
-    "baslik": "TGS Dış Ticaret/Nukan:Şu an için işler aslında bizim istediğimiz gibi gidiyor diyebiliriz, yılı hedeflediğimiz rakama ulaşıp kapatmak istiyo"
-   },
-   {
-    "ts": 1789385509,
-    "baslik": "TGS Dış Ticaret/Nukan:2026 yılında yıl sonu rakamlar açıklandığında da daha net görülecek, farklı sektörlerle destek verdiğimiz sektör gamın"
-   },
-   {
-    "ts": 1789385415,
-    "baslik": "TGS Dış Ticaret/Nukan: 2026 yılında yeni sektörler bazında çok hızlı yol katediyoruz - BloombergHT"
-   },
-   {
-    "ts": 1789385276,
-    "baslik": "TGS Dış Ticaret/Nukan: TGS'nin imalatçı firmaların tahsilatlarına aracılık ettiğini düşünecek olursak, bu alacak ve borçlar bizim değil- Blo"
-   },
-   {
-    "ts": 1789385161,
-    "baslik": "TGS Dış Ticaret/Nukan: Yönetimin yeniden yapılanması gibi bir durum söz konusu değil- BloombergHT"
-   },
-   {
-    "ts": 1788454908,
-    "baslik": "TGSAS Tgs Dış Tic. konsolide bilanço 2026 6 aylık net karı 26,794,540 TL (Önceki: 15,011,013 TL net zarar)"
-   },
-   {
-    "ts": 1787284796,
-    "baslik": "SPK Bülteni diğer başvuru sonuçları - TGS Dış Ticaret"
-   },
-   {
-    "ts": 1783396777,
-    "baslik": "TGS Dış Ticaret'in kar payı dağıtım teklifi belli oldu"
-   },
-   {
-    "ts": 1783078398,
-    "baslik": "TGS Dış ticaret/Nukan:  2026 yılı ikinci yarıda daha yüksek bir karlılık oranı bekliyoruz, hedefliyoruz - BloombergHT"
-   },
-   {
-    "ts": 1783078328,
-    "baslik": "TGS Dış ticaret/Nukan: 2026 yılını hala görüşülmeye devam eden firmalarla birlikte, 4.5 milyar dolar seviyesinde bir ihracat rakamıyla kapat"
-   },
-   {
-    "ts": 1783078069,
-    "baslik": "TGS Dış ticaret/Nukan:  TGS'nin büyümesine paralel ihracat rakamlarının da arttığını görüyoruz- BloombergHT"
-   }
-  ],
-  "2026-11-27|MASFN": [
-   {
-    "ts": 1794569940,
-    "baslik": "Masfen Enerji GM Hazer: Güçlü bilançomuz ve düşük borçluluğumuz, büyüme planlarımızı kendi kaynaklarımızla hayata geçirmemize imkân veriyor"
-   },
-   {
-    "ts": 1794247554,
-    "baslik": "MASFN Masfen Enerji konsolide bilanço 2026 9 aylık net karı 1,632,893,155 TL (Önceki: 1,105,906,605 TL net kar)"
-   },
-   {
-    "ts": 1793616721,
-    "baslik": "Masfen Enerji bağlı ortaklığı ile yurt dışında faaliyet gösteren bir şirket arasında, yurt dışında gerçekleştirilecek ve yapımı devam eden b"
-   },
-   {
-    "ts": 1791981194,
-    "baslik": "Masfen Enerji:  Şirketimiz ile yurt içinde faaliyet gösteren kurumsal bir şirket arasında GES projesinin mühendislik, tedarik, inşaat ve dev"
-   },
-   {
-    "ts": 1788839978,
-    "baslik": "Masfen Enerji, Maldivler'de faaliyet gösteren bir şirket ile Güneş Enerjisi Santrali ile Batarya Enerji Depolama Sistemi projesine ilişkin i"
-   },
-   {
-    "ts": 1786988656,
-    "baslik": "MASFN Masfen Enerji konsolide bilanço 2026 6 aylık net karı 1,052,381,529 TL (Önceki: 508,245,675 TL net kar)"
-   }
-  ],
-  "2026-11-27|AKFYE": [
-   {
-    "ts": 1793951403,
-    "baslik": "Bilanço analizi - AKFYE  (PhillipCapital)"
-   },
-   {
-    "ts": 1793944085,
-    "baslik": "Bilanço analizi - AKFYE  (İş Yatırım)"
-   },
-   {
-    "ts": 1793943390,
-    "baslik": "İş Yatırım AKFYE için 4.53 TL hedef fiyat ve AL tavsiyesi verdi. (Önceki hedef fiyat: 4.53 TL önceki tavsiye:TUT)"
-   },
-   {
-    "ts": 1793943151,
-    "baslik": "Bilanço analizi - AKFYE (İş Yatırım)"
-   },
-   {
-    "ts": 1793891416,
-    "baslik": "AKFYE Akfen Yenilenebilir Enerji konsolide bilanço 2026 9 aylık net karı 1,649,889,000 TL (Önceki: 1,244,431,000 TL net kar)"
-   },
-   {
-    "ts": 1793019697,
-    "baslik": "Akfen Yenilenebilir Enerji bağlı ortaklığı Akfen Elektrik Enerjisi Toptan Satış'ın Van Depolamalı GES projesi için üretim lisansı alındı"
-   },
-   {
-    "ts": 1792489506,
-    "baslik": "Bilanço beklentileri - AKFYE (İş Yatırım)"
-   },
-   {
-    "ts": 1789617554,
-    "baslik": "SPK, bir şirketin sermaye artırımına ilişkin ihraç belgesini onayladı"
-   },
-   {
-    "ts": 1788778475,
-    "baslik": "Akfen Elektrik Enerjisi tarafından kurulması planlanan Gelinkaya Depolamalı GES projesi için EPDK kararı ile üretim lisansı verildi"
-   },
-   {
-    "ts": 1787227407,
-    "baslik": "Akfen Yenilenebilir Enerji yaklaşık 700 bin hanenin yıllık ihtiyacına eşdeğer temiz enerji üretti"
-   },
-   {
-    "ts": 1786633812,
-    "baslik": "AKFYE Akfen Yenilenebilir Enerji konsolide bilanço 2026 6 aylık net karı 1,404,378,000 TL (Önceki: 983,810,000 TL net kar)"
-   },
-   {
-    "ts": 1784795176,
-    "baslik": "Akfen Yenilenebilir Enerji, FTSE4Good Endeksi'ne Dâhil Edildi"
-   }
-  ],
-  "2026-11-27|A1CAP": [
-   {
-    "ts": 1795147159,
-    "baslik": "A1 Capital Yatırım'da Şafak Şimşek'in Yönetim Kurulu Üyeliği ve Genel Müdürlük görevlerinden istifasının kabulüne karar verildi"
-   },
-   {
-    "ts": 1794801842,
-    "baslik": "Haftalık Bülten (A1 Capital)"
-   },
-   {
-    "ts": 1794545560,
-    "baslik": "Analitik bülten (A1 Capital)"
-   },
-   {
-    "ts": 1794199065,
-    "baslik": "Haftalık bülten (A1 Capital)"
-   },
-   {
-    "ts": 1793943439,
-    "baslik": "Günlük bülten (A1 Capital)"
-   },
-   {
-    "ts": 1793938703,
-    "baslik": "VİOP teknik bülten (A1 Capital)"
-   },
-   {
-    "ts": 1793764721,
-    "baslik": "A1 Capital Yatırım, Antalya İrtibat Bürosu'nun kapatılmasına karar verdi"
-   },
-   {
-    "ts": 1793374072,
-    "baslik": "A1CAP A1 Capital Yatırım Menkul Değerler konsolide bilanço 2026 9 aylık net zararı 2,591,953,630 TL (Önceki: 1,795,498,901 TL net kar)"
-   },
-   {
-    "ts": 1791956469,
-    "baslik": "Viop bülten (A1 Capital)"
-   },
-   {
-    "ts": 1790573288,
-    "baslik": "Haftalık Bülten(A1 Capital)"
-   },
-   {
-    "ts": 1789963214,
-    "baslik": "BİST100 teknik bülten (A1 Capital)"
-   },
-   {
-    "ts": 1789709284,
-    "baslik": "Günlük Bülten (A1 Capital)"
-   }
-  ],
-  "2026-11-27|SEGYO": [
-   {
-    "ts": 1795406416,
-    "baslik": "VBTS kapsamında OZATD.E, IEYHO.E, SEGYO.E, ALKLC.E ve TEHOL.E payları seans başından seans sonuna kadar açığa satışa ve kredili işlemlere ko"
-   },
-   {
-    "ts": 1793805515,
-    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2026 9 aylık net zararı 717,247,736 TL (Önceki: 527,023,276 TL net zarar)"
-   },
-   {
-    "ts": 1793805383,
-    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 9 aylık net zararı 696,467,212 TL (Önceki: 518,654,438 TL net zarar)"
-   },
-   {
-    "ts": 1785946512,
-    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2026 6 aylık net zararı 626,505,596 TL (Önceki: 369,041,477 TL net zarar)"
-   },
-   {
-    "ts": 1785946440,
-    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 6 aylık net zararı 607,242,248 TL (Önceki: 363,030,449 TL net zarar)"
-   },
-   {
-    "ts": 1778167109,
-    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2026 3 aylık net zararı 393,754,363 TL (Önceki: 214,689,002 TL net zarar)"
-   },
-   {
-    "ts": 1778167015,
-    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 3 aylık net zararı 389,538,263 TL (Önceki: 213,471,348 TL net zarar)"
-   },
-   {
-    "ts": 1774411120,
-    "baslik": "Şeker GYO: Şirketimizin Şeker Kule'de sahip olduğu 26 adet bağımsız bölüm üzerinde bulunan ipotekler kaldırılmıştır"
-   },
-   {
-    "ts": 1771521571,
-    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı konsolide bilanço 2025 Yıllık net zararı 1,274,228,342 TL (Önceki: 457,737,370 TL net zarar)"
-   },
-   {
-    "ts": 1771521423,
-    "baslik": "SEGYO Şeker Gayrimenkul Yatırım Ortaklığı solo bilanço 2025 Yıllık net zararı 1,256,683,804 TL (Önceki: 457,537,482 TL net zarar)"
-   },
-   {
-    "ts": 1771387175,
-    "baslik": "VBTS kapsamında SEGYO.E payları seans başından 17 Mart seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
-   },
-   {
-    "ts": 1769782395,
-    "baslik": "KAP: SEGYO  [ ] ŞEKER GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.  Özel Durum Açıklaması (Genel)"
-   }
-  ],
-  "2026-11-27|QUICK": [
-   {
-    "ts": 1794369554,
-    "baslik": "Quick Sigorta'nın brüt prim üretimi Ocak-Ekim döneminde geçen yılın aynı dönemine göre % 16.19 geriledi"
-   },
-   {
-    "ts": 1793721738,
-    "baslik": "QUICK Quick Sigorta konsolide bilanço 2026 9 aylık net karı 4,508,057,922 TL (Önceki: 6,479,559,604 TL net kar)"
-   },
-   {
-    "ts": 1793116517,
-    "baslik": "QUICK Quick Sigorta solo bilanço 2026 9 aylık net karı 3,760,548,724 TL (Önceki: 5,962,655,301 TL net kar)"
-   },
-   {
-    "ts": 1791863995,
-    "baslik": "Quick Sigorta'nın Ocak-Eylül dönemindeki brüt prim üretimi % 21.79 geriledi"
-   },
-   {
-    "ts": 1789444774,
-    "baslik": "Quick Sigorta'nın toplam brüt prim üretimi Ağustos'ta geriledi"
-   },
-   {
-    "ts": 1787070528,
-    "baslik": "QUICK Quick Sigorta konsolide bilanço 2026 6 aylık net karı 3,157,963,843 TL (Önceki: 3,734,608,818 TL net kar)"
-   },
-   {
-    "ts": 1786640783,
-    "baslik": "QUICK Quick Sigorta solo bilanço 2026 6 aylık net karı 2,859,677,445 TL (Önceki: 3,447,808,175 TL net kar)"
-   }
-  ],
-  "2026-11-27|USHOL": [
-   {
-    "ts": 1794283213,
-    "baslik": "SPK, 17 şirkete 30.09.2026 tarihli finansal raporlarının KAP'a bildirimi ile ilgili olarak ek süre verdi"
-   }
-  ],
   "2026-11-30|MAALT": [
    {
     "ts": 1793388353,
@@ -14434,6 +13872,106 @@
    {
     "ts": 1767758318,
     "baslik": "BIST Geri Alım Endeksi Dönemsel Endeks değişiklikleri açıklandı"
+   }
+  ],
+  "2026-12-14|DSTKF": [
+   {
+    "ts": 1795406417,
+    "baslik": "Destek Holding AŞ'ye kayyum atandı"
+   },
+   {
+    "ts": 1795147158,
+    "baslik": "VBTS kapsamında KLSYN.E, BIGEN.E ve DSTKF.E payları seans başından 18 Aralık seans sonuna kadar açığa satışa ve kredili işlemlere konu edile"
+   },
+   {
+    "ts": 1794254566,
+    "baslik": "DSTKF Destek Finans Faktoring konsolide bilanço 2026 9 aylık net karı 1,468,459,000 TL (Önceki: 2,583,640,000 TL net kar)"
+   },
+   {
+    "ts": 1792036785,
+    "baslik": "Destek Finans Faktoring Genel Müdürlük görevine Seyhan Ergin atandı"
+   },
+   {
+    "ts": 1791518365,
+    "baslik": "Destek Finans Faktoring'e TMSF kayyım olarak atandı"
+   },
+   {
+    "ts": 1790136108,
+    "baslik": "Fon soruşturmasında Tera Yatırım Holding ve Pusula Holding YKB'leri dahil beş kişi tutuklandı"
+   },
+   {
+    "ts": 1789618410,
+    "baslik": "SPK, üç hissedeki işlemleri sebebiyle çok sayıda kişi hakkında suç duyurusunda bulundu, Pusula Portföy'e işlem yasağı getirildi"
+   },
+   {
+    "ts": 1789617554,
+    "baslik": "SPK tarafından getirilen geçici lisans iptalleri - 1"
+   },
+   {
+    "ts": 1789617554,
+    "baslik": "SPK tarafından getirilen işlem yasakları - 4"
+   },
+   {
+    "ts": 1789617554,
+    "baslik": "SPK tarafından yapılan suç duyuruları - 4"
+   },
+   {
+    "ts": 1786371668,
+    "baslik": "Destek Faktoring’in İlk Yarı Net Kârı %74 Artarak 2,6 Milyar TL’yi Aştı"
+   },
+   {
+    "ts": 1784606445,
+    "baslik": "VBTS kapsamında DSTKF.E, OZATD.E ve SUNTK.E payları 21 temmuz seans başından 20 ağustos seans sonuna kadar açığa satışa ve kredili işlemlere"
+   }
+  ],
+  "2026-12-14|MANAS": [
+   {
+    "ts": 1795060744,
+    "baslik": "VBTS kapsamında ANELE.E, MANAS.E ve GUNDG.E payları seans başından 18 Aralık seans sonuna kadar açığa satışa ve kredili işlemlere konu edile"
+   },
+   {
+    "ts": 1794261099,
+    "baslik": "MANAS Manas Enerji Yönetimi Sanayi ve Tic. konsolide bilanço 2026 9 aylık net zararı 624,835,451 TL (Önceki: 274,130,584 TL net zarar)"
+   },
+   {
+    "ts": 1793160026,
+    "baslik": "SPK tarafından getirilen geçici lisans iptalleri - 2"
+   },
+   {
+    "ts": 1793160025,
+    "baslik": "SPK tarafından getirilen işlem yasakları - 2"
+   },
+   {
+    "ts": 1793160025,
+    "baslik": "SPK tarafından yapılan suç duyuruları - 3"
+   },
+   {
+    "ts": 1793160000,
+    "baslik": "SPK, Pasifik Eurasia, Selçuk Ecza Deposu ve Manas Enerji hisselerinde manipülasyon iddiasıyla suç duyurusunda bulundu"
+   },
+   {
+    "ts": 1789358395,
+    "baslik": "Tera Yatırım, Pusula Finans Holding paylarının planlanan devralınma sürecine ilişkin açıklama yaptı"
+   },
+   {
+    "ts": 1786722414,
+    "baslik": "MANAS Manas Enerji Yönetimi Sanayi ve Tic. konsolide bilanço 2026 6 aylık net zararı 335,933,993 TL (Önceki: 134,953,973 TL net zarar)"
+   },
+   {
+    "ts": 1785757049,
+    "baslik": "HSBC, FTSE All-World endeksine Türkiye’den yedi yeni hissenin girmesini bekliyor"
+   },
+   {
+    "ts": 1782964767,
+    "baslik": "Manas Enerji, ASKİ Abone İşleri Dairesi Başkanlığı'nın ihalesinde sözleşme imzalamaya davet edildi"
+   },
+   {
+    "ts": 1781878547,
+    "baslik": "Manas Enerji: ASKİ'nin su sayacı alımı ve montajı ihalesinde  teklifimiz uygun bulundu"
+   },
+   {
+    "ts": 1778558319,
+    "baslik": "VBTS kapsamında KGYO.E ve MANAS.E payları seans başından 11 Haziran seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
    }
   ]
  },
