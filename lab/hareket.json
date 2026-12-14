@@ -8355,7 +8355,7 @@
    ]
   }
  },
- "guncelleme": "14.12 11:18",
+ "guncelleme": "14.12 12:18",
  "gun_sayisi": 17,
  "nedenler": {
   "KTLEV": {
@@ -13972,6 +13972,106 @@
    {
     "ts": 1778558319,
     "baslik": "VBTS kapsamında KGYO.E ve MANAS.E payları seans başından 11 Haziran seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   }
+  ],
+  "2026-12-14|CEMZY": [
+   {
+    "ts": 1793382582,
+    "baslik": "CEMZY Cem Zeytin solo bilanço 2026 9 aylık net zararı 486,315,625 TL (Önceki: 451,538,880 TL net zarar)"
+   },
+   {
+    "ts": 1787284796,
+    "baslik": "VBTS kapsamında CEMZY.E ve BJKAS.E payları seans başından 18 Eylül seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1786420774,
+    "baslik": "Cem Zeytin'in hasılatı %16,73 artış gösterdi"
+   },
+   {
+    "ts": 1786387082,
+    "baslik": "CEMZY Cem Zeytin solo bilanço 2026 6 aylık net zararı 283,544,593 TL (Önceki: 454,734,558 TL net zarar)"
+   },
+   {
+    "ts": 1781582375,
+    "baslik": "Borsa İstanbul, endekslerde kullanılan fiili dolaşımdaki pay oranı değişikliklerini açıkladı"
+   },
+   {
+    "ts": 1777863988,
+    "baslik": "CEMZY Cem Zeytin solo bilanço 2026 3 aylık net karı 82.863.015 TL (Önceki: 282.794.566 TL net zarar)"
+   },
+   {
+    "ts": 1777521588,
+    "baslik": "SPK tarafından getirilen işlem yasakları"
+   },
+   {
+    "ts": 1776398279,
+    "baslik": "SPK, 7 şirketin sermaye artırımına onay verdi"
+   },
+   {
+    "ts": 1773806367,
+    "baslik": "SPK Bülteni diğer başvuru sonuçları - Cem Zeytin"
+   },
+   {
+    "ts": 1771300721,
+    "baslik": "VBTS kapsamında ARSAN.E, CEMZY.E ve GUNDG.E payları seans başından 16 Mart işlemlere seans sonuna kadar açığa satışa ve kredili işlemlere ko"
+   },
+   {
+    "ts": 1770609528,
+    "baslik": "Cem Zeytin, sermaye ertırımına ilişkin SPK'na başvuru yaptı"
+   },
+   {
+    "ts": 1770004741,
+    "baslik": "CEMZY Cem Zeytin solo bilanço 2025 Yıllık net zararı 497,123,145 TL (Önceki: 119,224,130 TL net kar)"
+   }
+  ],
+  "2026-12-14|SANFM": [
+   {
+    "ts": 1794247604,
+    "baslik": "SANFM Sanifoam Endüstri ve Tüketim Ürünleri Sanayi Tic. konsolide bilanço 2026 9 aylık net karı 29,526,367 TL (Önceki: 27,068,060 TL net kar"
+   },
+   {
+    "ts": 1786720335,
+    "baslik": "SANFM Sanifoam Endüstri ve Tüketim Ürünleri Sanayi Tic. konsolide bilanço 2026 6 aylık net karı 28,276,928 TL (Önceki: 14,508,552 TL net kar"
+   },
+   {
+    "ts": 1778738607,
+    "baslik": "Sanifoam, Sakarya Hendek 2. OSB'deki mevcut alanın genişletilmesi amacıyla bitişikteki taşınmazın tahsis ve tevhit işlemlerine yönelik resmi"
+   },
+   {
+    "ts": 1778558319,
+    "baslik": "Sanifoam, Sakarya'da şube açacak"
+   },
+   {
+    "ts": 1778553305,
+    "baslik": "SANFM Sanifoam Endüstri ve Tüketim Ürünleri Sanayi Ticaret  konsolide bilanço 2026 3 aylık net karı 5.409.164 TL (Önceki: 23.182.783 TL net "
+   },
+   {
+    "ts": 1776657538,
+    "baslik": "Borsa İstanbul, BIST Temettü ve BIST Temettü 25 endekslerin 1 Mayıs-31 Temmuz 2026 dönemi değişikliklerini açıkladı"
+   },
+   {
+    "ts": 1771946072,
+    "baslik": "SANFM Sanifoam Endüstri ve Tüketim Ürünleri Sanayi Tic. konsolide bilanço 2025 Yıllık net karı 1,801,854 TL (Önceki: 61,787,098 TL net kar)"
+   },
+   {
+    "ts": 1769613279,
+    "baslik": "KAP:   [ALARK ALFAS BARMA BEGYO BLCYT BNTAS BVSAN CASA CELHA CEMAS CEMZY CEOEM CWENE DGNMO DOHOL DSTKF ECOGR ENERY ENPRA ERCB EREGL FADE FEN"
+   },
+   {
+    "ts": 1769526745,
+    "baslik": "KAP: SANFM  [ ] SANİFOAM ENDÜSTRİ VE TÜKETİM ÜRÜNLERİ SANAYİ TİCARET A.Ş.  Özel Durum Açıklaması (Genel)"
+   },
+   {
+    "ts": 1769497742,
+    "baslik": "KAP:   [SANFM ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
+   },
+   {
+    "ts": 1766980767,
+    "baslik": "Sanifoam, savunma sanayine yönelik ekipman ve ürünlerin sevkiyatında kullanılan özel ambalaj malzemeleri alanındaki projelerde yer almaya ba"
+   },
+   {
+    "ts": 1766462418,
+    "baslik": "Sanifoam, yeni nesil araç izolasyon malzemelerinin geliştirme çalışmalarını tamamladı"
    }
   ]
  },
