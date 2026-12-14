@@ -195,10 +195,6 @@ def kutuphane():
     ek("sektor_lider", "Sektörü son 20 günde en güçlü 3 sektörden", lambda d: d.sek_sira <= 3, kaynak="S")
     ek("sektor_geride", "Sektörü son 20 günde en zayıf 3 sektörden", lambda d: d.sek_sira_ters <= 3, kaynak="S")
     ek("sektorden_guclu", "Hisse 5 günde sektöründen 5 puan iyi", lambda d: d.sek_fark5 >= 0.05, kaynak="S")
-    # yeni öneriler 14.12
-    ek("zayif_piyasada_guclu_kapanis", "Hisselerin %35'ten azının yükseldiği günde hisse yükseldi ve gün yükseğine yakın (üst %30) kapattı", lambda d: (d.genislik < 0.35) & (d.ret1 > 0) & (d.clpos >= 0.7), kaynak="P")
-    ek("satis_kurudu_dondu", "5 günde -%8 ve fazla düşmüş, hacim ortalamanın %80'inin altına inmiş ve bugün yükseldi", lambda d: (d.ret5 <= -0.08) & (d.rv < 0.8) & (d.ret1 > 0))
-    ek("sikisma_hacimli_kirilim", "Bollinger sıkışması sonrası hacim 1,5 kat ve üstü ile +%2 üstü yükseliş", lambda d: (d.bbw_min120 > 0) & (d.rv >= 1.5) & (d.ret1 >= 0.02))
     # gün içi (1S - 4S) son ~3 ay
     ek("rsi1_dusuk", "1 saatlik RSI 35 altı (gün sonu)", lambda d: d.rsi1 < 35, kaynak="1S")
     ek("rsi1_yuksek", "1 saatlik RSI 70 üstü (gün sonu)", lambda d: d.rsi1 > 70, kaynak="1S")
