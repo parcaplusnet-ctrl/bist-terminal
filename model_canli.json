@@ -1,8 +1,8 @@
 {
  "surum": "model_canli",
  "olcu": 2,
- "zaman": "11.12 21:48",
- "gun": 11,
+ "zaman": "14.12 21:50",
+ "gun": 12,
  "bekleyen": 2,
  "aktif": "yeni",
  "gunler": [
@@ -495,30 +495,68 @@
     "n": 10,
     "hedef": 20.0,
     "stop": 60.0,
-    "ort": -1.53
+    "ort": -1.48
    },
    "alt yarı": {
     "n": 83,
     "hedef": 20.5,
     "stop": 44.6,
-    "ort": -0.6
+    "ort": -0.62
    },
    "tümü": {
     "n": 166,
     "hedef": 18.1,
     "stop": 41.6,
-    "ort": -0.58
+    "ort": -0.59
    },
-   "ic": 0.027,
+   "ic": 0.03,
    "durum": "sonuçlandı"
   },
   {
    "gun": "2026-12-10",
    "saat": "18:17",
    "model": "yeni",
-   "n": 0,
+   "n": 171,
    "puanlanan": 171,
-   "durum": "sonuç bekliyor (sonraki 2 işlem günü tamamlanmadı)"
+   "rejim": "yatay",
+   "en iyi 1": {
+    "n": 1,
+    "hedef": 100.0,
+    "stop": 0.0,
+    "ort": 4.8
+   },
+   "en iyi 3": {
+    "n": 3,
+    "hedef": 33.3,
+    "stop": 33.3,
+    "ort": 0.26
+   },
+   "en iyi 5": {
+    "n": 5,
+    "hedef": 20.0,
+    "stop": 60.0,
+    "ort": -1.51
+   },
+   "en iyi 10": {
+    "n": 10,
+    "hedef": 10.0,
+    "stop": 60.0,
+    "ort": -1.77
+   },
+   "alt yarı": {
+    "n": 86,
+    "hedef": 22.1,
+    "stop": 58.1,
+    "ort": -1.29
+   },
+   "tümü": {
+    "n": 171,
+    "hedef": 18.1,
+    "stop": 51.5,
+    "ort": -0.95
+   },
+   "ic": 0.094,
+   "durum": "sonuçlandı"
   },
   {
    "gun": "2026-12-11",
@@ -527,56 +565,64 @@
    "n": 0,
    "puanlanan": 171,
    "durum": "sonuç bekliyor (sonraki 2 işlem günü tamamlanmadı)"
+  },
+  {
+   "gun": "2026-12-14",
+   "saat": "18:17",
+   "model": "yeni",
+   "n": 0,
+   "puanlanan": 157,
+   "durum": "sonuç bekliyor (sonraki 2 işlem günü tamamlanmadı)"
   }
  ],
  "bantlar": {
   "en iyi 1": {
-   "gun": 3,
-   "n": 3,
-   "hedef": 0.0,
-   "stop": 66.7,
-   "ort": -2.03,
-   "gun_sd": 3.19
+   "gun": 4,
+   "n": 4,
+   "hedef": 25.0,
+   "stop": 50.0,
+   "ort": -0.32,
+   "gun_sd": 4.29
   },
   "en iyi 3": {
-   "gun": 3,
-   "n": 9,
+   "gun": 4,
+   "n": 12,
    "hedef": 33.3,
    "stop": 33.3,
-   "ort": 1.04,
-   "gun_sd": 1.9
+   "ort": 0.85,
+   "gun_sd": 1.6
   },
   "en iyi 5": {
-   "gun": 3,
-   "n": 15,
-   "hedef": 40.0,
-   "stop": 40.0,
-   "ort": 0.71,
-   "gun_sd": 2.6
+   "gun": 4,
+   "n": 20,
+   "hedef": 35.0,
+   "stop": 45.0,
+   "ort": 0.15,
+   "gun_sd": 2.4
   },
   "en iyi 10": {
-   "gun": 3,
-   "n": 30,
-   "hedef": 36.7,
-   "stop": 26.7,
-   "ort": 0.94,
-   "gun_sd": 2.36
+   "gun": 4,
+   "n": 40,
+   "hedef": 30.0,
+   "stop": 35.0,
+   "ort": 0.28,
+   "gun_sd": 2.34
   },
   "alt yarı": {
-   "gun": 3,
-   "n": 363,
-   "hedef": 23.4,
-   "stop": 34.4,
-   "ort": 0.05,
-   "gun_sd": 0.6
+   "gun": 4,
+   "n": 449,
+   "hedef": 23.2,
+   "stop": 39.0,
+   "ort": -0.29,
+   "gun_sd": 0.83
   },
   "tümü": {
-   "gun": 3,
-   "n": 725,
-   "hedef": 21.2,
-   "stop": 30.2,
-   "ort": 0.09,
-   "gun_sd": 0.66
+   "gun": 4,
+   "n": 896,
+   "hedef": 20.6,
+   "stop": 34.3,
+   "ort": -0.17,
+   "gun_sd": 0.75
   }
  },
  "rejim": {
@@ -587,27 +633,27 @@
    "fark": 1.95
   },
   "yatay": {
-   "gun": 1,
-   "en_iyi3": 2.21,
-   "tumu": 0.74,
-   "fark": 1.47
+   "gun": 2,
+   "en_iyi3": 1.24,
+   "tumu": -0.1,
+   "fark": 1.34
   },
   "yukselis": {
    "gun": 1,
    "en_iyi3": -1.15,
-   "tumu": -0.58,
-   "fark": -0.58
+   "tumu": -0.59,
+   "fark": -0.56
   }
  },
  "en_iyi3_fark": {
-  "gun": 3,
-  "ort": 0.95,
-  "t": 1.23
+  "gun": 4,
+  "ort": 1.02,
+  "t": 1.86
  },
  "ic": {
-  "gun": 3,
-  "ort": 0.027,
-  "t": 0.79
+  "gun": 4,
+  "ort": 0.044,
+  "t": 1.52
  },
  "gruplar": {
   "eski": {
@@ -694,55 +740,55 @@
    }
   },
   "yeni": {
-   "gun": 3,
+   "gun": 4,
    "bantlar": {
     "en iyi 1": {
-     "gun": 3,
-     "n": 3,
-     "hedef": 0.0,
-     "stop": 66.7,
-     "ort": -2.03,
-     "gun_sd": 3.19
+     "gun": 4,
+     "n": 4,
+     "hedef": 25.0,
+     "stop": 50.0,
+     "ort": -0.32,
+     "gun_sd": 4.29
     },
     "en iyi 3": {
-     "gun": 3,
-     "n": 9,
+     "gun": 4,
+     "n": 12,
      "hedef": 33.3,
      "stop": 33.3,
-     "ort": 1.04,
-     "gun_sd": 1.9
+     "ort": 0.85,
+     "gun_sd": 1.6
     },
     "en iyi 5": {
-     "gun": 3,
-     "n": 15,
-     "hedef": 40.0,
-     "stop": 40.0,
-     "ort": 0.71,
-     "gun_sd": 2.6
+     "gun": 4,
+     "n": 20,
+     "hedef": 35.0,
+     "stop": 45.0,
+     "ort": 0.15,
+     "gun_sd": 2.4
     },
     "en iyi 10": {
-     "gun": 3,
-     "n": 30,
-     "hedef": 36.7,
-     "stop": 26.7,
-     "ort": 0.94,
-     "gun_sd": 2.36
+     "gun": 4,
+     "n": 40,
+     "hedef": 30.0,
+     "stop": 35.0,
+     "ort": 0.28,
+     "gun_sd": 2.34
     },
     "alt yarı": {
-     "gun": 3,
-     "n": 363,
-     "hedef": 23.4,
-     "stop": 34.4,
-     "ort": 0.05,
-     "gun_sd": 0.6
+     "gun": 4,
+     "n": 449,
+     "hedef": 23.2,
+     "stop": 39.0,
+     "ort": -0.29,
+     "gun_sd": 0.83
     },
     "tümü": {
-     "gun": 3,
-     "n": 725,
-     "hedef": 21.2,
-     "stop": 30.2,
-     "ort": 0.09,
-     "gun_sd": 0.66
+     "gun": 4,
+     "n": 896,
+     "hedef": 20.6,
+     "stop": 34.3,
+     "ort": -0.17,
+     "gun_sd": 0.75
     }
    },
    "rejim": {
@@ -753,30 +799,30 @@
      "fark": 1.95
     },
     "yatay": {
-     "gun": 1,
-     "en_iyi3": 2.21,
-     "tumu": 0.74,
-     "fark": 1.47
+     "gun": 2,
+     "en_iyi3": 1.24,
+     "tumu": -0.1,
+     "fark": 1.34
     },
     "yukselis": {
      "gun": 1,
      "en_iyi3": -1.15,
-     "tumu": -0.58,
-     "fark": -0.58
+     "tumu": -0.59,
+     "fark": -0.56
     }
    },
    "en_iyi3_fark": {
-    "gun": 3,
-    "ort": 0.95,
-    "t": 1.23
+    "gun": 4,
+    "ort": 1.02,
+    "t": 1.86
    },
    "ic": {
-    "gun": 3,
-    "ort": 0.027,
-    "t": 0.79
+    "gun": 4,
+    "ort": 0.044,
+    "t": 1.52
    }
   }
  },
- "ozet": "Yeni model (canlı kuralla eğitilmiş): 3 gün; en iyi 3 işlem başına +1,04%, tümü +0,09%, günlük fark +0,95 puan (t +1,23), sıra korelasyonu +0,027. Eski model (6 Aralık'ta değiştirildi): 8 gün; en iyi 3 işlem başına -1,29%, tümü -0,91%, günlük fark -0,38 puan (t -0,34), sıra korelasyonu -0,111",
+ "ozet": "Yeni model (canlı kuralla eğitilmiş): 4 gün; en iyi 3 işlem başına +0,85%, tümü -0,17%, günlük fark +1,02 puan (t +1,86), sıra korelasyonu +0,044. Eski model (6 Aralık'ta değiştirildi): 8 gün; en iyi 3 işlem başına -1,29%, tümü -0,91%, günlük fark -0,38 puan (t -0,34), sıra korelasyonu -0,111",
  "yontem": "Her günün son taramasındaki model skoru, sonraki 2 işlem gününün 1 saatlik mumlarıyla canlı kuralla sınanır: saatlik kapanış stopun (%2,5) altındaysa stop, saatlik en yüksek +%5 ise hedef, yoksa 2. gün kapanışı; komisyon dahil. Skor sonuçtan önce arşive yazıldığı için ileri testtir. Hisseler aynı gün birbirine bağlı olduğundan istatistik gün bazındadır; birkaç gün anlamlı sonuç vermez. Model 06.12'de canlı kuralla yeniden eğitildi; eski ve yeni modelin günleri ayrı tutulur."
 }
