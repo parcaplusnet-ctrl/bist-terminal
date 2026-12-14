@@ -1,47 +1,5 @@
 [
  {
-  "id": "yon_pozitif_sikisma",
-  "aciklama": "Trend gücü zayıf (ADX 20 altı), yön göstergesi pozitif (+DI üstün) ve Bollinger bantları 120 günün en dar seviyesinde",
-  "kod": "ek(\"yon_pozitif_sikisma\", \"Trend gücü zayıf (ADX 20 altı), yön göstergesi pozitif (+DI üstün) ve Bollinger bantları 120 günün en dar seviyesinde\", lambda d: (d.adx < 20) & (d.di_fark > 5) & (d.bbw_min120 > 0))",
-  "tarih": "24.11",
-  "ilk_olcum": {
-   "oran": 0.2294,
-   "stop": 0.3019,
-   "fark": -0.0033,
-   "getiri_fark": 0.251,
-   "ornek": 4011,
-   "durum": "test"
-  }
- },
- {
-  "id": "tepe_hacimli_kapanis",
-  "aciklama": "Fiyat yıllık tepeye %5'ten yakın, hacim ortalamanın 1,5 katı ve üstü, gün yükseğine yakın kapanış",
-  "kod": "ek(\"tepe_hacimli_kapanis\", \"Fiyat yıllık tepeye %5'ten yakın, hacim ortalamanın 1,5 katı ve üstü, gün yükseğine yakın kapanış\", lambda d: (d.dist250 >= -0.05) & (d.rv >= 1.5) & (d.clpos >= 0.8))",
-  "tarih": "25.11",
-  "ilk_olcum": {
-   "oran": 0.3293,
-   "stop": 0.4802,
-   "fark": 0.0968,
-   "getiri_fark": 0.218,
-   "ornek": 3942,
-   "durum": "test"
-  }
- },
- {
-  "id": "dusus_sonrasi_bosluk",
-  "aciklama": "3 günlük düşüş serisinden sonra yukarı boşlukla açılıp yeşil kapanış",
-  "kod": "ek(\"dusus_sonrasi_bosluk\", \"3 günlük düşüş serisinden sonra yukarı boşlukla açılıp yeşil kapanış\", lambda d: (d.seri_asagi.shift(1) >= 3) & (d.bosluk >= 0.01) & (d.govde > 0))",
-  "tarih": "25.11",
-  "ilk_olcum": {
-   "oran": 0.2668,
-   "stop": 0.4606,
-   "fark": 0.0343,
-   "getiri_fark": -0.036,
-   "ornek": 3272,
-   "durum": "test"
-  }
- },
- {
   "id": "sakin_hacim_patlamasi",
   "aciklama": "Oynaklık düşükken (ATR %3 altı) hacim 2 katına çıkıp gün yükseğine yakın kapanış",
   "kod": "ek(\"sakin_hacim_patlamasi\", \"Oynaklık düşükken (ATR %3 altı) hacim 2 katına çıkıp gün yükseğine yakın kapanış\", lambda d: (d.atrp < 0.03) & (d.rv >= 2) & (d.clpos >= 0.7))",
@@ -416,6 +374,48 @@
    "fark": 0.0663,
    "getiri_fark": 0.208,
    "ornek": 4245,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "zayif_piyasada_guclu_kapanis",
+  "aciklama": "Hisselerin %35'ten azının yükseldiği günde hisse yükseldi ve gün yükseğine yakın (üst %30) kapattı",
+  "kod": "ek(\"zayif_piyasada_guclu_kapanis\", \"Hisselerin %35'ten azının yükseldiği günde hisse yükseldi ve gün yükseğine yakın (üst %30) kapattı\", lambda d: (d.genislik < 0.35) & (d.ret1 > 0) & (d.clpos >= 0.7), kaynak=\"P\")",
+  "tarih": "14.12",
+  "ilk_olcum": {
+   "oran": 0.2359,
+   "stop": 0.4988,
+   "fark": 0.005,
+   "getiri_fark": -0.29,
+   "ornek": 16487,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "satis_kurudu_dondu",
+  "aciklama": "5 günde -%8 ve fazla düşmüş, hacim ortalamanın %80'inin altına inmiş ve bugün yükseldi",
+  "kod": "ek(\"satis_kurudu_dondu\", \"5 günde -%8 ve fazla düşmüş, hacim ortalamanın %80'inin altına inmiş ve bugün yükseldi\", lambda d: (d.ret5 <= -0.08) & (d.rv < 0.8) & (d.ret1 > 0))",
+  "tarih": "14.12",
+  "ilk_olcum": {
+   "oran": 0.2772,
+   "stop": 0.4615,
+   "fark": 0.0463,
+   "getiri_fark": 0.029,
+   "ornek": 7890,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "sikisma_hacimli_kirilim",
+  "aciklama": "Bollinger sıkışması sonrası hacim 1,5 kat ve üstü ile +%2 üstü yükseliş",
+  "kod": "ek(\"sikisma_hacimli_kirilim\", \"Bollinger sıkışması sonrası hacim 1,5 kat ve üstü ile +%2 üstü yükseliş\", lambda d: (d.bbw_min120 > 0) & (d.rv >= 1.5) & (d.ret1 >= 0.02))",
+  "tarih": "14.12",
+  "ilk_olcum": {
+   "oran": 0.2658,
+   "stop": 0.4206,
+   "fark": 0.0349,
+   "getiri_fark": 0.094,
+   "ornek": 982,
    "durum": "test"
   }
  }

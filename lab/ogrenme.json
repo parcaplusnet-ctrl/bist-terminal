@@ -106,5 +106,11 @@
   "tarih": "11.12",
   "bulgu": "Özellik laboratuvarı: tur 38, 1869 grafik (623 hisse x 3 periyot), 790 özellik ölçüldü, 15 kullanılıyor, 695 test, 33 elendi, 47 az örnek. Bugün lab puanı taşıyan hisse yok.",
   "degisim": "2 yeni özellik önerildi: iki_kirmizi_sonra_hacimli_yesil (+%5 oranı %26.3, stop %43.4, fark +3.2 puan, getiri farkı +0.04, test) ve ema5_geri_alindi_dipte (+%5 oranı %29.7, stop %43.5, fark +6.6 puan, getiri farkı +0.21, test)."
+ },
+ {
+  "no": 19,
+  "tarih": "14.12",
+  "bulgu": "Özellik laboratuvarı: tur 40, 808 özellik ölçüldü, 16 kullanılıyor (önceki tur 15), 51 az örnek, 33 elendi. En iyi yeni kombinasyon: satis_kurudu_dondu+genis_alim (fark +11,4, getiri farkı +0,53, 2075 örnek).",
+  "degisiklik": "3 yeni özellik önerildi: zayif_piyasada_guclu_kapanis, satis_kurudu_dondu, sikisma_hacimli_kirilim; ilk ölçüm oneri.json içinde."
  }
 ]
