@@ -1,47 +1,5 @@
 [
  {
-  "id": "sakin_hacim_patlamasi",
-  "aciklama": "Oynaklık düşükken (ATR %3 altı) hacim 2 katına çıkıp gün yükseğine yakın kapanış",
-  "kod": "ek(\"sakin_hacim_patlamasi\", \"Oynaklık düşükken (ATR %3 altı) hacim 2 katına çıkıp gün yükseğine yakın kapanış\", lambda d: (d.atrp < 0.03) & (d.rv >= 2) & (d.clpos >= 0.7))",
-  "tarih": "26.11",
-  "ilk_olcum": {
-   "oran": 0.2559,
-   "stop": 0.2748,
-   "fark": 0.0235,
-   "getiri_fark": 0.468,
-   "ornek": 1430,
-   "durum": "test"
-  }
- },
- {
-  "id": "lider_sektor_geri_kalan",
-  "aciklama": "Sektörü son 20 günde ilk 5'te, hisse yıllık tepenin %15+ altında ve yeşil mum",
-  "kod": "ek(\"lider_sektor_geri_kalan\", \"Sektörü son 20 günde ilk 5'te, hisse yıllık tepenin %15+ altında ve yeşil mum\", lambda d: (d.sek_sira <= 5) & (d.dist250 <= -0.15) & (d.govde > 0.01))",
-  "tarih": "26.11",
-  "ilk_olcum": {
-   "oran": 0.2679,
-   "stop": 0.4009,
-   "fark": 0.0355,
-   "getiri_fark": 0.15,
-   "ornek": 19278,
-   "durum": "test"
-  }
- },
- {
-  "id": "mfi_dip_obv_artan",
-  "aciklama": "MFI 30 altı (para çıkışı) ama OBV 10 günde artıyor (gizli alım) ve gün yeşil",
-  "kod": "ek(\"mfi_dip_obv_artan\", \"MFI 30 altı (para çıkışı) ama OBV 10 günde artıyor (gizli alım) ve gün yeşil\", lambda d: (d.mfi < 30) & (d.obv_10 > 0) & (d.govde > 0))",
-  "tarih": "27.11",
-  "ilk_olcum": {
-   "oran": 0.2474,
-   "stop": 0.3869,
-   "fark": 0.015,
-   "getiri_fark": 0.089,
-   "ornek": 2910,
-   "durum": "test"
-  }
- },
- {
   "id": "sessiz_trend_devam",
   "aciklama": "EMA20 ve EMA50 üstünde, RSI 50-65, oynaklık %3 altı, hacim ortalamanın altı (sakin yükseliş trendi)",
   "kod": "ek(\"sessiz_trend_devam\", \"EMA20 ve EMA50 üstünde, RSI 50-65, oynaklık %3 altı, hacim ortalamanın altı (sakin yükseliş trendi)\", lambda d: (d.ema20 < 0) & (d.ema50 < 0) & (d.rsi >= 50) & (d.rsi < 65) & (d.atrp < 0.03) & (d.rv < 1))",
@@ -416,6 +374,48 @@
    "fark": 0.0349,
    "getiri_fark": 0.094,
    "ornek": 982,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "nr7_yesil_ust_kapanis",
+  "aciklama": "Son 7 günün en dar aralıklı günü, yeşil mum ve kapanış gün aralığının üst yarısında",
+  "kod": "ek(\"nr7_yesil_ust_kapanis\", \"Son 7 günün en dar aralıklı günü, yeşil mum ve kapanış gün aralığının üst yarısında\", lambda d: (d.nr7 > 0) & (d.govde > 0) & (d.clpos >= 0.5))  # + gostergeler: f[\"nr7\"] = (rg <= rg.rolling(7).min()).astype(float)",
+  "tarih": "15.12",
+  "ilk_olcum": {
+   "oran": 0.2419,
+   "stop": 0.3332,
+   "fark": 0.0108,
+   "getiri_fark": 0.235,
+   "ornek": 28474,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "yukselen_dipler_hacimli",
+  "aciklama": "3 gün üst üste yükselen dipler ve hacim 20 gün ortalamasının üstünde",
+  "kod": "ek(\"yukselen_dipler_hacimli\", \"3 gün üst üste yükselen dipler ve hacim 20 gün ortalamasının üstünde\", lambda d: (d.yuk_dip3 > 0) & (d.rv >= 1.0))  # + gostergeler: f[\"yuk_dip3\"] = ((l > l.shift(1)) & (l.shift(1) > l.shift(2))).astype(float)",
+  "tarih": "15.12",
+  "ilk_olcum": {
+   "oran": 0.2627,
+   "stop": 0.4233,
+   "fark": 0.0316,
+   "getiri_fark": 0.069,
+   "ornek": 81380,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "piyasa_yesil_hisse_geride",
+  "aciklama": "Hisselerin %60+ yükseldiği günde hisse -%1 ile -%4 arası düştü (piyasaya göre gerideki dip alım adayı)",
+  "kod": "ek(\"piyasa_yesil_hisse_geride\", \"Hisselerin %60+ yükseldiği günde hisse -%1 ile -%4 arası düştü (piyasaya göre gerideki dip alım adayı)\", lambda d: (d.genislik >= 0.60) & (d.ret1 <= -0.01) & (d.ret1 > -0.04))",
+  "tarih": "15.12",
+  "ilk_olcum": {
+   "oran": 0.2463,
+   "stop": 0.4133,
+   "fark": 0.0152,
+   "getiri_fark": 0.017,
+   "ornek": 20532,
    "durum": "test"
   }
  }
