@@ -118,5 +118,11 @@
   "tarih": "15.12",
   "bulgu": "Özellik laboratuvarı: tur 42, 831 özellik ölçüldü, 15 kullanılıyor, 31 elendi, 50 az örnek; durum değişikliği yok. En iyi kombinasyon: genis_alim+atr_0.08_9+gun_0.05_0.095 (+%5 oranı %40,9, getiri farkı +0,44). Bugün lab puanı alan hisse yok (kullanılan özellikler çok seçici).",
   "degisim": "3 yeni özellik önerildi: nr7_yesil_ust_kapanis (fark +1,1, ileri test -0,6), yukselen_dipler_hacimli (fark +3,2, ileri +5,0, getiri farkı +0,07), piyasa_yesil_hisse_geride (fark +1,5, ileri +5,8, getiri farkı +0,02); ilk ölçümde hiçbiri kullanılıyor eşiğini geçmedi."
+ },
+ {
+  "no": 21,
+  "tarih": "16.12",
+  "bulgu": "Özellik laboratuvarı: tur 44, 1866 grafik (622 hisse x 3 periyot), 839 özellik ölçüldü, 15 kullanılıyor (hepsi kombinasyon, +%5 oranı %33-40, stop %41-55), 33 elendi. Bugün lab puanı alan hisse yok. En iyi yeni kombinasyon: genis_alim+atr_0.08_9+gun_0.05_0.095 (oran %40,1, fark +17,0, getiri farkı +0,376, 618 örnek).",
+  "degisiklik": "2 yeni özellik önerildi: yatay_hacimli_birikim (ilk ölçüm: +%5 oranı %18,9, fark -4,2, elendi) ve gap_asagi_yesil_kapanis (oran %24,8, fark +1,7, getiri farkı -0,36, test aşamasında)."
  }
 ]

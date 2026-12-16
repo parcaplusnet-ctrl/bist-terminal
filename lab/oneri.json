@@ -1,33 +1,5 @@
 [
  {
-  "id": "sessiz_trend_devam",
-  "aciklama": "EMA20 ve EMA50 üstünde, RSI 50-65, oynaklık %3 altı, hacim ortalamanın altı (sakin yükseliş trendi)",
-  "kod": "ek(\"sessiz_trend_devam\", \"EMA20 ve EMA50 üstünde, RSI 50-65, oynaklık %3 altı, hacim ortalamanın altı (sakin yükseliş trendi)\", lambda d: (d.ema20 < 0) & (d.ema50 < 0) & (d.rsi >= 50) & (d.rsi < 65) & (d.atrp < 0.03) & (d.rv < 1))",
-  "tarih": "27.11",
-  "ilk_olcum": {
-   "oran": 0.1322,
-   "stop": 0.2206,
-   "fark": -0.1002,
-   "getiri_fark": 0.012,
-   "ornek": 7385,
-   "durum": "elendi"
-  }
- },
- {
-  "id": "genis_satis_guclu_kapanis",
-  "aciklama": "Hisselerin %35'ten azı yükselirken hisse alt banda yakın ama gün yükseğine yakın kapattı",
-  "kod": "ek(\"genis_satis_guclu_kapanis\", \"Hisselerin %35'ten azı yükselirken hisse alt banda yakın ama gün yükseğine yakın kapattı\", lambda d: (d.genislik < 0.35) & (d.pctb < 0.2) & (d.clpos >= 0.6), kaynak=\"P\")",
-  "tarih": "27.11",
-  "ilk_olcum": {
-   "oran": 0.2156,
-   "stop": 0.4419,
-   "fark": -0.0168,
-   "getiri_fark": -0.235,
-   "ornek": 4897,
-   "durum": "test"
-  }
- },
- {
   "id": "hacimsiz_tepe_kirilimi",
   "aciklama": "20 günün en yükseğinde kapanış ama hacim ortalamanın altında (hacimsiz kırılım)",
   "kod": "ek(\"hacimsiz_tepe_kirilimi\", \"20 günün en yükseğinde kapanış ama hacim ortalamanın altında (hacimsiz kırılım)\", lambda d: (d.yeni_tepe20 > 0) & (d.rv < 1.0))",
@@ -416,6 +388,34 @@
    "fark": 0.0152,
    "getiri_fark": 0.017,
    "ornek": 20532,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "yatay_hacimli_birikim",
+  "aciklama": "Son 10 günde fiyat aralığı %8'den dar ve 5 günlük işlem hacmi 60 günlük ortalamanın 1,3 katı üstü (sessiz birikim)",
+  "kod": "ek(\"yatay_hacimli_birikim\", \"...\", lambda d: (d.aralik10 < 0.08) & (d.vol5_60 >= 1.3))  # + gostergeler: f[\"aralik10\"] = h.rolling(10).max() / l.rolling(10).min() - 1",
+  "tarih": "16.12",
+  "ilk_olcum": {
+   "oran": 0.1889,
+   "stop": 0.2017,
+   "fark": -0.0421,
+   "getiri_fark": 0.364,
+   "ornek": 3149,
+   "durum": "elendi"
+  }
+ },
+ {
+  "id": "gap_asagi_yesil_kapanis",
+  "aciklama": "Açılış önceki kapanışın %1,5 altında ama gün yeşil (gövde +%2 ve üstü) kapandı (açılış boşluğu alıcıyla doldu)",
+  "kod": "ek(\"gap_asagi_yesil_kapanis\", \"...\", lambda d: (d.bosluk <= -0.015) & (d.govde >= 0.02))",
+  "tarih": "16.12",
+  "ilk_olcum": {
+   "oran": 0.2478,
+   "stop": 0.5411,
+   "fark": 0.0168,
+   "getiri_fark": -0.359,
+   "ornek": 11191,
    "durum": "test"
   }
  }
