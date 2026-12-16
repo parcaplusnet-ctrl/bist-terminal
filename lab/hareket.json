@@ -9082,7 +9082,7 @@
    ]
   }
  },
- "guncelleme": "16.12 15:18",
+ "guncelleme": "16.12 16:18",
  "gun_sayisi": 19,
  "nedenler": {
   "KTLEV": {
@@ -13983,6 +13983,156 @@
    {
     "ts": 1767883474,
     "baslik": "KAP:   [DERHL KATVK KTSVK LIDER PNSUT SMRFA ZKBVR ] BORSA İSTANBUL A.Ş.  Borçlanma Araçlarının / Kira Sertifikalarının İşlem Görmeye Başlama"
+   }
+  ],
+  "2026-12-16|AHSGY": [
+   {
+    "ts": 1793381668,
+    "baslik": "AHSGY Ahes Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 9 aylık net karı 42,665,676 TL (Önceki: 1,481,565,225 TL net kar)"
+   },
+   {
+    "ts": 1789531187,
+    "baslik": "VBTS kapsamında AHSGY.E ve KZGYO.E payları seans başından 15 Ekim seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1786334366,
+    "baslik": "AHSGY Ahes Gayrimenkul Yatırım Ortaklığı A.Ş. solo bilanço 2026 6 aylık net zararı 54.961.649 TL (Önceki: 82.964.858 TL net kar)"
+   },
+   {
+    "ts": 1781582375,
+    "baslik": "Borsa İstanbul, endekslerde kullanılan fiili dolaşımdaki pay oranı değişikliklerini açıkladı"
+   },
+   {
+    "ts": 1779681593,
+    "baslik": "Ahes GYO'nın kar payı dağıtım teklifi belli oldu"
+   },
+   {
+    "ts": 1777496048,
+    "baslik": "AHSGY Ahes Gayrimenkul Yatırım Ortaklığı solo bilanço 2026 3 aylık net zararı 66,130,209 TL (Önceki: 17,376,803 TL net zarar)"
+   },
+   {
+    "ts": 1772769485,
+    "baslik": "VBTS kapsamında AHSGY.E, EDATA.E ve MOPAS.E payları seans başından 3 Nisan seans sonuna kadar açığa satışa ve kredili işlemlere konu edileme"
+   },
+   {
+    "ts": 1772228497,
+    "baslik": "AHSGY Ahes Gayrimenkul Yatırım Ortaklığı solo bilanço 2025 Yıllık net karı 3,124,905,674 TL (Önceki: 271,903,182 TL net zarar)"
+   },
+   {
+    "ts": 1769672967,
+    "baslik": "KAP:   [AHSGY ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
+   },
+   {
+    "ts": 1769007255,
+    "baslik": "KAP: AHSGY  [ ] AHES GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.  İhale Süreci / Sonucu"
+   },
+   {
+    "ts": 1768795164,
+    "baslik": "VBTS kapsamında AHSGY.E paylarında seans başından 18 Şubat seans sonuna kadar brüt takas uygulanacak"
+   },
+   {
+    "ts": 1768579552,
+    "baslik": "KAP:   [AHSGY ] BORSA İSTANBUL A.Ş.  BISTECH Pay Piyasası Alım Satım Sistemi Duyurusu"
+   }
+  ],
+  "2026-12-16|OTTO": [
+   {
+    "ts": 1793977869,
+    "baslik": "OTTO Otto Holding konsolide bilanço 2026 9 aylık net zararı 9,786,307 TL (Önceki: 8,492,881 TL net kar)"
+   },
+   {
+    "ts": 1790222365,
+    "baslik": "Otto Holding, bağlı ortaklığı OTTO Girişim paylarının devredilmesine, Asaf Akın Madencilik'e yönelik iştirak edinimi sözleşmesinin feshedilm"
+   },
+   {
+    "ts": 1789571629,
+    "baslik": "OTTO Otto Holding konsolide bilanço 2026 6 aylık net zararı 9,117,751 TL (Önceki: 16,909,747 TL net kar)"
+   },
+   {
+    "ts": 1785729573,
+    "baslik": "Otto Holding pay geri alım programı başlatılmasına karar verdi"
+   },
+   {
+    "ts": 1785297590,
+    "baslik": "ICU Girişim Sermayesi YO'nın lider sermayedarı OTTO Holding ile imtiyazlı paylarının devir süreci görüşmelerinini sonlandırdı"
+   },
+   {
+    "ts": 1781236762,
+    "baslik": "Otto Holding, ICU Girişim hakim ortağı Mustafa Mümtaz Özkaya'ya ait 11.250.000 adet A Grubu imtiyazlı halka kapalı payların alımı için niyet"
+   },
+   {
+    "ts": 1779384871,
+    "baslik": "OTTO Otto Holding konsolide bilanço 2026 3 aylık net zararı 916,877 TL (Önceki: 22,068,782 TL net kar)"
+   },
+   {
+    "ts": 1775188717,
+    "baslik": "Otto Holding iştiraki Otto Girişim ve Teknoloji, Bulgar Terem Holding ile iş görüşmeleri başlattı"
+   },
+   {
+    "ts": 1773252056,
+    "baslik": "OTTO Otto Holding konsolide bilanço 2025 Yıllık net zararı 3,466,745 TL (Önceki: 40,655,838 TL net kar)"
+   },
+   {
+    "ts": 1769745498,
+    "baslik": "Otto Holding'in Euro Yatırım Holding iştiraki Asafakın Madencilik'e sermaye artırımı suretiyle iştirak etmesine ilişkin sözleşme imzalandı"
+   },
+   {
+    "ts": 1769704014,
+    "baslik": "KAP: EUHOL  [OTTO ] EURO YATIRIM HOLDİNG A.Ş.  Özel Durum Açıklaması (Genel)"
+   },
+   {
+    "ts": 1769703651,
+    "baslik": "KAP: OTTO  [EUHOL ] OTTO HOLDİNG A.Ş.  Özel Durum Açıklaması (Genel)"
+   }
+  ],
+  "2026-12-16|CWENE": [
+   {
+    "ts": 1795442730,
+    "baslik": "CW Enerji'nin ABD'deki bağlı ortaklığı CW Energy USA, Inc., ABD'de yerleşik bir müşteriyle güneş enerjisi paneli satışı için 1.679.693 dolar"
+   },
+   {
+    "ts": 1794369554,
+    "baslik": "CW Enerji, 2027 yılında 688 milyon USD konsolide satış rakamı öngörüyor"
+   },
+   {
+    "ts": 1794283213,
+    "baslik": "CW Enerji'nin FAVÖK marjı 2,68 puan artarak %22,57'den%25,25'e yükseldi"
+   },
+   {
+    "ts": 1794283213,
+    "baslik": "CW Enerji, şirket ve bağlı ortaklıklarına ilişkin yeni iş ilişkileri kapsamında, devam eden teslimat ve proje süreçlerine ilişkin güncel dur"
+   },
+   {
+    "ts": 1794251362,
+    "baslik": "• CWENE Cw Enerji Mühendislik Tic. ve Sanayi konsolide bilanço 2026 9 aylık net karı 1,378,390,123 TL (Önceki: 2,021,404,423 TL net kar)"
+   },
+   {
+    "ts": 1793851184,
+    "baslik": "CW Enerji, ABD'de gerçekleştirilmesi planlanan güneş paneli üretim tesisinin kurulmasının öngörüldüğü arsa ve binadan oluşan taşınmaza ilişk"
+   },
+   {
+    "ts": 1793627333,
+    "baslik": "CV Enerji/T.Tarık Sarvan:28.09.2026 tarihli KAP duyurusu ile yatırımcılarımızın bilgisine sunduğum, İstanbul Cumhuriyet Başsavcılığı tarafın"
+   },
+   {
+    "ts": 1792992359,
+    "baslik": "Ağustos ayında Yurt İçi Satış ve Teslim Belgesi alan BİST firmaları"
+   },
+   {
+    "ts": 1792992179,
+    "baslik": "Eylül ayında Dahilde İşleme İzin Belgesi alan BİST firmaları"
+   },
+   {
+    "ts": 1792666395,
+    "baslik": "CW Enerji: İlave üretim hattı yatırım planı doğrultusunda, kapasite artışında kullanılacak makine ve ekipmanlara ilişkin siparişler verilmiş"
+   },
+   {
+    "ts": 1788926371,
+    "baslik": "CW Enerji, ABD'de yıllık 1 GW üretim kapasitesine sahip güneş paneli üretim tesisi kurulmasına yönelik fizibilite, yatırım ve kuruluş çalışm"
+   },
+   {
+    "ts": 1788155497,
+    "baslik": "CW Enerji: Niyet Mektubu kapsamında öngörülen toplam iş hacmi yaklaşık 48.045.195 USD olup, sevkiyatın 4 Aralık 2026 tarihinden önce tamamla"
    }
   ]
  },
