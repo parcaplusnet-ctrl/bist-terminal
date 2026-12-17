@@ -213,6 +213,9 @@ def kutuphane():
     ek("t_temel_zayif", "Temel puanı 2 ve altı", lambda d: d.t_tp <= 2, kaynak="F")
     ek("t_bilanco_yakin", "Bilanço 7 gün içinde açıklanacak", lambda d: d.t_by == 1, kaynak="F")
     ek("t_borclu", "Borç / özkaynak 2 üstü", lambda d: d.t_bo > 2, kaynak="F")
+    ek("adx_dusuk_rsi_toparlama", "Trend zayıf (ADX 20 altı), RSI 50 altından yukarı dönüyor", lambda d: (d.adx < 20) & (d.rsi < 50) & (d.rsi_d > 3))
+    ek("hacimsiz_ust_kapanis_ema20", "Gün aralığının üst %20'sinde kapanış, hacim zayıf (0,8x altı), fiyat EMA20 üstünde", lambda d: (d.clpos > 0.8) & (d.rv < 0.8) & (d.fiyat > d.ema20))
+    ek("ema20_altinda_uzak_rsi_donus", "Fiyat EMA20'nin %8 altında ve RSI yukarı dönüyor", lambda d: (d.fiyat < d.ema20 * 0.92) & (d.rsi_d > 0))
     return B
 
 # ------------------------------------------------------------------ ana akış

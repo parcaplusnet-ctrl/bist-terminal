@@ -1,47 +1,5 @@
 [
  {
-  "id": "hacimsiz_tepe_kirilimi",
-  "aciklama": "20 günün en yükseğinde kapanış ama hacim ortalamanın altında (hacimsiz kırılım)",
-  "kod": "ek(\"hacimsiz_tepe_kirilimi\", \"20 günün en yükseğinde kapanış ama hacim ortalamanın altında (hacimsiz kırılım)\", lambda d: (d.yeni_tepe20 > 0) & (d.rv < 1.0))",
-  "tarih": "30.11",
-  "ilk_olcum": {
-   "oran": 0.2665,
-   "stop": 0.4146,
-   "fark": 0.0341,
-   "getiri_fark": 0.103,
-   "ornek": 6566,
-   "durum": "test"
-  }
- },
- {
-  "id": "iki_gun_hacimli_yukselis",
-  "aciklama": "Üst üste iki gün hem fiyat hem hacim artışı (hacim ortalamanın 1,2 katı üstü, ikinci gün de 1 katı üstü)",
-  "kod": "ek(\"iki_gun_hacimli_yukselis\", \"Üst üste iki gün hem fiyat hem hacim artışı (hacim ortalamanın 1,2 katı üstü, ikinci gün de 1 katı üstü)\", lambda d: (d.rv >= 1.2) & (d.rv.shift(1) >= 1.0) & (d.ret1 > 0) & (d.ret1.shift(1) > 0))",
-  "tarih": "30.11",
-  "ilk_olcum": {
-   "oran": 0.2764,
-   "stop": 0.4326,
-   "fark": 0.044,
-   "getiri_fark": 0.098,
-   "ornek": 35721,
-   "durum": "test"
-  }
- },
- {
-  "id": "endeks_dususunde_guclu",
-  "aciklama": "BIST 100 düşerken hisse +%2 ve üstü yükselip gün yükseğine yakın kapattı (göreli güç)",
-  "kod": "ek(\"endeks_dususunde_guclu\", \"BIST 100 düşerken hisse +%2 ve üstü yükselip gün yükseğine yakın kapattı (göreli güç)\", lambda d: (d.xu1 < 0) & (d.ret1 >= 0.02) & (d.clpos >= 0.7), kaynak=\"P\")",
-  "tarih": "01.12",
-  "ilk_olcum": {
-   "oran": 0.2705,
-   "stop": 0.5192,
-   "fark": 0.0383,
-   "getiri_fark": -0.189,
-   "ornek": 20346,
-   "durum": "test"
-  }
- },
- {
   "id": "sikisma_hacimli_cikis",
   "aciklama": "Dün Bollinger sıkışmasındaydı, bugün hacim 1,5 katı ve +%2 yükseliş",
   "kod": "ek(\"sikisma_hacimli_cikis\", \"Dün Bollinger sıkışmasındaydı, bugün hacim 1,5 katı ve +%2 yükseliş\", lambda d: (d.bbw_min120.shift(1) > 0) & (d.rv >= 1.5) & (d.ret1 >= 0.02))",
@@ -417,6 +375,48 @@
    "getiri_fark": -0.359,
    "ornek": 11191,
    "durum": "test"
+  }
+ },
+ {
+  "id": "adx_dusuk_rsi_toparlama",
+  "aciklama": "Trend zayıf (ADX 20 altı), RSI 50 altından yukarı dönüyor",
+  "kod": "ek(\"adx_dusuk_rsi_toparlama\", \"Trend zayıf (ADX 20 altı), RSI 50 altından yukarı dönüyor\", lambda d: (d.adx < 20) & (d.rsi < 50) & (d.rsi_d > 3))",
+  "tarih": "17.12",
+  "ilk_olcum": {
+   "oran": 0.2119,
+   "stop": 0.346,
+   "fark": -0.0191,
+   "getiri_fark": 0.047,
+   "ornek": 18335,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "hacimsiz_ust_kapanis_ema20",
+  "aciklama": "Gün aralığının üst %20'sinde kapanış, hacim zayıf (0,8x altı), fiyat EMA20 üstünde",
+  "kod": "ek(\"hacimsiz_ust_kapanis_ema20\", \"Gün aralığının üst %20'sinde kapanış, hacim zayıf (0,8x altı), fiyat EMA20 üstünde\", lambda d: (d.clpos > 0.8) & (d.rv < 0.8) & (d.fiyat > d.ema20))",
+  "tarih": "17.12",
+  "ilk_olcum": {
+   "oran": 0.2401,
+   "stop": 0.3803,
+   "fark": 0.0091,
+   "getiri_fark": 0.085,
+   "ornek": 38106,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "ema20_altinda_uzak_rsi_donus",
+  "aciklama": "Fiyat EMA20'nin %8 altında ve RSI yukarı dönüyor",
+  "kod": "ek(\"ema20_altinda_uzak_rsi_donus\", \"Fiyat EMA20'nin %8 altında ve RSI yukarı dönüyor\", lambda d: (d.fiyat < d.ema20 * 0.92) & (d.rsi_d > 0))",
+  "tarih": "17.12",
+  "ilk_olcum": {
+   "oran": 0.375,
+   "stop": 0.625,
+   "fark": 0.144,
+   "getiri_fark": 0.025,
+   "ornek": 8,
+   "durum": "az örnek"
   }
  }
 ]
