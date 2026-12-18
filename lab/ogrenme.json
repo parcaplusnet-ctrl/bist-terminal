@@ -130,5 +130,11 @@
   "tarih": "17.12",
   "bulgu": "Özellik laboratuvarı: tur 46, 1866 grafik (622 hisse x 3 periyot), 844 özellik ölçüldü, 15 kullanılıyor (hepsi kombinasyon, +%5 oranı %33-40, stop %41-54), 36 elendi. Bugün lab puanı alan hisse yok. En iyi yeni kombinasyon: genis_alim+atr_0.08_9+gun_0.05_0.095 (oran %39,7, fark +33,8 ileri test, getiri farkı +0,401, 668 örnek).",
   "degisiklik": "3 yeni özellik önerildi: adx_dusuk_rsi_toparlama (+%5 oranı %21,2, fark -1,9, test aşamasında), hacimsiz_ust_kapanis_ema20 (oran %24,0, fark +0,9, getiri farkı +0,085, test aşamasında), ema20_altinda_uzak_rsi_donus (yalnız 8 örnek, az örnek)."
+ },
+ {
+  "no": 23,
+  "tarih": "18.12",
+  "bulgu": "Özellik laboratuvarı: tur 48, 863 özellik ölçüldü, 15 kullanılıyor (hepsi kombinasyon), 756 testte, 37 elendi, 55 az örnek. En iyi yeni kombinasyon: satis_kurudu_dondu+genis_alim (+%5 oranı %34,5, getiri farkı +0,53, ileri test +0,44).",
+  "degisiklik": "Yeni özellikler: mfi_dusuk_cmf_pozitif (ilk ölçüm: elendi, fark -3,3) ve stoch_dondu_ema50_ustu (ilk ölçüm: test, fark +3,6, ileri test -11,1). Kalıcı olması için onay bekliyor."
  }
 ]

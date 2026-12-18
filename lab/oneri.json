@@ -1,33 +1,5 @@
 [
  {
-  "id": "sikisma_hacimli_cikis",
-  "aciklama": "Dün Bollinger sıkışmasındaydı, bugün hacim 1,5 katı ve +%2 yükseliş",
-  "kod": "ek(\"sikisma_hacimli_cikis\", \"Dün Bollinger sıkışmasındaydı, bugün hacim 1,5 katı ve +%2 yükseliş\", lambda d: (d.bbw_min120.shift(1) > 0) & (d.rv >= 1.5) & (d.ret1 >= 0.02))",
-  "tarih": "01.12",
-  "ilk_olcum": {
-   "oran": 0.2894,
-   "stop": 0.4242,
-   "fark": 0.0572,
-   "getiri_fark": 0.19,
-   "ornek": 2018,
-   "durum": "test"
-  }
- },
- {
-  "id": "dipte_para_girisi",
-  "aciklama": "Fiyat EMA20'nin %5+ altında iken CMF eksiden artıya döndü",
-  "kod": "ek(\"dipte_para_girisi\", \"Fiyat EMA20'nin %5+ altında iken CMF eksiden artıya döndü\", lambda d: (d.ema20 >= 0.05) & (d.cmf > 0) & (d.cmf.shift(3) < 0))",
-  "tarih": "01.12",
-  "ilk_olcum": {
-   "oran": 0.2356,
-   "stop": 0.5169,
-   "fark": 0.0034,
-   "getiri_fark": -0.357,
-   "ornek": 1859,
-   "durum": "test"
-  }
- },
- {
   "id": "nr7_hacimli_cikis",
   "aciklama": "Dün 7 günün en dar mumuydu (NR7), bugün hacim 1,3 katı ve +%2 yükseliş",
   "kod": "ek(\"nr7_hacimli_cikis\", \"Dün 7 günün en dar mumuydu (NR7), bugün hacim 1,3 katı ve +%2 yükseliş\", lambda d: (d.nr7.shift(1) > 0) & (d.rv >= 1.3) & (d.ret1 >= 0.02))  # gostergeler: f[\"nr7\"] = ((h - l) <= (h - l).rolling(7).min()).astype(float)",
@@ -417,6 +389,34 @@
    "getiri_fark": 0.025,
    "ornek": 8,
    "durum": "az örnek"
+  }
+ },
+ {
+  "id": "mfi_dusuk_cmf_pozitif",
+  "aciklama": "MFI 30 altı (para çıkışı aşırı) ama CMF pozitif (alıcı geri geldi)",
+  "kod": "ek(\"mfi_dusuk_cmf_pozitif\", \"MFI 30 altı (para çıkışı aşırı) ama CMF pozitif (alıcı geri geldi)\", lambda d: (d.mfi < 30) & (d.cmf > 0))",
+  "tarih": "18.12",
+  "ilk_olcum": {
+   "oran": 0.1984,
+   "stop": 0.4726,
+   "fark": -0.0326,
+   "getiri_fark": -0.403,
+   "ornek": 4934,
+   "durum": "elendi"
+  }
+ },
+ {
+  "id": "stoch_dondu_ema50_ustu",
+  "aciklama": "Fiyat EMA50 üstünde iken stokastik 25 altından yukarı döndü (trend içi geri çekilme)",
+  "kod": "ek(\"stoch_dondu_ema50_ustu\", \"Fiyat EMA50 üstünde iken stokastik 25 altından yukarı döndü (trend içi geri çekilme)\", lambda d: (d.stoch < 25) & (d.stoch_d > 0) & (d.ema50 < 0))",
+  "tarih": "18.12",
+  "ilk_olcum": {
+   "oran": 0.2665,
+   "stop": 0.4013,
+   "fark": 0.0355,
+   "getiri_fark": 0.152,
+   "ornek": 8827,
+   "durum": "test"
   }
  }
 ]
