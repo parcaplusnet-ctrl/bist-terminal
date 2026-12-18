@@ -227,6 +227,11 @@
      "zaman": "17.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -1440,6 +1445,11 @@
      "zaman": "14.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 18
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -2671,6 +2681,11 @@
      "zaman": "14.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 18
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -2744,6 +2759,11 @@
      "zaman": "24.11 18:21",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 6
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -3055,6 +3075,11 @@
      "zaman": "17.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -4588,6 +4613,11 @@
      "zaman": "25.11 18:20",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 7
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -5133,6 +5163,11 @@
      "zaman": "11.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 17
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -5154,6 +5189,11 @@
      "zaman": "11.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 17
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -5200,6 +5240,11 @@
      "zaman": "16.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 20
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -5920,6 +5965,11 @@
      "zaman": "02.12 18:21",
      "durum": "Onay bekliyor",
      "gun_sayisi": 11
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -5946,6 +5996,11 @@
      "zaman": "16.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 20
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -6599,6 +6654,11 @@
      "zaman": "17.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -6689,6 +6749,11 @@
      "zaman": "17.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -7628,6 +7693,11 @@
      "zaman": "17.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -8178,6 +8248,11 @@
      "zaman": "16.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 20
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -8227,6 +8302,11 @@
      "zaman": "08.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 15
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -8328,6 +8408,11 @@
      "zaman": "08.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 15
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -8482,6 +8567,11 @@
      "zaman": "08.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 15
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -8679,6 +8769,11 @@
      "zaman": "16.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 20
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -9041,6 +9136,11 @@
      "zaman": "17.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -9181,6 +9281,11 @@
      "zaman": "11.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 17
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -9502,6 +9607,11 @@
      "zaman": "14.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 18
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -9540,6 +9650,11 @@
      "zaman": "17.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -9556,6 +9671,11 @@
      "zaman": "17.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -9704,6 +9824,11 @@
      "zaman": "16.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 20
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -9792,6 +9917,11 @@
      "zaman": "17.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -9891,6 +10021,11 @@
      "zaman": "17.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 22
     }
    ]
   },
@@ -9904,10 +10039,32 @@
      "gun_sayisi": 21
     }
    ]
+  },
+  "RSI 1S=≥82|gün=+%4,7/+%9,5": {
+   "aciklama": "RSI 1S=≥82 ve gün=+%4,7/+%9,5",
+   "ilk_gorulme": "18.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "18.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 22
+    }
+   ]
+  },
+  "RSI 1S=≥82|modül Dip=+": {
+   "aciklama": "RSI 1S=≥82 ve modül Dip=+",
+   "ilk_gorulme": "18.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "18.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 22
+    }
+   ]
   }
  },
- "guncelleme": "18.12 17:18",
- "gun_sayisi": 21,
+ "guncelleme": "18.12 18:18",
+ "gun_sayisi": 22,
  "nedenler": {
   "INTEK": {
    "tarih": "2026-12-16",
@@ -15335,6 +15492,156 @@
    {
     "ts": 1766462418,
     "baslik": "Sanifoam, yeni nesil araç izolasyon malzemelerinin geliştirme çalışmalarını tamamladı"
+   }
+  ],
+  "2026-12-18|GRTHO": [
+   {
+    "ts": 1794801699,
+    "baslik": "SPK tarafından getirilen işlem yasakları - 3"
+   },
+   {
+    "ts": 1794801699,
+    "baslik": "SPK tarafından verilen geçici lisans iptal kararları - 3"
+   },
+   {
+    "ts": 1794801699,
+    "baslik": "SPK tarafından yapılan suç duyuruları - 3"
+   },
+   {
+    "ts": 1793990912,
+    "baslik": "GRTHO Graınturk Holding konsolide bilanço 2026 9 aylık net zararı 390,799,268 TL (Önceki: 1,167,798,664 TL net kar)"
+   },
+   {
+    "ts": 1787889793,
+    "baslik": "Graintürk Holding:Efkaftepe RES projesi ÇED sürecinin olumlu sonuçlandı"
+   },
+   {
+    "ts": 1786982687,
+    "baslik": "GRTHO Graınturk Holding konsolide bilanço 2026 6 aylık net karı 424,218,308 TL (Önceki: 563,517,749 TL net kar)"
+   },
+   {
+    "ts": 1785410769,
+    "baslik": "Graınturk Holding/Işık: Mevcut gayrimenkullerimize de bir parça bizim stratejik yol haritamızda finans kaynağı olarak bakıyoruz - Bloomberg "
+   },
+   {
+    "ts": 1785410743,
+    "baslik": "Graınturk Holding/Işık: Orta ve uzun vadede, yenilenebilir enerji tarafında bin megawatt'a kadar çıkmayı planlamış olduğumuz bir yatırım öng"
+   },
+   {
+    "ts": 1785410703,
+    "baslik": "Graınturk Holding/Işık: Yenilenebilir enerji bizim açımızdan çok stratejik bir alan ve stratejik alan olarak kalmaya devam edecek- Bloomberg"
+   },
+   {
+    "ts": 1781783651,
+    "baslik": "Bulls Yatırım GRTHO için 359.5 TL hedef fiyat belirledi ve Endeks Üstü Getiri tavsiyesini korudu. (Önceki hedef fiyat: 178 TL)"
+   },
+   {
+    "ts": 1781783416,
+    "baslik": "Şirket Raporu-GRTHO (Bulls Yatırım)"
+   },
+   {
+    "ts": 1781582375,
+    "baslik": "Borsa İstanbul, endekslerde kullanılan fiili dolaşımdaki pay oranı değişikliklerini açıkladı"
+   }
+  ],
+  "2026-12-18|DMRGD": [
+   {
+    "ts": 1796875160,
+    "baslik": "VBTS kapsamında AKFIS.E, AKENR.E ve DMRGD.E payları seans başından Ocak seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyec"
+   },
+   {
+    "ts": 1794249187,
+    "baslik": "• DMRGD Dmr Unlu Mamuller Üretim Gıda Toptan Perakende İhracat konsolide bilanço 2026 9 aylık net karı 112,182,139 TL (Önceki: 54,032,859 TL"
+   },
+   {
+    "ts": 1790567972,
+    "baslik": "VBTS kapsamında DMRGD.E payları seans başından 27 Ekim seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1786979813,
+    "baslik": "DMRGD Dmr Unlu Mamuller Üretim Gıda Toptan Perakende İhracat konsolide bilanço 2026 6 aylık net karı 86,706,008 TL (Önceki: 17,722,942 TL ne"
+   },
+   {
+    "ts": 1785757049,
+    "baslik": "HSBC, FTSE All-World endeksine Türkiye’den yedi yeni hissenin girmesini bekliyor"
+   },
+   {
+    "ts": 1782273613,
+    "baslik": "Bulls Portföy, portföyündeki DMR Unlu Mamuller hisselerininin tamamını sattı"
+   },
+   {
+    "ts": 1778644729,
+    "baslik": "DMR Unlu Mamuller, Tunam Unlu Mamüller'in tüm aktif ve pasifleriyle birlikte bir bütün halinde devralınması suretiyle iki şirketin birleşmes"
+   },
+   {
+    "ts": 1778515507,
+    "baslik": "DMRGD DMR Unlu Mamuller Üretim Gıda Toptan Perakende İhracat konsolide bilanço 2026 3 aylık net karı 80,169,598 TL (Önceki: 75,694,074 TL ne"
+   },
+   {
+    "ts": 1778212782,
+    "baslik": "VBTS kapsamında DAGI.E ve DMRGD.E payları seans başından 5 Haziran seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1773242547,
+    "baslik": "DMRGD Dmr Unlu Mamuller Üretim Gıda Toptan Perakende İhracat konsolide bilanço 2025 Yıllık net karı 106,578,158 TL (Önceki: 182,863,528 TL n"
+   },
+   {
+    "ts": 1771214371,
+    "baslik": "DMR Unlu Mamuller, Tunam Unlu Mamüller ile devralmak suretiyle birleşmesine yönelik olarak bağlayıcı olmayan görüşmelere başlanmasına karar "
+   },
+   {
+    "ts": 1769504996,
+    "baslik": "KAP: DMRGD  [ ] DMR UNLU MAMULLER ÜRETİM GIDA TOPTAN PERAKENDE İHRACAT A.Ş.  Kayıtlı Sermaye Tavanı İşlemlerine İlişkin Bildirim"
+   }
+  ],
+  "2026-12-18|BMSTL": [
+   {
+    "ts": 1796819636,
+    "baslik": "BMS Birleşik Metal, yurt dışındaki müşterilerinden yeni sipariş aldı, ürünlerin üretim ve sevkiyatının 2027 yılı Ocak ayında gerçekleştirilm"
+   },
+   {
+    "ts": 1793591971,
+    "baslik": "BMS Birleşik Metal, eylülde 4.212 ton üretim, 4.561 ton satış gerçekleştirdi"
+   },
+   {
+    "ts": 1793373610,
+    "baslik": "BMSTL Bms Birleşik Metal Sanayi ve Tic. konsolide bilanço 2026 9 aylık net karı 3,399,040 TL (Önceki: 27,123,617 TL net zarar)"
+   },
+   {
+    "ts": 1793016398,
+    "baslik": "BMS Birleşik Metal, Kuzey Amerika'da bulunan bir müşterisinden 1.725.196 ABD doları tutarında yeni sipariş aldı"
+   },
+   {
+    "ts": 1785252300,
+    "baslik": "BMSTL Bms Birleşik Metal Sanayi ve Tic. konsolide bilanço 2026 6 aylık net zararı 11,353,073 TL (Önceki: 39,733,087 TL net zarar)"
+   },
+   {
+    "ts": 1784523558,
+    "baslik": "Haziran Ayında Dahilde İşleme İzin Belgesi Alan BİST Firmaları"
+   },
+   {
+    "ts": 1781755213,
+    "baslik": "SPK, 2 şirketin sermaye artırımını onayladı"
+   },
+   {
+    "ts": 1778255435,
+    "baslik": "BMSTL Bms Birleşik Metal Sanayi ve Tic. konsolide bilanço 2026 3 aylık net zararı 32,821,003 TL (Önceki: 55,011,746 TL net zarar)"
+   },
+   {
+    "ts": 1773156859,
+    "baslik": "BMSTL BMS Birleşik Metal Sanayi ve Tic. konsolide bilanço 2025 Yıllık net zararı 70,252,172 TL (Önceki: 11,145,016 TL net zarar)"
+   },
+   {
+    "ts": 1771819168,
+    "baslik": "FTSE Global EIS değişiklikleri açıklandı"
+   },
+   {
+    "ts": 1767607473,
+    "baslik": "KAP:   [BMSTL ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
+   },
+   {
+    "ts": 1766548699,
+    "baslik": "BMS Birleşik Metal, pay geri alım programı kapsamında geri alınan 1.498.973 TL nominal değerdeki paylarının tamamının Borsa İstanbul'da satı"
    }
   ]
  },
