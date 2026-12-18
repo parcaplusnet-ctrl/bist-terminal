@@ -216,6 +216,8 @@ def kutuphane():
     ek("adx_dusuk_rsi_toparlama", "Trend zayıf (ADX 20 altı), RSI 50 altından yukarı dönüyor", lambda d: (d.adx < 20) & (d.rsi < 50) & (d.rsi_d > 3))
     ek("hacimsiz_ust_kapanis_ema20", "Gün aralığının üst %20'sinde kapanış, hacim zayıf (0,8x altı), fiyat EMA20 üstünde", lambda d: (d.clpos > 0.8) & (d.rv < 0.8) & (d.fiyat > d.ema20))
     ek("ema20_altinda_uzak_rsi_donus", "Fiyat EMA20'nin %8 altında ve RSI yukarı dönüyor", lambda d: (d.fiyat < d.ema20 * 0.92) & (d.rsi_d > 0))
+    ek("mfi_dusuk_cmf_pozitif", "MFI 30 altı (para çıkışı aşırı) ama CMF pozitif (alıcı geri geldi)", lambda d: (d.mfi < 30) & (d.cmf > 0))
+    ek("stoch_dondu_ema50_ustu", "Fiyat EMA50 üstünde iken stokastik 25 altından yukarı döndü (trend içi geri çekilme)", lambda d: (d.stoch < 25) & (d.stoch_d > 0) & (d.ema50 < 0))
     return B
 
 # ------------------------------------------------------------------ ana akış
