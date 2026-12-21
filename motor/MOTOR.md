@@ -307,3 +307,24 @@ Kullanıcı kararı (09.12): "En iyi şekilde öğren; çok işlem açmak bize �
 İki çalıştırma arasındaki fark ölçümün gürültüsünü gösterir (saatlik veri yeniden çekilince küçük farklar tek hisselik seçimi değiştiriyor). Sağlam olan: modelin üst sıraları tabandan iyi (fark t 4,6-4,8, iki çalıştırmada da). Sağlam olmayan: tek hisselik kuralın mutlak getirisi (işlem başına +%0,2 ile +%0,5 arası; istatistik olarak kesin değil). "Az işlem" kuralı işlem başına en az "çok işlem" kadar iyi ve kullanıcı tercihi olduğu için seçildi; üstünlüğü kanıtlanmış değildir.
 
 **Bilinen sınırlar:** (a) Son 60 günde (düşen piyasa) hiçbir kural artıda değil; model "diğerlerinden iyi olanı" bulur, mutlak kâr garantisi vermez. (b) İşlemlerin yaklaşık %38'i stop olur; bu kuralın doğasıdır, sıfır zarar mümkün değildir. (c) Kanıt zayıf-ortadır (t 1,0-2,1); öğrenme aşaması kuralı (30 sonuç, net > 0) koruyucu olarak durur. (d) Benzetimde haber süzgeci yok.
+
+## 21.12 karar denetimi (2 hafta): piyasa süzgeci eklendi, çıkış kuralı ve özellikler değişmedi
+
+**Canlı sonuç (ölçü 3 model, 07.12-21.12):** 23 sonuç; hedef %22, stop %52, komisyon sonrası ortalama net -%1,20. 10.12 sonrası (1. sıra, günde 2, sığ tahta yok) 10 sonuç: 3 hedef, 6 stop, 1 süre doldu. Öğrenme aşaması 23/30; koşul sağlanmıyor (net < 0, stop > %50).
+
+**Günlük eğitimlerin ileri testi (09.12-21.12, 9 eğitim):** ilk 3 net +%0,07 ile +%0,32 arası, tabandan fark t 2,0-4,9; seçim kuralı benzetimi işlem başına +%0,04 ile +%0,44, t -0,7 ile 1,2. Model tabandan iyi, mutlak kazanç kanıtlı değil.
+
+**(1) Çıkış kuralı: değişmedi.** "3 gün, stop %4, hedef %8" kuralı ilk 3 net getiride canlı kuralı her eğitimde +0,1 ile +0,26 puan geçiyor, ama hiçbir eğitimde ev_t >= 2 değil ve fark +0,3 şartını tutmuyor (şart: arka arkaya 10 eğitim).
+
+**(2) r120 / r250 özellikleri: eklenmedi.** Sızıntısız ileri testte (215 gün) ilk 3 net +%0,33 → +%0,26 (fark -0,07, t -1,2); 1. sıra +%0,65 → +%0,51.
+
+**(3) Piyasa süzgeci: eklendi.** Kural önceden tanımlı (rejim.json düşüş tanımı), tarama anında bilinen veriyle: tüm hisselerin ortalama günlük değişimi <= -%0,5 ya da yükselen oranı < %35 ise o taramada seçim yapılmaz. İleri test (215 gün, 1. sıra, günde en çok 2):
+
+| | İşlem | İşlem başına net | Hedef / stop | Günlük toplam (t) | Çeyrekler | Son 60 gün |
+|---|---|---|---|---|---|---|
+| Süzgeçsiz | 331 | +%0,45 | %34 / %37 | +0,69 (1,4) | | -0,42 |
+| Süzgeçli | 241 | +%0,78 | %35 / %32 | +0,87 (2,7) | +0,83 / +1,16 / +0,31 / +1,10 | +0,93 |
+
+Düşüş anlarında 1. sıranın net getirisi +%0,01 (308 an), diğer anlarda +%1,06 (544 an). Eşik değişikliklerine duyarlı değil (ortalama -%0,3 / -%0,7, genişlik %30 / %40: işlem başına +%0,78 ile +%0,81). Sınır: iki kuralın günlük farkının t değeri 1,0-1,8 (2'nin altında); süzgeç yalnızca işlem atlar, bu yüzden düşük riskli bulundu ve kullanıcının "az işlem" tercihine uygun. Düşüş anlarında da model tabandan iyi (fark t 2,9) ama mutlak getiri sıfır.
+
+Uygulama: `rules.json secim.piyasa_suzgec = {ort_min: -0.005, genislik_min: 0.35}`; `radar.py _model_secim` seçim saatinde "PİYASA SÜZGECİ: geçti / DÜŞÜŞ ANI → bu taramada seçim yok" satırı basar ve `veri.json piyasa_suzgec` yazar. Süzgeç "DÜŞÜŞ ANI" dediğinde 0 seçim normaldir; hata değildir.

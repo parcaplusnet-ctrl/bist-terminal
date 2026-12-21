@@ -716,7 +716,15 @@ def _model_secim(a, B, V, KK, MJ, K, BAN, ACIK0, SECA, tarih, ban_elenen):
         s["stop"] = round(s["fiyat"] * (1 - STOP_TAVAN), 4); s["stop_yuzde"] = -STOP_TAVAN; s["stop_neden"] = "model kuralı (sabit, saatlik kapanış)"; s["hedef"] = round(s["fiyat"] * 1.05, 4)
         gecen.append(s)
     secim_saati = simdi().hour in SECA["saat"]
-    sec = gecen[:kalan] if secim_saati else []
+    # 21.12 piyasa süzgeci (MOTOR.md "21.12 karar denetimi"): tarama anında piyasa düşüyorsa (tüm hisselerin ortalama günlük değişimi <= ort_min ya da yükselen oranı < genislik_min)
+    # o taramada seçim yapılmaz. İleri testte düşüş anlarında 1. sıranın net getirisi +%0,01 (308 an), diğer anlarda +%1,06 (544 an).
+    ps = SECA.get("piyasa_suzgec") or {}; chs = [float(x["ch"]) for x in B.get("tum", []) if isinstance(x.get("ch"), (int, float))]
+    ort = (sum(chs) / len(chs) / 100) if chs else None; gen_ = (B.get("ozet") or {}).get("yukselen")
+    dusus = bool(ps) and ort is not None and (ort <= float(ps.get("ort_min", -.005)) or (gen_ is not None and gen_ < float(ps.get("genislik_min", .35))))
+    V["piyasa_suzgec"] = {"tarama": tarih, "ort": round(ort * 100, 2) if ort is not None else None, "genislik": gen_, "dusus": dusus, "aktif": bool(ps)}
+    if ps and secim_saati:
+        print(f"PİYASA SÜZGECİ: {'DÜŞÜŞ ANI → bu taramada seçim yok' if dusus else 'geçti'} (tüm hisselerin ortalama değişimi %{V['piyasa_suzgec']['ort']}, yükselen oranı %{round((gen_ or 0) * 100)}; sınır: ortalama > %{float(ps.get('ort_min', -.005)) * 100:g} ve yükselen oranı >= %{float(ps.get('genislik_min', .35)) * 100:g})")
+    sec = gecen[:kalan] if (secim_saati and not dusus) else []
     if gecen and not secim_saati: V["model_listesi"] = {"tarama": tarih, "kodlar": [{"kod": s["kod"], "model": s["model"], "sira": s["sira"]} for s in gecen], "not": f"Seçim yalnızca {SECA['saat']} saatlerinde yapılır; bu liste bilgi içindir."}
     return sec, gecen, ret, karar_gerek, kesim, sirali, gn, q, bugun_n, secim_saati
 
