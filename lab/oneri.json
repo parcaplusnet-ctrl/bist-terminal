@@ -1,33 +1,5 @@
 [
  {
-  "id": "nr7_hacimli_cikis",
-  "aciklama": "Dün 7 günün en dar mumuydu (NR7), bugün hacim 1,3 katı ve +%2 yükseliş",
-  "kod": "ek(\"nr7_hacimli_cikis\", \"Dün 7 günün en dar mumuydu (NR7), bugün hacim 1,3 katı ve +%2 yükseliş\", lambda d: (d.nr7.shift(1) > 0) & (d.rv >= 1.3) & (d.ret1 >= 0.02))  # gostergeler: f[\"nr7\"] = ((h - l) <= (h - l).rolling(7).min()).astype(float)",
-  "tarih": "02.12",
-  "ilk_olcum": {
-   "oran": 0.2812,
-   "stop": 0.4394,
-   "fark": 0.0491,
-   "getiri_fark": 0.104,
-   "ornek": 7737,
-   "durum": "test"
-  }
- },
- {
-  "id": "fiyat_dusuk_rsi_yuksek",
-  "aciklama": "10 günde -%5 düştü ama RSI 10 gün öncesinden yüksek ve 45 altı (pozitif uyumsuzluk)",
-  "kod": "ek(\"fiyat_dusuk_rsi_yuksek\", \"10 günde -%5 düştü ama RSI 10 gün öncesinden yüksek ve 45 altı (pozitif uyumsuzluk)\", lambda d: (d.ret10 <= -0.05) & (d.rsi > d.rsi.shift(10)) & (d.rsi < 45))",
-  "tarih": "02.12",
-  "ilk_olcum": {
-   "oran": 0.27,
-   "stop": 0.4481,
-   "fark": 0.0379,
-   "getiri_fark": 0.022,
-   "ornek": 11750,
-   "durum": "test"
-  }
- },
- {
   "id": "satis_kurumasi",
   "aciklama": "Gün -%3 ile 0 arası düştü ama hacim ortalamanın %70'inin altında (satış kuruması)",
   "kod": "ek(\"satis_kurumasi\", \"Gün -%3 ile 0 arası düştü ama hacim ortalamanın %70'inin altında (satış kuruması)\", lambda d: (d.ret1 >= -0.03) & (d.ret1 < 0) & (d.rv < 0.7))",
@@ -416,6 +388,34 @@
    "fark": 0.0355,
    "getiri_fark": 0.152,
    "ornek": 8827,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "sikisma_hacim_atilimi",
+  "aciklama": "Bollinger bantları 120 mumun en darına yakınken hacim 1,5 katı ve üstü, gün aralığının üst %30'unda yeşil kapanış (sıkışmadan hacimli çıkış)",
+  "kod": "ek(\"sikisma_hacim_atilimi\", \"...\", lambda d: (d.bbw_min120 > 0) & (d.rv >= 1.5) & (d.clpos >= 0.7) & (d.govde > 0))",
+  "tarih": "21.12",
+  "ilk_olcum": {
+   "oran": 0.2493,
+   "stop": 0.3732,
+   "fark": 0.0185,
+   "getiri_fark": 0.151,
+   "ornek": 686,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "derin_dip_hacimli_donus",
+  "aciklama": "Yıllık tepenin %40+ altında, RSI 40 altı, hacim 1,5 katı ve üstü, yeşil kapanış (dipte hacimli dönüş)",
+  "kod": "ek(\"derin_dip_hacimli_donus\", \"...\", lambda d: (d.dist250 < -0.4) & (d.rsi < 40) & (d.rv >= 1.5) & (d.govde > 0))",
+  "tarih": "21.12",
+  "ilk_olcum": {
+   "oran": 0.2804,
+   "stop": 0.4871,
+   "fark": 0.0496,
+   "getiri_fark": -0.035,
+   "ornek": 2589,
    "durum": "test"
   }
  }

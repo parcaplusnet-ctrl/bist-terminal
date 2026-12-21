@@ -136,5 +136,11 @@
   "tarih": "18.12",
   "bulgu": "Özellik laboratuvarı: tur 48, 863 özellik ölçüldü, 15 kullanılıyor (hepsi kombinasyon), 756 testte, 37 elendi, 55 az örnek. En iyi yeni kombinasyon: satis_kurudu_dondu+genis_alim (+%5 oranı %34,5, getiri farkı +0,53, ileri test +0,44).",
   "degisiklik": "Yeni özellikler: mfi_dusuk_cmf_pozitif (ilk ölçüm: elendi, fark -3,3) ve stoch_dondu_ema50_ustu (ilk ölçüm: test, fark +3,6, ileri test -11,1). Kalıcı olması için onay bekliyor."
+ },
+ {
+  "no": 24,
+  "tarih": "21.12",
+  "bulgu": "Özellik laboratuvarı: tur 50, 880 özellik ölçüldü (1866 grafik), 16 kullanılıyor, 767 test, 36 elendi, 61 az örnek. Durum değişimi: e1_yukari elendi -> test. Yeni kullanılıyor: derin_dip_hacimli_donus+genis_alim (oran %36,1, stop %43,7, getiri farkı +0,518).",
+  "degisiklik": "Yeni özellikler: sikisma_hacim_atilimi (oran %24,9, fark +1,9 puan, test) ve derin_dip_hacimli_donus (oran %28,0, fark +5,0 puan, test); ilk ölçümleri alındı, onay bekliyor."
  }
 ]
