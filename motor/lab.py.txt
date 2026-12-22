@@ -220,6 +220,9 @@ def kutuphane():
     ek("stoch_dondu_ema50_ustu", "Fiyat EMA50 üstünde iken stokastik 25 altından yukarı döndü (trend içi geri çekilme)", lambda d: (d.stoch < 25) & (d.stoch_d > 0) & (d.ema50 < 0))
     ek("sikisma_hacim_atilimi", "Bollinger bantları 120 mumun en darına yakınken hacim 1,5 katı ve üstü, gün aralığının üst %30'unda yeşil kapanış (sıkışmadan hacimli çıkış)", lambda d: (d.bbw_min120 > 0) & (d.rv >= 1.5) & (d.clpos >= 0.7) & (d.govde > 0))
     ek("derin_dip_hacimli_donus", "Yıllık tepenin %40+ altında, RSI 40 altı, hacim 1,5 katı ve üstü, yeşil kapanış (dipte hacimli dönüş)", lambda d: (d.dist250 < -0.4) & (d.rsi < 40) & (d.rv >= 1.5) & (d.govde > 0))
+    ek("sert_dusus_hacimli_yesil", "Son 5 günde -%8 ve fazla düşmüş, bugün hacim 1,3 katı ve üstü yeşil kapanış (sert düşüş sonrası hacimli tepki)", lambda d: (d.ret5 <= -0.08) & (d.rv >= 1.3) & (d.govde > 0))
+    ek("trend_geri_cekilme_rsi_orta", "EMA dizilimi yukarı, ADX 25 üstü, RSI 40-55 arası ve yukarı dönüyor (güçlü trendde geri çekilme)", lambda d: (d.ema20 < 0.03) & (d.ema50 < 0) & (d.ema50 > d.ema200) & (d.adx > 25) & (d.rsi >= 40) & (d.rsi < 55) & (d.rsi_d > 0))
+    ek("alt_bant_guclu_kapanis", "Alt Bollinger bandına yakın (%B 0,1 altı bir önceki mumda) ve bugün aralığın üst %30'unda yeşil kapanış", lambda d: (d.pctb.shift(1) < 0.1) & (d.clpos >= 0.7) & (d.govde > 0))
     return B
 
 # ------------------------------------------------------------------ ana akış

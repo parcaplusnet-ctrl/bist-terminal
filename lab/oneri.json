@@ -1,47 +1,5 @@
 [
  {
-  "id": "satis_kurumasi",
-  "aciklama": "Gün -%3 ile 0 arası düştü ama hacim ortalamanın %70'inin altında (satış kuruması)",
-  "kod": "ek(\"satis_kurumasi\", \"Gün -%3 ile 0 arası düştü ama hacim ortalamanın %70'inin altında (satış kuruması)\", lambda d: (d.ret1 >= -0.03) & (d.ret1 < 0) & (d.rv < 0.7))",
-  "tarih": "03.12",
-  "ilk_olcum": {
-   "oran": 0.2032,
-   "stop": 0.3713,
-   "fark": -0.0287,
-   "getiri_fark": -0.08,
-   "ornek": 114650,
-   "durum": "test"
-  }
- },
- {
-  "id": "dipte_hacimli_donus",
-  "aciklama": "Son 20 günde -%10 ve fazla düşmüş hisse, gün yükseğine yakın kapandı ve hacim 1,5 kat üstü",
-  "kod": "ek(\"dipte_hacimli_donus\", \"Son 20 günde -%10 ve fazla düşmüş hisse, gün yükseğine yakın kapandı ve hacim 1,5 kat üstü\", lambda d: (d.ret20 <= -0.10) & (d.clpos >= 0.8) & (d.rv >= 1.5))",
-  "tarih": "03.12",
-  "ilk_olcum": {
-   "oran": 0.3011,
-   "stop": 0.4932,
-   "fark": 0.0692,
-   "getiri_fark": 0.044,
-   "ornek": 1478,
-   "durum": "test"
-  }
- },
- {
-  "id": "hacimli_cekic_dipte",
-  "aciklama": "Son 20 günün dibine %5 içinde, hacim 1,5 kat ve üstü, uzun alt fitilli kapanış (dipte hacimli çekiç)",
-  "kod": "ek(\"hacimli_cekic_dipte\", \"Son 20 günün dibine %5 içinde, hacim 1,5 kat ve üstü, uzun alt fitilli kapanış (dipte hacimli çekiç)\", lambda d: (d.alt_fitil >= 0.5) & (d.dist_dip20 <= 0.05) & (d.rv >= 1.5))",
-  "tarih": "04.12",
-  "ilk_olcum": {
-   "oran": 0.2025,
-   "stop": 0.3118,
-   "fark": -0.0292,
-   "getiri_fark": 0.098,
-   "ornek": 1116,
-   "durum": "test"
-  }
- },
- {
   "id": "genis_satis_alt_fitil",
   "aciklama": "Hisselerin %35'ten azının yükseldiği günde uzun alt fitilli kapanış (satış günü alıcı tepkisi)",
   "kod": "ek(\"genis_satis_alt_fitil\", \"Hisselerin %35'ten azının yükseldiği günde uzun alt fitilli kapanış (satış günü alıcı tepkisi)\", lambda d: (d.genislik < 0.35) & (d.alt_fitil >= 0.5), kaynak=\"P\")",
@@ -416,6 +374,48 @@
    "fark": 0.0496,
    "getiri_fark": -0.035,
    "ornek": 2589,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "sert_dusus_hacimli_yesil",
+  "aciklama": "Son 5 günde -%8 ve fazla düşmüş, bugün hacim 1,3 katı ve üstü yeşil kapanış (sert düşüş sonrası hacimli tepki)",
+  "kod": "ek(\"sert_dusus_hacimli_yesil\", ..., lambda d: (d.ret5 <= -0.08) & (d.rv >= 1.3) & (d.govde > 0))",
+  "tarih": "22.12",
+  "ilk_olcum": {
+   "oran": 0.2716,
+   "stop": 0.5563,
+   "fark": 0.0408,
+   "getiri_fark": -0.287,
+   "ornek": 2853,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "trend_geri_cekilme_rsi_orta",
+  "aciklama": "EMA dizilimi yukarı, ADX 25 üstü, RSI 40-55 arası ve yukarı dönüyor (güçlü trendde geri çekilme)",
+  "kod": "ek(\"trend_geri_cekilme_rsi_orta\", ..., lambda d: (d.ema20 < 0.03) & (d.ema50 < 0) & (d.ema50 > d.ema200) & (d.adx > 25) & (d.rsi >= 40) & (d.rsi < 55) & (d.rsi_d > 0))",
+  "tarih": "22.12",
+  "ilk_olcum": {
+   "oran": 0.2659,
+   "stop": 0.3965,
+   "fark": 0.0351,
+   "getiri_fark": 0.164,
+   "ornek": 12118,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "alt_bant_guclu_kapanis",
+  "aciklama": "Alt Bollinger bandına yakın (%B 0,1 altı bir önceki mumda) ve bugün aralığın üst %30'unda yeşil kapanış",
+  "kod": "ek(\"alt_bant_guclu_kapanis\", ..., lambda d: (d.pctb.shift(1) < 0.1) & (d.clpos >= 0.7) & (d.govde > 0))",
+  "tarih": "22.12",
+  "ilk_olcum": {
+   "oran": 0.2188,
+   "stop": 0.4129,
+   "fark": -0.012,
+   "getiri_fark": -0.121,
+   "ornek": 14832,
    "durum": "test"
   }
  }
