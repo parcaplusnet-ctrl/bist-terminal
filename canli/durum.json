@@ -1,30 +1,17 @@
 {
  "durum": "bitti",
- "tarama": "22.12 15:19",
+ "tarama": "22.12 16:17",
  "oturum": "Bulut tarama",
  "toplam": 625,
  "islenen": 625,
  "adim": "1S - 4S - Günlük · paket 12/12",
  "sayac": {
   "puanlanan": 624,
-  "uygun": 3,
-  "elenen": 621,
+  "uygun": 0,
+  "elenen": 624,
   "kap": 0
  },
- "en_iyi": [
-  {
-   "kod": "BRLSM",
-   "puan": 7.75
-  },
-  {
-   "kod": "GLRMK",
-   "puan": 7.75
-  },
-  {
-   "kod": "DMRGD",
-   "puan": 7.75
-  }
- ],
+ "en_iyi": [],
  "son": [
   {
    "kod": "VEYAS",
@@ -205,5 +192,5 @@
  "hedefe_ulasan": [],
  "stop_olan": [],
  "suresi_dolan": [],
- "at": "2026-12-22T12:20:27Z"
+ "at": "2026-12-22T13:18:24Z"
 }
