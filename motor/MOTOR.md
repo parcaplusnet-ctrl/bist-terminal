@@ -328,3 +328,12 @@ Kullanıcı kararı (09.12): "En iyi şekilde öğren; çok işlem açmak bize �
 Düşüş anlarında 1. sıranın net getirisi +%0,01 (308 an), diğer anlarda +%1,06 (544 an). Eşik değişikliklerine duyarlı değil (ortalama -%0,3 / -%0,7, genişlik %30 / %40: işlem başına +%0,78 ile +%0,81). Sınır: iki kuralın günlük farkının t değeri 1,0-1,8 (2'nin altında); süzgeç yalnızca işlem atlar, bu yüzden düşük riskli bulundu ve kullanıcının "az işlem" tercihine uygun. Düşüş anlarında da model tabandan iyi (fark t 2,9) ama mutlak getiri sıfır.
 
 Uygulama: `rules.json secim.piyasa_suzgec = {ort_min: -0.005, genislik_min: 0.35}`; `radar.py _model_secim` seçim saatinde "PİYASA SÜZGECİ: geçti / DÜŞÜŞ ANI → bu taramada seçim yok" satırı basar ve `veri.json piyasa_suzgec` yazar. Süzgeç "DÜŞÜŞ ANI" dediğinde 0 seçim normaldir; hata değildir.
+
+## 23.12 Sayfa yeniden tasarımı (kullanıcı isteği: "ultra premium, anlaşılır, kullanıcı dostu")
+
+Yalnızca `index.html` değişti; veri, motor ve zamanlanmış görevler aynıdır. JS'in kullandığı sınıf adları ve id'ler korunmuştur.
+- **Üç görünüm** (`.vnav`, `gorunum("ozet"|"secim"|"lab")`, son seçim `localStorage.gorunum`): Özet (durum paneli + sanal kasa), Seçimler (özet şeridi + BIST/ABD/Kripto), Öğrenme (laboratuvar). Telefonda gezinme çubuğu ekranın altındadır. Gizli görünümdeki tablolar görünüm açılınca `resize` olayıyla yeniden ölçülür.
+- **Durum paneli** (`#hero`, `ozetCiz()`; `render()` içinden çağrılır): `ogrenme_asamasi` (sonuç sayacı ve üç koşul), `piyasa_suzgec` (ortalama değişim, yükselen oranı; eşikler -%0,5 ve %35 metinde sabit yazılıdır, `rules.json secim.piyasa_suzgec` değişirse metin de güncellenmeli), `kalite_kapisi.en_iyi` ilk 5. Eski sarı "öğrenme aşaması" şeridi (`#ogrB`) gizlendi, bilgi panele taşındı; sağlık uyarısı şeridi (`#sagB`) yerindedir.
+- **Görsel sistem**: gece mürekkebi zemin, pirinç rengi ince çizgiler ve vurgu (`--acc`), alım için mavi (`--info`), başlıklarda Fraunces, arayüz ve rakamlarda Hanken Grotesk (eş genişlikli rakam). Paylaşım görselleri (tuval) eski yazı tipleriyle çizilmeye devam eder.
+- Öğrenme görünümünde günlük ve model canlı sınaması en üste alındı; bölümlere atlama bağlantıları eklendi. Öğrenme günlüğünde numarası olmayan satırlar "#undefined" yerine tarihini gösterir.
+- Tanıtım turu görünümler arasında kendisi geçer; iki yeni adım (üç görünüm, durum paneli).
