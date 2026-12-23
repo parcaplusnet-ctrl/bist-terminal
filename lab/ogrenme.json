@@ -148,5 +148,11 @@
   "tarih": "22.12",
   "bulgu": "Özellik laboratuvarı: tur 52, 904 özellik ölçüldü (1866 grafik), 17 kullanılıyor, 783 test, 36 elendi, 68 az örnek; bugün hiçbir hisse kullanılıyor özelliklerini taşımadı (lab puanı 0 hisse); taban +%5 oranı %23,1.",
   "degisiklik": "3 yeni özellik önerildi: sert_dusus_hacimli_yesil (fark +4,1; getiri farkı -0,29), trend_geri_cekilme_rsi_orta (fark +3,5; getiri farkı +0,16), alt_bant_guclu_kapanis (fark -1,2; getiri farkı -0,12). Hepsi test durumunda, onay bekliyor."
+ },
+ {
+  "no": 26,
+  "tarih": "23.12",
+  "bulgu": "Özellik laboratuvarı: tur 53, 922 özellik ölçüldü (1866 grafik), 17 kullanılıyor, 795 test, 35 elendi, 75 az örnek. Durum değişikliği: temel puanı 2 ve altı elendi → test. En iyi yeni kombinasyon: Hisselerin %75+ yükseldiği gün + güçlü trendde geri çekilme (+%5 oranı %32, taban %23, 2449 örnek). Bugün 0 hisse kullanılıyor özelliklerini taşıyor.",
+  "degisiklik": "Yeni özellikler: ema200_destek_hacimli_yesil (oran %23,8, stop %36,2, fark +0,7, 5132 örnek, test) ve lider_sektorde_geri_cekilme (oran %26,4, stop %47,1, fark +3,3, getiri farkı -0,066, 9893 örnek, test). İkisi de henüz kullanılıyor eşiğinde değil."
  }
 ]

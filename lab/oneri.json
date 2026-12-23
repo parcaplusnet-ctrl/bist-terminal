@@ -1,33 +1,5 @@
 [
  {
-  "id": "genis_satis_alt_fitil",
-  "aciklama": "Hisselerin %35'ten azının yükseldiği günde uzun alt fitilli kapanış (satış günü alıcı tepkisi)",
-  "kod": "ek(\"genis_satis_alt_fitil\", \"Hisselerin %35'ten azının yükseldiği günde uzun alt fitilli kapanış (satış günü alıcı tepkisi)\", lambda d: (d.genislik < 0.35) & (d.alt_fitil >= 0.5), kaynak=\"P\")",
-  "tarih": "04.12",
-  "ilk_olcum": {
-   "oran": 0.2016,
-   "stop": 0.4594,
-   "fark": -0.0301,
-   "getiri_fark": -0.349,
-   "ornek": 20824,
-   "durum": "elendi"
-  }
- },
- {
-  "id": "uc_gun_dusus_hacimsiz",
-  "aciklama": "Üst üste 3 kırmızı gün, hacim ortalamanın altında, RSI 40 altı (sessiz düşüş yorgunluğu)",
-  "kod": "ek(\"uc_gun_dusus_hacimsiz\", \"Üst üste 3 kırmızı gün, hacim ortalamanın altında, RSI 40 altı (sessiz düşüş yorgunluğu)\", lambda d: (d.ret1 < 0) & (d.ret1.shift(1) < 0) & (d.ret1.shift(2) < 0) & (d.rv < 0.8) & (d.rsi < 40))",
-  "tarih": "07.12",
-  "ilk_olcum": {
-   "oran": 0.2225,
-   "stop": 0.4308,
-   "fark": -0.009,
-   "getiri_fark": -0.157,
-   "ornek": 23305,
-   "durum": "test"
-  }
- },
- {
   "id": "adx_guclu_geri_cekilme",
   "aciklama": "Güçlü trendde (ADX 25+) fiyat EMA20 üstünde iken son 5 günde -%3 ve fazla geri çekilme",
   "kod": "ek(\"adx_guclu_geri_cekilme\", \"Güçlü trendde (ADX 25+) fiyat EMA20 üstünde iken son 5 günde -%3 ve fazla geri çekilme\", lambda d: (d.adx >= 25) & (d.ema20 < 0) & (d.ret5 <= -0.03))",
@@ -416,6 +388,34 @@
    "fark": -0.012,
    "getiri_fark": -0.121,
    "ornek": 14832,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "ema200_destek_hacimli_yesil",
+  "aciklama": "Fiyat EMA200'ün üstünde ama en fazla %3 uzakta (uzun vadeli destek), hacim 1,2 katı ve üstü, yeşil kapanış",
+  "kod": "ek(\"ema200_destek_hacimli_yesil\", ..., lambda d: (d.ema200 < 0) & (d.ema200 > -0.03) & (d.rv >= 1.2) & (d.govde > 0))",
+  "tarih": "23.12",
+  "ilk_olcum": {
+   "oran": 0.2377,
+   "stop": 0.3617,
+   "fark": 0.007,
+   "getiri_fark": 0.129,
+   "ornek": 5132,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "lider_sektorde_geri_cekilme",
+  "aciklama": "Sektörü son 20 günde en güçlü 5 sektörden, hisse son 5 günde -%3 ve fazla gerilemiş, hacim ortalamanın altında, EMA50 üstünde (lider sektörde sağlıklı geri çekilme)",
+  "kod": "ek(\"lider_sektorde_geri_cekilme\", ..., lambda d: (d.sek_sira <= 5) & (d.ret5 <= -0.03) & (d.rv < 1) & (d.ema50 < 0), kaynak=\"S\")",
+  "tarih": "23.12",
+  "ilk_olcum": {
+   "oran": 0.2641,
+   "stop": 0.4707,
+   "fark": 0.0334,
+   "getiri_fark": -0.066,
+   "ornek": 9893,
    "durum": "test"
   }
  }
