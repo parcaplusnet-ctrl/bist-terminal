@@ -355,3 +355,18 @@ Kullanıcı (24.12): "Sürekli sığ tahta aldığın için stop oranımız çok
 | Yalnızca BIST 100 | -0,15 | %28 / %44 | 0,2 | +0,02 |
 
 Karar: eşik 100 mn TL (`egit.py LIKIT_MIN = 1e8`, `model.json likit_min_tl`; terminaldeki SIĞ TAHTA etiketi de 100 mn altını gösterir). Büyük hisseye daraltmak (halka açık değer, BIST 100) stop oranını düşürmüyor, yükseltiyor; bu yüzden uygulanmadı. Halka açık değer verisi 09.12 tarihli tek görüntüdür (geçmişe dönük sınıflama yaklaşık).
+
+### 24.12 (devam) Aşırı oynak tahta süzgeci: ATR/fiyat > %10 aday olmaz
+
+Kullanıcı sığ tahta saydığı hisseleri adlandırdı: LYDHO, OZATD, UFUK, LIDER. Ortak özellikleri ciro değil (84-269 mn TL): halka açık değer yaklaşık 1 mr TL (evrenin en düşük %7'si), son 3 ayda -%50 ile -%96 düşüş ve çok yüksek oynaklık (ATR/fiyat %12-19; evren medyanı %4,5, %95'lik dilim %9). Sabit %2,5 stop bu oynaklıkta tutmaz. Bu dört hisse 07.12'den beri 28 seçimin 11'ini oluşturdu.
+
+İleri test (215 gün, ciro >= 100 mn, 1. sıra, günde 2, piyasa süzgeçli):
+
+| Evren | İşlem başına net | Hedef / stop | t |
+|---|---|---|---|
+| Süzgeçsiz | +0,85 | %35 / %30 | 3,6 |
+| ATR/fiyat <= %10 (yeni) | +0,82 | %34 / %29 | 3,5 |
+| ATR/fiyat <= %8 | +0,69 | %30 / %29 | 1,8 |
+| Yalnızca ATR/fiyat > %8 | +0,14 | %42 / %52 | 1,2 |
+
+Taban (tüm hisse-anlar): ATR/fiyat > %8 grubunda stop %61, net -%1,41; <= %4 grubunda stop %38. Karar: `egit.py OYNAK_MAX = .10`, `model.json oynak_max`; `radar.py _kalite_kapisi` bu hisseleri sıralamaya almaz ve `veri.json tahta.oynak` içine yazar; terminal bunlara da SIĞ TAHTA etiketi gösterir (ipucunda neden yazar). Model evreni yaklaşık 80-100 hisse (normal). Sınır: ileri testte süzgecin genel getiriye etkisi yok (bu hisseler testte seyrek seçiliyordu); beklenen fayda canlıda son haftalarda sık seçilen çökmüş hisselerin elenmesidir. Açık pozisyonlar satılmaz.

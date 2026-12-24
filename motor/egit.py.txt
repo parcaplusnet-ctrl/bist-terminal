@@ -58,6 +58,7 @@ if len(SA) < 300: reddet(f"saatlik veri yalnızca {len(SA)} hissede alınabildi"
 # günlük en yüksek/kapanış; canlı kural (saatlik kapanış stopu, saatlik en yüksek hedef, komisyon dahil).
 ANLAR = {9: 10, 11: 12, 13: 14, 15: 16}     # saatlik mumun başladığı saat (İstanbul) → an etiketi (mumun kapandığı saat)
 CIKIS = (("2g s2,5 h5 (canlı)", 2, ST, HED), ("2g s4 h8", 2, .04, .08), ("2g s5 h10", 2, .05, .10), ("3g s4 h8", 3, .04, .08))
+OYNAK_MAX = .10   # 24.12 kullanıcı kararı: aşırı oynak tahtalar (ATR/fiyat > %10; LYDHO, OZATD, UFUK, LIDER türü) aday olmaz. İleri testte ATR/fiyat > %8 grubunda 1. sıra seçimlerinin stop oranı %52, net +%0,14
 LIKIT_MIN = 1e8   # 24.12: sığ tahta eşiği 50 → 100 mn TL (kullanıcı kararı; ileri testte stop %32 → %30, işlem başına net +0,78 → +0,85)
 
 def oyna(gc, bars, st, hd):
@@ -121,7 +122,7 @@ if n < 150 or any((sa == a).sum() < .5 * kap_n for a in ANLAR.values()): reddet(
 ci = names.index("chg"); grp = dn * 100 + sa; ug, gi_ = np.unique(grp, return_inverse=True)
 gs_ = np.bincount(gi_); gm = np.bincount(gi_, weights=ret) / gs_; hedef_y = ret - gm[gi_]                         # o anın tüm hisselerinin ortalamasından arındırılmış net getiri
 X[:, names.index("genislik")] = (np.bincount(gi_, weights=(X[:, ci] > 0)) / gs_)[gi_]                             # piyasa genişliği: o anda artıda olan hisse oranı
-tradeable = (X[:, ci] < .09) & (X[:, names.index("lt")] >= math.log(LIKIT_MIN))                                    # tavana yakın/kilitli ve sığ tahtalar alınamaz
+tradeable = (X[:, ci] < .09) & (X[:, names.index("lt")] >= math.log(LIKIT_MIN)) & ~(X[:, names.index("atrp")] > OYNAK_MAX)                                    # tavana yakın/kilitli ve sığ tahtalar alınamaz
 tr_ok = X[:, ci] < .09
 cuts = [int(n * f) for f in (.4, .55, .7, .85, 1.0)]
 mk = lambda: G(max_iter=250, learning_rate=.04, max_depth=4, min_samples_leaf=300, l2_regularization=10, random_state=7)
@@ -197,7 +198,7 @@ m = mk().fit(X[tr_ok], hedef_y[tr_ok]); ag = []
 for it in m._predictors:
     t = it[0].nodes; ag.append([[-1, float(x["value"])] + [0] * 4 if x["is_leaf"] else [int(x["feature_idx"]), float(x["value"]), float(x["num_threshold"]), int(x["left"]), int(x["missing_go_to_left"]), int(x["right"])] for x in t])
 mj = {"surum": bugun, "olcu": OLCU_NO, "hacim_notr": True, "anlik": True, "anlar": sorted(ANLAR.values()) + [18], "etiket": dog["olcu"] + "; hedef değişken o anın ortalamasından arındırılmış net getiri (%)", "names": names,
-      "base": float(m._baseline_prediction.ravel()[0]), "trees": ag, "dogrulama": dog, "ornek": int(len(ret)), "gun": int(n), "hisse": len(SA), "likit_min_tl": LIKIT_MIN}
+      "base": float(m._baseline_prediction.ravel()[0]), "trees": ag, "dogrulama": dog, "ornek": int(len(ret)), "gun": int(n), "hisse": len(SA), "likit_min_tl": LIKIT_MIN, "oynak_max": OYNAK_MAX}
 # doğrulama: saf Python değerlendirici ile sklearn aynı sonucu vermeli
 chk = np.random.RandomState(0).choice(len(ret), 200, replace=False); fark = max(abs(R._agac_tahmin(mj, dict(zip(names, [float(v) for v in X[i]]))) - m.predict(X[i:i + 1])[0]) for i in chk); print("değerlendirici farkı", fark)
 assert fark < 1e-6

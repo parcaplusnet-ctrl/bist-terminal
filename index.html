@@ -647,8 +647,9 @@ addEventListener("resize",()=>{clearTimeout(kes10.t);kes10.t=setTimeout(kes10,15
 function table(T,heads,rows,emp){T.innerHTML="";const h=T.createTHead().insertRow();heads.forEach(x=>{const th=el("th",null,Array.isArray(x)?x[0]:x);if(Array.isArray(x)&&x[1])th.className=x[1];h.appendChild(th)});const b=T.createTBody();
  if(!rows.length){const r=b.insertRow(),c=r.insertCell();c.colSpan=heads.length;c.className="empty";c.textContent=emp||"Kayıt yok.";return b}rows.forEach(f=>f(b.insertRow()));return b}
 function cell(r,v,c){const td=r.insertCell();if(v instanceof Node)td.appendChild(v);else td.textContent=v==null?"—":v;if(c)td.className=c;return td}
-function sigTahta(kod){const T=(window.D||D||{}).tahta;return !!(T&&T.sig&&T.sig[kod]!=null)}
-function kodCell(r,kod,sub){const td=r.insertCell();td.appendChild(el("span","kod",String(kod).toLocaleUpperCase("tr-TR")));if(sigTahta(kod)){const T=(window.D||D).tahta,e=el("span","ch warn sigt","SIĞ TAHTA");e.title="Sığ tahta: 20 günlük ortalama ciro "+String(T.sig[kod]).replace(".",",")+" mn TL (eşik "+T.esik_mn+" mn TL). Yeni seçim yapılmaz.";td.appendChild(e)}if(sub)td.appendChild(el("span","sub",sub));return td}
+function sigTahta(kod){const T=(window.D||D||{}).tahta;return !!(T&&((T.sig&&T.sig[kod]!=null)||(T.oynak&&T.oynak[kod]!=null)))}
+function sigNeden(kod){const T=(window.D||D||{}).tahta||{},v=x=>String(x).replace(".",",");const n=[];if(T.sig&&T.sig[kod]!=null)n.push("20 günlük ortalama ciro "+v(T.sig[kod])+" mn TL (eşik "+T.esik_mn+" mn TL)");if(T.oynak&&T.oynak[kod]!=null)n.push("aşırı oynak: günlük ortalama hareket aralığı fiyatın %"+v(T.oynak[kod])+" kadarı (sınır %"+v(T.oynak_max)+")");return "Sığ tahta: "+n.join("; ")+". Yeni seçim yapılmaz."}
+function kodCell(r,kod,sub){const td=r.insertCell();td.appendChild(el("span","kod",String(kod).toLocaleUpperCase("tr-TR")));if(sigTahta(kod)){const T=(window.D||D).tahta,e=el("span","ch warn sigt","SIĞ TAHTA");e.title=sigNeden(kod);td.appendChild(e)}if(sub)td.appendChild(el("span","sub",sub));return td}
 function rng(sy,v){const w=el("span","rng"),t=el("div","t"),z=(0-sy)/(0.05-sy)*100,c=Math.max(0,Math.min(100,(v-sy)/(0.05-sy)*100));t.style.setProperty("--z",z+"%");const i=el("i");i.style.left=c+"%";i.style.background=v>=0?"var(--up)":"var(--dn)";t.appendChild(i);
  const lb=el("div","lb");lb.append(el("span",null,pct(sy)),el("span",null,"0"),el("span",null,"+5%"));w.append(t,lb);return w}
 const trendMi=r=>(D.history||[]).some(x=>x.kod===r.kod&&x.sonuc==="Başarılı"&&x.tarama!==r.tarama);
@@ -1838,7 +1839,7 @@ function ozetCiz(){const H=$("hero");if(!H||!D)return;const C=H.querySelectorAll
   if(!E.length){c.append(el("p","hs","Sıralama bekleniyor"),el("p","hp","Model her taramada alınabilir hisseleri puanlar; liste ilk taramadan sonra dolar."))}else{
    c.append(el("p","hs",E[0][0]+" ilk sırada"));const ul=el("ul","hl");
    E.forEach((x,i)=>{const li=el("li",i?null:"first"),b=el("button",null,x[0]);b.type="button";b.title=x[0]+" ayrıntısını aç";b.addEventListener("click",()=>modAc(x[0]));
-    const sg=(D.tahta&&D.tahta.sig&&D.tahta.sig[x[0]]!=null);const ad=el("span");ad.append(b);if(sg)ad.append(el("span","ch warn sigt","SIĞ TAHTA"));
+    const sg=sigTahta(x[0]);const ad=el("span");ad.append(b);if(sg)ad.append(el("span","ch warn sigt","SIĞ TAHTA"));
     li.append(el("span","rk",String(i+1)),ad,el("b",null,"skor "+(x[1]>0?"+":"")+String(Number(x[1]).toFixed(2)).replace(".",",")));ul.append(li)});c.append(ul);
    c.append(el("p","hf",`Bilgi içindir, öneri değildir. Sistem yalnızca 1. sıradaki hisseyi, haber ve piyasa süzgeçlerini geçerse seçer.${k.evren?" Puanlanan evren "+k.evren+" hisse.":""}`))}}}
 if(typeof D!=="undefined"&&D){try{ozetCiz()}catch(e){console.error(e)}}
