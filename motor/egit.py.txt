@@ -58,7 +58,7 @@ if len(SA) < 300: reddet(f"saatlik veri yalnızca {len(SA)} hissede alınabildi"
 # günlük en yüksek/kapanış; canlı kural (saatlik kapanış stopu, saatlik en yüksek hedef, komisyon dahil).
 ANLAR = {9: 10, 11: 12, 13: 14, 15: 16}     # saatlik mumun başladığı saat (İstanbul) → an etiketi (mumun kapandığı saat)
 CIKIS = (("2g s2,5 h5 (canlı)", 2, ST, HED), ("2g s4 h8", 2, .04, .08), ("2g s5 h10", 2, .05, .10), ("3g s4 h8", 3, .04, .08))
-LIKIT_MIN = 5e7   # 09.12 kullanıcı kararı: sığ tahta istenmiyor. 20 günlük ortalama ciro < 50 mn TL sığ tahta sayılır, modele aday olmaz (ileri test: 20-50 mn diliminde en iyi seçimler kazandırmıyor)
+LIKIT_MIN = 1e8   # 24.12: sığ tahta eşiği 50 → 100 mn TL (kullanıcı kararı; ileri testte stop %32 → %30, işlem başına net +0,78 → +0,85)
 
 def oyna(gc, bars, st, hd):
     son = None

@@ -290,7 +290,7 @@ Kullanıcı kararı (09.12): "En iyi şekilde öğren; çok işlem açmak bize �
 **Değişiklikler:**
 
 1. `egit.py` anlık görüntü eğitimi: her hisse-gün için 5 an (10, 12, 14, 16, kapanış); o ana kadarki kısmi günlük mum + nötr hacim; giriş o anın saatlik fiyatı; `saat` özelliği. Gruplar gün x an; ileri test günlere göre, 3 gün boşlukla. Kabul kapısı aynı (ilk 3 net - taban >= 0,2 ve fark t >= 2). `model.json` içinde `"anlik": true`, `"anlar"`, `"likit_min_tl": 5e7`. Eğitim yaklaşık 9 dakika sürer (yaklaşık 900 bin örnek; bellek yaklaşık 3 GB).
-2. Sığ tahta: 20 günlük ortalama ciro 50 mn TL altı hisseler model evrenine girmez (evren yaklaşık 170-180 hisse). `veri.json tahta` = {esik_mn, guncelleme, sig: {kod: ciro mn TL}}; terminal bu listedeki her hissenin yanında "SIĞ TAHTA" etiketi gösterir (açık pozisyonlar, son hareketler, takip tabloları ve kopyalanan görsel). Eski kuraldan kalan açık pozisyonlar satılmaz, yalnızca etiketlenir.
+2. Sığ tahta: 20 günlük ortalama ciro 50 mn TL altı hisseler model evrenine girmez (evren yaklaşık 170-180 hisse). **24.12 güncellemesi: eşik 100 mn TL, evren yaklaşık 100 hisse (normal); aşağıdaki "24.12" bölümüne bak.** `veri.json tahta` = {esik_mn, guncelleme, sig: {kod: ciro mn TL}}; terminal bu listedeki her hissenin yanında "SIĞ TAHTA" etiketi gösterir (açık pozisyonlar, son hareketler, takip tabloları ve kopyalanan görsel). Eski kuraldan kalan açık pozisyonlar satılmaz, yalnızca etiketlenir.
 3. `rules.json secim`: `sira_max = 1`, `gunluk_max = 2`. Aday sırası yasaklılar çıkarıldıktan sonra sayılır; 1. sıra habere ya da açık takibe takılırsa o taramada seçim yapılmaz (alt sırayla doldurulmaz).
 4. `radar.py`: `_oz_notr(M, i, bar)` kısmi mum alır; canlıda `saat` = tarama saati (seans dışı 18).
 
@@ -337,3 +337,21 @@ Yalnızca `index.html` değişti; veri, motor ve zamanlanmış görevler aynıd�
 - **Görsel sistem**: gece mürekkebi zemin, pirinç rengi ince çizgiler ve vurgu (`--acc`), alım için mavi (`--info`), başlıklarda Fraunces, arayüz ve rakamlarda Hanken Grotesk (eş genişlikli rakam). Paylaşım görselleri (tuval) eski yazı tipleriyle çizilmeye devam eder.
 - Öğrenme görünümünde günlük ve model canlı sınaması en üste alındı; bölümlere atlama bağlantıları eklendi. Öğrenme günlüğünde numarası olmayan satırlar "#undefined" yerine tarihini gösterir.
 - Tanıtım turu görünümler arasında kendisi geçer; iki yeni adım (üç görünüm, durum paneli).
+
+## 24.12 Sığ tahta eşiği 50 → 100 mn TL (kullanıcı kararı)
+
+Kullanıcı (24.12): "Sürekli sığ tahta aldığın için stop oranımız çok yükseliyor, sığ tahtayı elememiz gerekiyor." Ölçüm: 10.12'den beri seçilen 15 hissenin tamamının 20 günlük ortalama cirosu 50 mn TL üstündeydi (71-11.215 mn); 7 stopun cirosu 84-373 mn. Yani stoplar ciro ölçüsüyle "sığ" sayılan hisselerden gelmedi; kullanıcının sığ gördüğü hisseler küçük, spekülatif ama cirosu yüksek hisseler.
+
+İleri test (215 gün, 1. sıra, günde 2, piyasa süzgeçli):
+
+| Evren | İşlem başına net | Hedef / stop | t | Son 60 gün |
+|---|---|---|---|---|
+| Ciro >= 50 mn (eski) | +0,78 | %35 / %32 | 2,7 | +0,93 |
+| Ciro >= 100 mn (yeni) | +0,85 | %35 / %30 | 3,6 | +0,63 |
+| Ciro >= 200 mn | +0,69 | %34 / %31 | 2,8 | +0,22 |
+| Ciro >= 500 mn | +0,57 | %33 / %33 | 3,5 | -0,34 |
+| Halka açık değer >= 5 mr TL | +0,58 | %42 / %40 | 2,5 | +0,20 |
+| Halka açık değer >= 10 mr TL | -0,24 | %27 / %46 | 0,7 | -0,10 |
+| Yalnızca BIST 100 | -0,15 | %28 / %44 | 0,2 | +0,02 |
+
+Karar: eşik 100 mn TL (`egit.py LIKIT_MIN = 1e8`, `model.json likit_min_tl`; terminaldeki SIĞ TAHTA etiketi de 100 mn altını gösterir). Büyük hisseye daraltmak (halka açık değer, BIST 100) stop oranını düşürmüyor, yükseltiyor; bu yüzden uygulanmadı. Halka açık değer verisi 09.12 tarihli tek görüntüdür (geçmişe dönük sınıflama yaklaşık).
