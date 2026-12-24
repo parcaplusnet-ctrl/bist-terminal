@@ -154,5 +154,11 @@
   "tarih": "23.12",
   "bulgu": "Özellik laboratuvarı: tur 53, 922 özellik ölçüldü (1866 grafik), 17 kullanılıyor, 795 test, 35 elendi, 75 az örnek. Durum değişikliği: temel puanı 2 ve altı elendi → test. En iyi yeni kombinasyon: Hisselerin %75+ yükseldiği gün + güçlü trendde geri çekilme (+%5 oranı %32, taban %23, 2449 örnek). Bugün 0 hisse kullanılıyor özelliklerini taşıyor.",
   "degisiklik": "Yeni özellikler: ema200_destek_hacimli_yesil (oran %23,8, stop %36,2, fark +0,7, 5132 örnek, test) ve lider_sektorde_geri_cekilme (oran %26,4, stop %47,1, fark +3,3, getiri farkı -0,066, 9893 örnek, test). İkisi de henüz kullanılıyor eşiğinde değil."
+ },
+ {
+  "no": 27,
+  "tarih": "24.12",
+  "bulgu": "Özellik laboratuvarı: tur 55, 934 özellik ölçüldü (17 kullanılıyor, 802 test, 36 elendi, 79 az örnek); 173 hisse lab puanı aldı. Yeni kombinasyonların çoğu genis_alim (geniş alım günü) ile birleşen güçlü gün/oynaklık kalıpları; en yüksek farklı olan genis_alim+atr_0.08_9+gun_0.05_0.095 (+%5 oranı %40,6, stop %55,0).",
+  "degisiklik": "3 yeni özellik önerildi: bosluk_asagi_toparlandi (oran %23,2, fark +0,001, test), zayif_piyasada_guclu_hisse (oran %24,7, fark +0,016, test), tepeye_yakin_sessiz_daralma (oran %10,7, fark -0,124, elendi)."
  }
 ]

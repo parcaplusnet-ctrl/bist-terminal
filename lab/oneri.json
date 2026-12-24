@@ -1,47 +1,5 @@
 [
  {
-  "id": "adx_guclu_geri_cekilme",
-  "aciklama": "Güçlü trendde (ADX 25+) fiyat EMA20 üstünde iken son 5 günde -%3 ve fazla geri çekilme",
-  "kod": "ek(\"adx_guclu_geri_cekilme\", \"Güçlü trendde (ADX 25+) fiyat EMA20 üstünde iken son 5 günde -%3 ve fazla geri çekilme\", lambda d: (d.adx >= 25) & (d.ema20 < 0) & (d.ret5 <= -0.03))",
-  "tarih": "07.12",
-  "ilk_olcum": {
-   "oran": 0.2686,
-   "stop": 0.481,
-   "fark": 0.0371,
-   "getiri_fark": -0.077,
-   "ornek": 21534,
-   "durum": "test"
-  }
- },
- {
-  "id": "bosluk_asagi_guclu_donus",
-  "aciklama": "Güne -%2 ve altı boşlukla açıldı ama gün +%2 ve üstü yeşil gövdeyle kapandı (düşüşü geri aldı)",
-  "kod": "ek(\"bosluk_asagi_guclu_donus\", \"Güne -%2 ve altı boşlukla açıldı ama gün +%2 ve üstü yeşil gövdeyle kapandı (düşüşü geri aldı)\", lambda d: (d.bosluk <= -0.02) & (d.govde >= 0.02))",
-  "tarih": "08.12",
-  "ilk_olcum": {
-   "oran": 0.2439,
-   "stop": 0.5514,
-   "fark": 0.0126,
-   "getiri_fark": -0.41,
-   "ornek": 9148,
-   "durum": "test"
-  }
- },
- {
-  "id": "sakin_tepe_kirilimi",
-  "aciklama": "55 günün en yükseğinde kapanış, ATR %3 altı ve hacim ortalamanın 1,5 katından az (sessiz kırılım)",
-  "kod": "ek(\"sakin_tepe_kirilimi\", \"55 günün en yükseğinde kapanış, ATR %3 altı ve hacim ortalamanın 1,5 katından az (sessiz kırılım)\", lambda d: (d.yeni_tepe55 > 0) & (d.atrp < 0.03) & (d.rv < 1.5))",
-  "tarih": "08.12",
-  "ilk_olcum": {
-   "oran": 0.1772,
-   "stop": 0.2529,
-   "fark": -0.0541,
-   "getiri_fark": 0.152,
-   "ornek": 1558,
-   "durum": "elendi"
-  }
- },
- {
   "id": "destege_yakin_hacimli_yesil",
   "aciklama": "Fiyat 20 günlük dibe %3'ten yakın, gün +%1 üstü yeşil gövdeyle ve hacim ortalamanın 1,2 katı üstünde kapandı",
   "kod": "ek(\"destege_yakin_hacimli_yesil\", \"Fiyat 20 günlük dibe %3'ten yakın, gün +%1 üstü yeşil gövdeyle ve hacim ortalamanın 1,2 katı üstünde kapandı\", lambda d: (d.dist_dip20 <= 0.03) & (d.govde >= 0.01) & (d.rv >= 1.2))",
@@ -417,6 +375,48 @@
    "getiri_fark": -0.066,
    "ornek": 9893,
    "durum": "test"
+  }
+ },
+ {
+  "id": "bosluk_asagi_toparlandi",
+  "aciklama": "Güne -%2 ve altı boşlukla açıldı ama yeşil kapandı, gün aralığının üst %30'unda (boşluk doldurma, alıcı geri geldi)",
+  "kod": "ek(\"bosluk_asagi_toparlandi\", ..., lambda d: (d.bosluk <= -0.02) & (d.govde > 0) & (d.clpos >= 0.7))",
+  "tarih": "24.12",
+  "ilk_olcum": {
+   "oran": 0.232,
+   "stop": 0.5166,
+   "fark": 0.0014,
+   "getiri_fark": -0.363,
+   "ornek": 7215,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "zayif_piyasada_guclu_hisse",
+  "aciklama": "Hisselerin %35'ten azının yükseldiği günde hisse +%1 üstü yeşil ve gün aralığının üst %30'unda kapandı (zayıf piyasada göreli güç)",
+  "kod": "ek(\"zayif_piyasada_guclu_hisse\", ..., lambda d: (d.genislik < 0.35) & (d.ret1 > 0.01) & (d.clpos >= 0.7), kaynak=\"P\")",
+  "tarih": "24.12",
+  "ilk_olcum": {
+   "oran": 0.2466,
+   "stop": 0.5207,
+   "fark": 0.016,
+   "getiri_fark": -0.302,
+   "ornek": 12711,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "tepeye_yakin_sessiz_daralma",
+  "aciklama": "Yıllık tepeye %10'dan yakın, EMA50 üstünde, oynaklık (ATR) %3 altı ve hacim 0,7x altı (tepe yakınında sessiz daralma)",
+  "kod": "ek(\"tepeye_yakin_sessiz_daralma\", ..., lambda d: (d.dist250 >= -0.10) & (d.ema50 < 0) & (d.atrp < 0.03) & (d.rv < 0.7))",
+  "tarih": "24.12",
+  "ilk_olcum": {
+   "oran": 0.1066,
+   "stop": 0.2156,
+   "fark": -0.124,
+   "getiri_fark": -0.087,
+   "ornek": 2008,
+   "durum": "elendi"
   }
  }
 ]
