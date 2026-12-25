@@ -864,6 +864,11 @@
      "zaman": "15.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 19
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -1919,6 +1924,11 @@
      "zaman": "24.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -2276,6 +2286,11 @@
      "zaman": "24.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -2888,11 +2903,6 @@
    "ilk_gorulme": "20.11 18:22",
    "durum_gecmisi": [
     {
-     "zaman": "24.11 18:21",
-     "durum": "İleri test bekliyor",
-     "gun_sayisi": 6
-    },
-    {
      "zaman": "27.11 18:20",
      "durum": "Kanıt yok",
      "gun_sayisi": 8
@@ -2946,6 +2956,11 @@
      "zaman": "24.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -4219,6 +4234,11 @@
      "zaman": "24.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -4624,6 +4644,11 @@
      "zaman": "25.11 18:20",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 7
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -6100,6 +6125,11 @@
      "zaman": "24.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -6710,6 +6740,11 @@
      "zaman": "01.12 18:21",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 10
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -6752,6 +6787,11 @@
      "zaman": "22.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 24
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -7478,6 +7518,11 @@
      "zaman": "01.12 18:21",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 10
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -8962,6 +9007,11 @@
      "zaman": "24.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -9410,6 +9460,11 @@
      "zaman": "24.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -9557,6 +9612,11 @@
      "zaman": "23.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -9647,6 +9707,11 @@
      "zaman": "24.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -9984,6 +10049,11 @@
      "zaman": "22.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 24
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -10689,6 +10759,11 @@
      "zaman": "23.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -10870,6 +10945,11 @@
      "zaman": "24.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -10999,6 +11079,11 @@
      "zaman": "21.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 23
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -11053,6 +11138,11 @@
      "zaman": "23.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -11388,6 +11478,11 @@
      "zaman": "21.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 23
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -11511,6 +11606,11 @@
      "zaman": "23.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 27
     }
    ]
   },
@@ -12506,10 +12606,164 @@
      "gun_sayisi": 26
     }
    ]
+  },
+  "hafta=≥+%10|puan=7-8": {
+   "aciklama": "hafta=≥+%10 ve puan=7-8",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "RSI 1S=70-82|puan=7-8": {
+   "aciklama": "RSI 1S=70-82 ve puan=7-8",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "piyasa değeri=1,5-10 mlr|puan=7-8": {
+   "aciklama": "piyasa değeri=1,5-10 mlr ve puan=7-8",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "puan=7-8|teknik G=Al": {
+   "aciklama": "puan=7-8 ve teknik G=Al",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "1 ay zirve=zirveye <%5|puan=7-8": {
+   "aciklama": "1 ay zirve=zirveye <%5 ve puan=7-8",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "1 ay zirve=1 ay zirvesinde|hafta=≥+%10": {
+   "aciklama": "1 ay zirve=1 ay zirvesinde ve hafta=≥+%10",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "1 ay zirve=1 ay zirvesinde|teknik 4S=Al": {
+   "aciklama": "1 ay zirve=1 ay zirvesinde ve teknik 4S=Al",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "1 ay zirve=1 ay zirvesinde|günlük trend=aşağı": {
+   "aciklama": "1 ay zirve=1 ay zirvesinde ve günlük trend=aşağı",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "1 ay zirve=1 ay zirvesinde|3P kriter=11-12": {
+   "aciklama": "1 ay zirve=1 ay zirvesinde ve 3P kriter=11-12",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "1 ay zirve=1 ay zirvesinde|radar uygun=hayır": {
+   "aciklama": "1 ay zirve=1 ay zirvesinde ve radar uygun=hayır",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "1 ay zirve=1 ay zirvesinde|modül Trend=+": {
+   "aciklama": "1 ay zirve=1 ay zirvesinde ve modül Trend=+",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "puan=7-8|teknik 1S=Güçlü Al": {
+   "aciklama": "puan=7-8 ve teknik 1S=Güçlü Al",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "1 ay zirve=1 ay zirvesinde|modül Dip=+": {
+   "aciklama": "1 ay zirve=1 ay zirvesinde ve modül Dip=+",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 27
+    }
+   ]
+  },
+  "1 ay zirve=1 ay zirvesinde|teknik 1S=Güçlü Al": {
+   "aciklama": "1 ay zirve=1 ay zirvesinde ve teknik 1S=Güçlü Al",
+   "ilk_gorulme": "25.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "25.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 27
+    }
+   ]
   }
  },
- "guncelleme": "25.12 17:18",
- "gun_sayisi": 26,
+ "guncelleme": "25.12 18:18",
+ "gun_sayisi": 27,
  "nedenler": {
   "GUNDG": {
    "tarih": "2026-12-24",
@@ -18191,6 +18445,106 @@
    {
     "ts": 1787128400,
     "baslik": "Bilanço analizi - GLRMK (Alnus Yatırım)"
+   }
+  ],
+  "2026-12-25|SMART": [
+   {
+    "ts": 1797220744,
+    "baslik": "VBTS kapsamında SMART.E paylarında seans başından 13 Ocak seans sonuna kadar brüt takas uygulanacak"
+   },
+   {
+    "ts": 1794250529,
+    "baslik": "• SMART Smartiks Yazılım konsolide bilanço 2026 9 aylık net karı 95,941,147 TL (Önceki: 35,081,667 TL net kar)"
+   },
+   {
+    "ts": 1792727976,
+    "baslik": "Smartiks Yazılım ve CarrefourSA arasında imzalanan Bilgi Teknolojileri Destek Hizmet sözleşmesi, ek protokol devreye alınarak uzatıldı"
+   },
+   {
+    "ts": 1786995515,
+    "baslik": "SMART Smartiks Yazılım konsolide bilanço 2026 6 aylık net karı 9,210,841 TL (Önceki: 29,212,869 TL net kar)"
+   },
+   {
+    "ts": 1782964769,
+    "baslik": "SPK Bülteni diğer başvuru sonuçları - Smartiks Yazılım"
+   },
+   {
+    "ts": 1771473500,
+    "baslik": "VBTS kapsamında NIBAS.E ve SMART.E payları seans başından 18 Mart seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1771349872,
+    "baslik": "SMART Smartiks Yazılım konsolide bilanço 2025 Yıllık net zararı 20,396,425 TL (Önceki: 16,121,153 TL net kar)"
+   },
+   {
+    "ts": 1770782308,
+    "baslik": "Smartiks Yazılım, E Kampüs Eğitim Yazılım'ın devralınmak suretiyle birleşmesine yönelik olarak bağlayıcı olmayan görüşmelere başlanmasına ka"
+   },
+   {
+    "ts": 1767106490,
+    "baslik": "KAP: SMART  [ ] SMARTİKS YAZILIM A.Ş.  Esas Sözleşme"
+   },
+   {
+    "ts": 1767106305,
+    "baslik": "KAP: SMART  [ ] SMARTİKS YAZILIM A.Ş.  Kayıtlı Sermaye Tavanı İşlemlerine İlişkin Bildirim"
+   },
+   {
+    "ts": 1767105990,
+    "baslik": "KAP: SMART  [ ] SMARTİKS YAZILIM A.Ş.  Bağımsız Denetim Kuruluşunun Belirlenmesi"
+   },
+   {
+    "ts": 1762833676,
+    "baslik": "SMART Smartiks Yazılım konsolide bilanço 2025 9 aylık net karı 27,041,747 TL (Önceki: 46,990,978 TL net kar)"
+   }
+  ],
+  "2026-12-25|BIOEN": [
+   {
+    "ts": 1795492782,
+    "baslik": "Biotrend, Kantur - Akdaş İnşaat'ın tüm aktif ve pasifleriyle birlikte bir bütün halinde devralınması suretiyle iki şirketin birleşmesine kar"
+   },
+   {
+    "ts": 1794987774,
+    "baslik": "Doğanlar Holding/Doğan: (Aliağa projesi) Mühendislik çalışmaları bitiyor ve 4 tane firmadan da teklif aşamasındayız, artık inşaat sürecini b"
+   },
+   {
+    "ts": 1794987705,
+    "baslik": "Doğanlar Holding/Doğan: (Birleşme süreci) Bu yıl sonuna kadar tamamlamayı düşünüyoruz- CNBC-e"
+   },
+   {
+    "ts": 1794987604,
+    "baslik": "Doğanlar Holding/Doğan: Karbon satışından ve YEKDEM süreçlerinden beklentilerimiz yüksek - CNBC-e"
+   },
+   {
+    "ts": 1794987582,
+    "baslik": "Doğanlar Holding/Doğan: Enerjide zarar var, çünkü döviz %20 artarken, lojistik giderlerimiz%50 arttı- CNBC-e"
+   },
+   {
+    "ts": 1794237973,
+    "baslik": "BIOEN Biotrend Çevre ve Enerji Yatırımları konsolide bilanço 2026 9 aylık net zararı 171,549,215 TL (Önceki: 838,680,171 TL net zarar)"
+   },
+   {
+    "ts": 1790828357,
+    "baslik": "Biotrend, Uniper Global Commodities ticari iş birliğine ilişkin bağlayıcı olmayan bir Niyet Mektubu imzaladı"
+   },
+   {
+    "ts": 1787120219,
+    "baslik": "Deniz Yatırım BIOEN için 19 TL hedef fiyat belirledi ve TUT tavsiyesini korudu. (Önceki hedef fiyat: 22 TL)"
+   },
+   {
+    "ts": 1787120005,
+    "baslik": "Bilanço analizi - BIOEN (Deniz Yatırım)"
+   },
+   {
+    "ts": 1787066833,
+    "baslik": "BIOEN Biotrend Çevre ve Enerji Yatırımları konsolide bilanço 2026 6 aylık net karı 57,590,992 TL (Önceki: 658,000,032 TL net zarar)"
+   },
+   {
+    "ts": 1784606445,
+    "baslik": "Biotrend Enerji bağlı ortaklığı İzmir Novtek Enerji'de TİS imzalandı"
+   },
+   {
+    "ts": 1782795984,
+    "baslik": "Biotrend YKB Özsoy: COP31'e doğru ilerlerken atık yönetimi sektörünün iklim değişikliğiyle mücadelede üstlendiği rol daha da önem kazanıyor"
    }
   ]
  },
