@@ -1,32 +1,32 @@
 {
  "durum": "bitti",
- "tarama": "24.12 18:17",
+ "tarama": "25.12 10:51",
  "oturum": "Bulut tarama",
  "toplam": 625,
  "islenen": 625,
  "adim": "1S - 4S - Günlük · paket 12/12",
  "sayac": {
   "puanlanan": 624,
-  "uygun": 31,
-  "elenen": 593,
+  "uygun": 4,
+  "elenen": 620,
   "kap": 0
  },
  "en_iyi": [
   {
-   "kod": "VEYAS",
-   "puan": 9.25
+   "kod": "ORZAX",
+   "puan": 8.25
   },
   {
-   "kod": "ISCTR",
-   "puan": 8.75
+   "kod": "ARDYZ",
+   "puan": 8.25
   },
   {
-   "kod": "GENIL",
-   "puan": 8.5
-  },
-  {
-   "kod": "MHRGY",
+   "kod": "NETGL",
    "puan": 8.0
+  },
+  {
+   "kod": "DEVA",
+   "puan": 7.75
   }
  ],
  "son": [
@@ -209,5 +209,5 @@
  "hedefe_ulasan": [],
  "stop_olan": [],
  "suresi_dolan": [],
- "at": "2026-12-24T15:18:47Z"
+ "at": "2026-12-25T07:52:38Z"
 }
