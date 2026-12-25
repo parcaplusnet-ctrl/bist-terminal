@@ -160,5 +160,11 @@
   "tarih": "24.12",
   "bulgu": "Özellik laboratuvarı: tur 55, 934 özellik ölçüldü (17 kullanılıyor, 802 test, 36 elendi, 79 az örnek); 173 hisse lab puanı aldı. Yeni kombinasyonların çoğu genis_alim (geniş alım günü) ile birleşen güçlü gün/oynaklık kalıpları; en yüksek farklı olan genis_alim+atr_0.08_9+gun_0.05_0.095 (+%5 oranı %40,6, stop %55,0).",
   "degisiklik": "3 yeni özellik önerildi: bosluk_asagi_toparlandi (oran %23,2, fark +0,001, test), zayif_piyasada_guclu_hisse (oran %24,7, fark +0,016, test), tepeye_yakin_sessiz_daralma (oran %10,7, fark -0,124, elendi)."
+ },
+ {
+  "no": 28,
+  "tarih": "25.12",
+  "bulgu": "Özellik laboratuvarı: tur 57, 959 özellik ölçüldü, 17 kullanılıyor, 823 test, 37 elendi, 82 az örnek. Bugün (genis_alim koşulu tutmadığı için) 0 hisse lab puanı aldı. Durum değişimi yok (17 kullanılıyor aynı). En iyi yeni tek özellik: fitilsiz_hacimli_kapanis (+%5 oranı %28,7, taban %23,1).",
+  "degisiklik": "3 yeni özellik önerildi: seri_dusus_hacimli_yesil (oran %25,2, fark +2,1 puan, test), fitilsiz_hacimli_kapanis (oran %28,7, fark +5,7 puan, ileri test +7,8, test), dip_birikim_obv_cmf (oran %16,6, fark -6,5 puan, elendi)."
  }
 ]

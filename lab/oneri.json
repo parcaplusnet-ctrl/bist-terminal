@@ -1,47 +1,5 @@
 [
  {
-  "id": "destege_yakin_hacimli_yesil",
-  "aciklama": "Fiyat 20 günlük dibe %3'ten yakın, gün +%1 üstü yeşil gövdeyle ve hacim ortalamanın 1,2 katı üstünde kapandı",
-  "kod": "ek(\"destege_yakin_hacimli_yesil\", \"Fiyat 20 günlük dibe %3'ten yakın, gün +%1 üstü yeşil gövdeyle ve hacim ortalamanın 1,2 katı üstünde kapandı\", lambda d: (d.dist_dip20 <= 0.03) & (d.govde >= 0.01) & (d.rv >= 1.2))",
-  "tarih": "09.12",
-  "ilk_olcum": {
-   "oran": 0.2035,
-   "stop": 0.3204,
-   "fark": -0.0277,
-   "getiri_fark": 0.082,
-   "ornek": 1027,
-   "durum": "test"
-  }
- },
- {
-  "id": "ema20_geri_test_yukselen",
-  "aciklama": "Yükselen trendde (EMA50 üstü) fiyat EMA20'ye %2'den yakın geri döndü ve son 5 günde düştü",
-  "kod": "ek(\"ema20_geri_test_yukselen\", \"Yükselen trendde (EMA50 üstü) fiyat EMA20'ye %2'den yakın geri döndü ve son 5 günde düştü\", lambda d: (d.ema50 < 0) & (d.ema20 <= 0.02) & (d.ema20 >= -0.02) & (d.ret5 < 0))",
-  "tarih": "09.12",
-  "ilk_olcum": {
-   "oran": 0.2249,
-   "stop": 0.3925,
-   "fark": -0.0063,
-   "getiri_fark": -0.027,
-   "ornek": 47188,
-   "durum": "test"
-  }
- },
- {
-  "id": "tepeye_yakin_hacimli_guclu_kapanis",
-  "aciklama": "Yıllık tepeye %5'ten yakın, günün üst %20'sinde ve hacim ortalamanın 1,3 katı üstünde kapanış",
-  "kod": "ek(\"tepeye_yakin_hacimli_guclu_kapanis\", \"Yıllık tepeye %5'ten yakın, günün üst %20'sinde ve hacim ortalamanın 1,3 katı üstünde kapanış\", lambda d: (d.dist250 >= -0.05) & (d.clpos >= 0.8) & (d.rv >= 1.3))",
-  "tarih": "09.12",
-  "ilk_olcum": {
-   "oran": 0.3238,
-   "stop": 0.4665,
-   "fark": 0.0926,
-   "getiri_fark": 0.245,
-   "ornek": 5395,
-   "durum": "test"
-  }
- },
- {
   "id": "ust_fitil_asildi",
   "aciklama": "Önceki gün uzun üst fitil (satış baskısı) vardı, bugün yükselip günün üst %30'unda kapandı",
   "kod": "ek(\"ust_fitil_asildi\", \"Önceki gün uzun üst fitil (satış baskısı) vardı, bugün yükselip günün üst %30'unda kapandı\", lambda d: (d.ust_fitil.shift(1) >= 0.5) & (d.ret1 > 0) & (d.clpos >= 0.7))",
@@ -416,6 +374,48 @@
    "fark": -0.124,
    "getiri_fark": -0.087,
    "ornek": 2008,
+   "durum": "elendi"
+  }
+ },
+ {
+  "id": "seri_dusus_hacimli_yesil",
+  "aciklama": "3 gün üst üste düştükten sonra hacim 1,2 katı ve üstü yeşil kapanış (düşüş serisinin bozulması)",
+  "kod": "ek(\"seri_dusus_hacimli_yesil\", \"3 gün üst üste düştükten sonra hacim 1,2 katı ve üstü yeşil kapanış (düşüş serisinin bozulması)\", lambda d: (d.seri_asagi.shift(1) >= 3) & (d.rv >= 1.2) & (d.govde > 0))",
+  "tarih": "25.12",
+  "ilk_olcum": {
+   "oran": 0.2517,
+   "stop": 0.4598,
+   "fark": 0.0209,
+   "getiri_fark": -0.096,
+   "ornek": 7557,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "fitilsiz_hacimli_kapanis",
+  "aciklama": "Üst fitil yok (%5 altı), aralığın üst %10'unda kapanış, hacim 1,5 katı ve üstü, gün +%2 ile +%7 arası (satıcı çıkmayan güçlü kapanış)",
+  "kod": "ek(\"fitilsiz_hacimli_kapanis\", \"Üst fitil yok (%5 altı), aralığın üst %10'unda kapanış, hacim 1,5 katı ve üstü, gün +%2 ile +%7 arası (satıcı çıkmayan güçlü kapanış)\", lambda d: (d.ust_fitil < 0.05) & (d.clpos >= 0.9) & (d.rv >= 1.5) & (d.ret1 >= 0.02) & (d.ret1 <= 0.07))",
+  "tarih": "25.12",
+  "ilk_olcum": {
+   "oran": 0.2874,
+   "stop": 0.3948,
+   "fark": 0.0566,
+   "getiri_fark": 0.278,
+   "ornek": 3549,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "dip_birikim_obv_cmf",
+  "aciklama": "20 günlük dibe %5 içinde, OBV 10 günde yükseliyor ve CMF pozitif (dipte sessiz birikim)",
+  "kod": "ek(\"dip_birikim_obv_cmf\", \"20 günlük dibe %5 içinde, OBV 10 günde yükseliyor ve CMF pozitif (dipte sessiz birikim)\", lambda d: (d.dist_dip20 < 0.05) & (d.obv_10 > 0) & (d.cmf > 0))",
+  "tarih": "25.12",
+  "ilk_olcum": {
+   "oran": 0.166,
+   "stop": 0.3601,
+   "fark": -0.0648,
+   "getiri_fark": -0.225,
+   "ornek": 4621,
    "durum": "elendi"
   }
  }
