@@ -785,7 +785,7 @@ def cmd_adaylar(a):
             print(f"UYARI: modelin seçim listesindeki {karar_gerek} için KAP/haber kararı yok. `python3 -I radar.py haber --piyasa bist {' '.join(karar_gerek)}` çalıştır, karar.json'a ekle ve adaylar'ı tekrar çalıştır. veri.json DEĞİŞTİRİLMEDİ.")
             return
         print(f"KALİTE KAPISI (model modu): evren {len(sirali)} hisse, aday ilk {kesim} sıra → filtreyi geçen {len(gecen)} → seçilen {len(sec)} (bugün {bugun_n}/{gn}) · elenenler {ret} · evrenin en iyisi: {', '.join(f'{k} {v}' for k, v in sirali[:5])}")
-        if not secim_saati: print(f"SEÇİM SAATİ DEĞİL: yeni seçim yalnızca saat {', '.join(f'{h}:xx' for h in SECA['saat'])} taramasında yapılır (model gün sonu verisiyle eğitildi). Şu anki model listesi: {[s['kod'] for s in gecen]}")
+        if not secim_saati: print(f"SEÇİM SAATİ DEĞİL: yeni seçim yalnızca saat {', '.join(f'{h}:xx' for h in SECA['saat'])} taramasında yapılır (26.12 denetimi: sabah seçimleri ileri testte kazandırmıyor). Şu anki model listesi: {[s['kod'] for s in gecen]}")
     else:
         # Seçim kuralı (öğrenilmiş): evren içi sıralamada ilk %kademe_yuzde içinde olan ve radar filtrelerinden (KAP, derinlik, puan) geçen hisseler; günlük sayı ve kademe model tarafından öğrenilir (egit.py)
         dg = MJ.get("dogrulama") or {}; gn = int(dg.get("gunluk_n") or 3); q = int(dg.get("kademe_yuzde") or 3)

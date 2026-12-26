@@ -370,3 +370,37 @@ Kullanıcı sığ tahta saydığı hisseleri adlandırdı: LYDHO, OZATD, UFUK, L
 | Yalnızca ATR/fiyat > %8 | +0,14 | %42 / %52 | 1,2 |
 
 Taban (tüm hisse-anlar): ATR/fiyat > %8 grubunda stop %61, net -%1,41; <= %4 grubunda stop %38. Karar: `egit.py OYNAK_MAX = .10`, `model.json oynak_max`; `radar.py _kalite_kapisi` bu hisseleri sıralamaya almaz ve `veri.json tahta.oynak` içine yazar; terminal bunlara da SIĞ TAHTA etiketi gösterir (ipucunda neden yazar). Model evreni yaklaşık 80-100 hisse (normal). Sınır: ileri testte süzgecin genel getiriye etkisi yok (bu hisseler testte seyrek seçiliyordu); beklenen fayda canlıda son haftalarda sık seçilen çökmüş hisselerin elenmesidir. Açık pozisyonlar satılmaz.
+
+### 26.12 Baştan sona denetim: seçim yalnızca öğleden sonra taramalarında; düşüş anında seçim yok (değişmedi)
+
+Kullanıcı talebi (25.12): "Sistemi baştan sona analiz et, hatalar varsa gider, en iyi şekilde öğren ve öner; piyasanın kötü olduğu günlerde de en iyi hisseleri bul."
+
+**Canlı durum (07.12-25.12, ölçü 3 modelin seçimleri):** 30 seçim, 29 sonuç: 7 hedef (%24), 15 stop (%52), 7 süre doldu; komisyon sonrası ortalama net -%0,98. Stopların ortalama zararı -%3,7 (stop kuralı saatlik kapanışa baktığı için %2,5'ten derin; ileri test de aynı kuralı oynatır, fark yok). Taramalar düzenli (günde 9 tarama + ABD), veri gerilemesi yok.
+
+**Piyasa zemini.** İleri test dönemi (12.02-23.12.2026, 216 gün): BIST 100 -%21,8; tüm hisselerin eşit ağırlıklı ortalaması günde -%0,26 (toplam yaklaşık -%44). Rastgele bir hisseyi canlı kuralla almanın beklenen neti -%0,5, düz 2 gün tutmanın -%0,9. Model "diğerlerinden iyi olanı" buluyor; bu zemin üstüne eklenen avantaj ancak bir kısmını geri alıyor.
+
+**Araştırma (yeni veri kümesi: 892 bin anlık görüntü, 57 çıkış kuralı etiketi).**
+
+1. *Düşüş anlarında (ortalama <= -%0,5 ya da yükselen < %35) kazandıran hisse var mı?* Tek özellik sıralamaları (günlük değişim, göreli güç, 2-60 günlük getiri, RSI, oynaklık, ciro, hacim, mum yapısı; üst ve alt %10): hepsinin sonraki 2 gün getirisi ekside; en az kaybedenler düşük oynaklıklı ve yüksek cirolu hisseler (-%0,4 ile -%0,5). Düşenler toparlamıyor (en çok düşen %10: -%2,2). Altı model türü denendi (arındırılmış canlı hedef, mutlak hedef, yalnız düşüş anlarıyla eğitim, düz 2 gün hedefi, kesit sırası özellikleri, bunların mutlak hedeflisi): düşüş anlarında 1. sıranın neti -%0,9 ile +%0,2 arasında, ikinci yarıda hepsi ekside. Öğleden sonra düşüş anlarında da +%0,2 / -%0,1 (t 0,6 / -0,3). Sonuç: bu veriyle düşüş anında kazandıran seçim yok; piyasa süzgeci aynen kalır.
+
+2. *Kötü günlerde (düşüş trendi) ne oluyor?* 216 günün 137'si eşit ağırlıklı endeksin 20 günlük ortalamasının altında. Bu günlerde, an düşmüyorsa ve seçim öğleden sonraysa 1. sıra +%0,72 (100 işlem, t 2,1; çeyrekler +0,33 +0,57 +0,45 0,00). Son 5 günde piyasa %3'ten fazla düşmüş ve an düşmüyorsa +%1,04 (39 işlem). Yani kötü günde seçim, piyasanın o an düşmeyi bıraktığı öğleden sonra anında yapılır; düşerken yapılmaz.
+
+3. *Seçim saati (ana bulgu).* Düşüş anı dışında 1. sıranın işlem başına neti (üç tohum ortalaması model, canlı evren): 10:30 anı +%0,31 (t 0,9), 12:30 +%0,70, 14:30 +%1,14 (t 3,6), 16:30 +%1,41 (t 4,6; kazanan %69, dört çeyrek de artıda). Taban getiri saatten bağımsız (-%0,5): fark seçimin isabetinden geliyor. Aynı sıra 09.12'den beri model.json "anlar" tablosunda da görülüyordu. Eski kural günün ilk uygun anında (çoğunlukla sabah) seçip günlük sınırı dolduruyordu.
+
+4. *Hedef değişkeni.* Düz 2 günlük getiriyle eğitilen model sabah anlarında daha iyi (+%0,9), öğleden sonra aynı (+%1,1 / +%1,4); eşli fark t 1,3-1,9, kesin değil. Öğleden sonra kuralında fark kalmadığı için hedef değiştirilmedi.
+
+5. *Çıkış kuralı.* Başa baş stopu (+%3 görülünce stop girişe), s4/h8, 3 gün, stopsuz 2 gün: hiçbiri canlı kuraldan anlamlı iyi değil; stopsuz tutmak belirgin kötü. Değiştirilmedi.
+
+**Karar.** `rules.json secim.saat = [14, 15, 16]` (14:16, 15:16, 16:16 taramaları); 1. sıra, günde en çok 2, piyasa süzgeci, sığ/oynak tahta süzgeçleri aynen. Üretim betiğiyle ileri test (egit.py, 215 gün):
+
+| Kural | İşlem | İşlem başına net | Kazanan | Hedef / stop | Çeyrekler (günlük toplam) |
+|---|---|---|---|---|---|
+| Öğleden sonra, düşüş anı yok (yeni canlı kural) | 161 | +0,85 | %62 | %34 / %28 | +1,14 +1,10 +0,67 -0,38 |
+| Tüm gün içi anlar, düşüş anı yok (eski) | 225 | +0,23 | %55 | %32 / %39 | +0,89 +0,94 +0,54 -1,44 |
+| Yalnız sabah-öğlen | 196 | +0,21 | %55 | %31 / %39 | +1,17 +0,56 +0,55 -1,53 |
+| Öğleden sonra, süzgeçsiz | 264 | +0,51 | %58 | %31 / %33 | +1,16 +1,31 +0,99 -0,99 |
+| Yalnız 16:30 anı, günde 1 | 121 | +1,18 | %65 | %34 / %24 | +1,78 +0,63 +0,40 -0,17 |
+
+**Sınırlar (açıkça).** (a) Son çeyrekte (08.10-22.12) yeni kural da ekside (-0,38; araştırma çalıştırmasında +0,08): eski kuralın kaybını dörtte bire indiriyor ama bu dönemde kâr göstermiyor. (b) Eğitim anları 14:30 ve 16:30'dur; canlı taramalar 14:16, 15:16, 16:16: 15:16 iki ölçülen an arasında, doğrudan ölçülmedi. (c) Saat etkisi birkaç seçenek arasından seçildi; güveni artıran şey dört anın sıralı artması, iki modelde ve iki evrende aynı çıkması ve 09.12'den beri bağımsız görülmesi. (d) Öğrenme aşaması kuralı aynen: 30 sonuç ve artı net olmadan seçim öneri sayılmaz. 26.12 öncesi sonuçlar eski (sabah ağırlıklı) kuraldandır; son 60 seçim penceresi yeni kuralla doldukça ölçü yeni kuralı gösterir.
+
+**Giderilen hatalar.** (1) egit.py "seçim kuralı benzetimi" canlı kuralı izlemiyordu (piyasa süzgeci ve seçim saati yoktu): artık ilk satır canlı kuralın kendisi, yanında eski kural ve kıyas satırları; çeyrek dökümü eklendi. (2) model.json doğrulama metni sığ tahta eşiğini hâlâ "50 mn" yazıyordu: artık LIKIT_MIN ve OYNAK_MAX değerlerinden üretiliyor. (3) radar.py "SEÇİM SAATİ DEĞİL" açıklaması eskiydi. Açık pozisyonlara dokunulmadı.

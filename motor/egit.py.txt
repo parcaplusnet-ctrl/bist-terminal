@@ -152,7 +152,7 @@ def olc(sec, gunler=None, anlar=None, getiri=None):
             "ev_t": tv(g[::3]), "taban": round(float(b.mean()), 2), "gun": len(T), "son60": round(float(g[-60:].mean()), 2)}
 ust = lambda K: (lambda j: j[np.argsort(-P[j])[:K]])
 tum = olc(lambda j: j)
-dog = {"olcu": OLCU + "; saatlik anlık görüntüler (giriş o anın fiyatı), sığ tahta hariç (20 günlük ortalama ciro >= 50 mn TL)", "taban_ev": tum["ev"], "gun": len(tg), "ilk": tg[0], "son": tg[-1], "dönemler": [], "top": {}, "kademe": {}, "anlar": {}}
+dog = {"olcu": OLCU + f"; saatlik anlık görüntüler (giriş o anın fiyatı), sığ tahta hariç (20 günlük ortalama ciro >= {LIKIT_MIN / 1e6:.0f} mn TL, ATR/fiyat <= %{OYNAK_MAX * 100:.0f})", "taban_ev": tum["ev"], "gun": len(tg), "ilk": tg[0], "son": tg[-1], "dönemler": [], "top": {}, "kademe": {}, "anlar": {}}
 for q in (1, 2, 3, 5, 10):
     dog["kademe"][q] = olc(lambda j, q=q: j[np.argsort(-P[j])[:max(1, int(round(len(j) * q / 100)))]]); print("evrenin en iyi %%%d:" % q, dog["kademe"][q])
 for K in (1, 2, 3, 5, 10):
@@ -166,19 +166,28 @@ for a, b in zip(cuts[:-1], cuts[1:]):
     dog["dönemler"].append({"bas": str(ud[min(gs)]), "bit": str(ud[max(gs)]), "hedef": r["hedef"], "stop": r["stop"], "ev": r["ev"], "taban_ev": r["taban"], "ev1": r1["ev"]})
     print("dönem", dog["dönemler"][-1])
 # canlı seçim kuralının benzetimi (rules.json secim: her taramada yalnızca 1. sıra, günde en çok 2; aynı gün aynı hisse bir kez). Gün içi anlar (kapanış anı hariç).
-def politika(sira, ust_sinir):
+# 26.12: benzetim canlı kuralın tamamını izler: seçim saatleri (rules.json secim.saat → eğitim anları) ve piyasa süzgeci (düşüş anında seçim yok).
+_gmc = np.bincount(gi_, weights=X[:, ci]) / gs_; _gbr = np.bincount(gi_, weights=(X[:, ci] > 0)) / gs_; DUSUS_G = (_gmc <= -.005) | (_gbr < .35)   # radar.py _model_secim piyasa süzgeci ile aynı sınırlar
+def politika(sira, ust_sinir, anlar=(10, 12, 14, 16), suzgec=False, ad=None):
     gunluk = []; A = []
     for t in tgun:
         al = []; kd = set()
         for t_, a_, j in GR:
-            if t_ != t or a_ == 18 or len(al) >= ust_sinir: continue
+            if t_ != t or a_ not in anlar or len(al) >= ust_sinir: continue
+            if suzgec and DUSUS_G[gi_[j[0]]]: continue
             for q in j[np.argsort(-P[j])[:sira]]:
                 if len(al) < ust_sinir and KOD[q] not in kd: kd.add(KOD[q]); al.append(q)
         gunluk.append(ret[al].sum() if al else 0.0); A += al
-    A = np.array(A); g = np.array(gunluk)
-    return {"kural": f"her taramada ilk {sira} sıra, günde en çok {ust_sinir}", "islem": int(len(A)), "islem_basi_net": round(float(ret[A].mean()), 2), "hedef": round(float(y[A].mean() * 100), 1), "stop": round(float(s[A].mean() * 100), 1),
-            "gunluk_toplam": round(float(g.mean()), 2), "t": tv(g[::3]), "yari1": round(float(g[:len(g) // 2].mean()), 2), "yari2": round(float(g[len(g) // 2:].mean()), 2), "son60": round(float(g[-60:].mean()), 2)}
-dog["politika"] = [politika(1, 2), politika(1, 1), politika(3, 5)]
+    A = np.array(A, int); g = np.array(gunluk)
+    if not len(A): return {"kural": ad, "islem": 0}
+    return {"kural": ad or f"her taramada ilk {sira} sıra, günde en çok {ust_sinir}", "islem": int(len(A)), "islem_basi_net": round(float(ret[A].mean()), 2), "kazanan": round(float((ret[A] > 0).mean() * 100), 1), "hedef": round(float(y[A].mean() * 100), 1), "stop": round(float(s[A].mean() * 100), 1),
+            "gunluk_toplam": round(float(g.mean()), 2), "t": tv(g[::3]), "t_islem": tv(ret[A]), "yari1": round(float(g[:len(g) // 2].mean()), 2), "yari2": round(float(g[len(g) // 2:].mean()), 2), "son60": round(float(g[-60:].mean()), 2),
+            "ceyrek": [round(float(x.mean()), 2) for x in np.array_split(g, 4)]}
+dog["politika"] = [politika(1, 2, (14, 16), True, "CANLI KURAL: öğleden sonra anları (14:30, 16:30), düşüş anı yok, 1. sıra, günde en çok 2"),
+                   politika(1, 2, (10, 12, 14, 16), True, "eski kural (25.12'ye kadar): tüm gün içi anlar, düşüş anı yok, 1. sıra, günde en çok 2"),
+                   politika(1, 2, (10, 12), True, "yalnız sabah-öğlen anları (10:30, 12:30), düşüş anı yok"),
+                   politika(1, 2, (14, 16), False, "öğleden sonra anları, piyasa süzgeçsiz"),
+                   politika(1, 1, (16,), True, "yalnız 16:30 anı, düşüş anı yok, günde 1")]
 for p_ in dog["politika"]: print("seçim kuralı benzetimi", p_)
 def genis(E, adaylar):
     tb = dog["taban_ev"]; en = max(E[k]["ev"] - tb for k in adaylar); uy = [k for k in adaylar if E[k]["ev"] - tb > 0 and E[k]["ev"] - tb >= .5 * en]
