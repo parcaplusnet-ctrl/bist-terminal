@@ -1844,6 +1844,42 @@ function ozetCiz(){const H=$("hero");if(!H||!D)return;const C=H.querySelectorAll
    c.append(el("p","hf",`Bilgi içindir, öneri değildir. Sistem yalnızca 1. sıradaki hisseyi, haber ve piyasa süzgeçlerini geçerse seçer.${k.evren?" Puanlanan evren "+k.evren+" hisse.":""}`))}}}
 if(typeof D!=="undefined"&&D){try{ozetCiz()}catch(e){console.error(e)}}
 </script>
+<style id="ajanCss">
+#ajanK{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.ajan{position:absolute;left:0;top:0;display:flex;align-items:flex-start;will-change:transform;transition:transform var(--sure,2.4s) cubic-bezier(.45,.05,.25,1);opacity:.92}
+.ajan svg{width:18px;height:18px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
+.ajan span{margin:13px 0 0 -2px;padding:2px 8px 3px;border-radius:4px 10px 10px 10px;font:600 11px/1.35 var(--sans);letter-spacing:.01em;white-space:nowrap;color:#0b0f16;background:var(--renk);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+@media (max-width:640px){.ajan svg{width:15px;height:15px}.ajan span{font-size:10px;padding:1px 6px 2px;margin-top:11px}}
+</style>
+<script>
+/* Ajan imleçleri (26.12, kullanıcı isteği): her renkli ok sistemin bir ajanını temsil eder ve adını taşır. Yalnızca görseldir; tıklamayı engellemez (pointer-events:none). */
+(function(){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const AJ=[["Tarama ajanı","#82b4ec","scanP"],["Model ajanı","#b3a5f2","hero"],["Haber ajanı","#eba55c",null],["Kasa ajanı","#3ecb9c","kasaC"],["Risk ajanı","#f2707f","kasaC"],["Özellik laboratuvarı","#5fd0d6","ozSek"],["Hareket laboratuvarı","#f08fc8","hrkSek"],["Sektör ajanı","#d4b67a","skSek"]];
+ const dar=innerWidth<=640,L=dar?AJ.filter((_,i)=>i<5):AJ;
+ const k=document.createElement("div");k.id="ajanK";k.setAttribute("aria-hidden","true");
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function hedef(id){
+  const W=innerWidth,H=innerHeight,m=dar?70:130;
+  const e=id&&document.getElementById(id);
+  if(e&&Math.random()<.6){const r=e.getBoundingClientRect();
+   if(r.width>40&&r.bottom>60&&r.top<H-60){const x1=Math.max(8,r.left),x2=Math.min(W-m,r.right-20),y1=Math.max(8,r.top),y2=Math.min(H-40,r.bottom-10);
+    if(x2>x1&&y2>y1)return[rnd(x1,x2),rnd(y1,y2)]}}
+  return[rnd(8,Math.max(9,W-m)),rnd(8,Math.max(9,H-48))]}
+ L.forEach(([ad,renk,ev],i)=>{
+  const a=document.createElement("div");a.className="ajan";a.style.setProperty("--renk",renk);
+  a.innerHTML='<svg viewBox="0 0 18 18"><path d="M2 1.5 L15.5 8.2 L9.4 9.9 L7.2 16 Z" fill="'+renk+'" stroke="#0b0f16" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  const s=document.createElement("span");s.textContent=ad;a.append(s);
+  let p=hedef(null);a.style.transform="translate("+p[0]+"px,"+p[1]+"px)";k.append(a);
+  (function git(){
+   if(!document.hidden){const q=hedef(ev),uz=Math.hypot(q[0]-p[0],q[1]-p[1]),sure=Math.min(4.2,Math.max(1.1,uz/260))+rnd(0,.6);
+    a.style.setProperty("--sure",sure.toFixed(2)+"s");a.style.transform="translate("+q[0].toFixed(1)+"px,"+q[1].toFixed(1)+"px)";p=q;
+    setTimeout(git,sure*1000+rnd(500,2600))}
+   else setTimeout(git,1500)})();
+  });
+ (document.body||document.documentElement).append(k);
+})();
+</script>
 </body></html><!-- genel tarama 16.11 13:49 -->
 
 <!-- audit 16.11 -->
