@@ -1846,38 +1846,76 @@ if(typeof D!=="undefined"&&D){try{ozetCiz()}catch(e){console.error(e)}}
 </script>
 <style id="ajanCss">
 #ajanK{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
-.ajan{position:absolute;left:0;top:0;display:flex;align-items:flex-start;will-change:transform;transition:transform var(--sure,2.4s) cubic-bezier(.45,.05,.25,1);opacity:.92}
-.ajan svg{width:18px;height:18px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
-.ajan span{margin:13px 0 0 -2px;padding:2px 8px 3px;border-radius:4px 10px 10px 10px;font:600 11px/1.35 var(--sans);letter-spacing:.01em;white-space:nowrap;color:#0b0f16;background:var(--renk);box-shadow:0 2px 8px rgba(0,0,0,.45)}
-@media (max-width:640px){.ajan svg{width:15px;height:15px}.ajan span{font-size:10px;padding:1px 6px 2px;margin-top:11px}}
+.ajan{position:absolute;left:0;top:0;will-change:transform;transition:opacity .5s}
+.ajan svg{position:absolute;left:0;top:0;width:18px;height:18px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));transition:transform .09s}
+.ajan.tik svg{transform:scale(.8)}
+.ajan .ad{position:absolute;left:13px;top:15px;padding:2px 8px 3px;border-radius:4px 10px 10px 10px;font:600 11px/1.35 var(--sans);white-space:nowrap;color:#0b0f16;background:var(--renk);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.ajan .not{position:absolute;left:13px;top:38px;max-width:230px;padding:4px 9px 5px;border-radius:9px;font:500 11px/1.4 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg);background:var(--panel3);border:1px solid var(--renk);box-shadow:0 6px 18px rgba(0,0,0,.5);opacity:0;transform:translateY(-3px);transition:opacity .25s,transform .25s}
+.ajan.konus .not{opacity:1;transform:none}
+.ajan.sol .ad,.ajan.sol .not{left:auto;right:-4px}
+.ajan .hl{position:absolute;left:-9px;top:-9px;width:22px;height:22px;border-radius:50%;border:2px solid var(--renk);opacity:0}
+.ajan.tik .hl{animation:ajanTik .45s ease-out}
+@keyframes ajanTik{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+.ajan.bekle{opacity:.3}
+.ajan.bekle .ad{font-weight:500}
+@media (max-width:640px){.ajan svg{width:15px;height:15px}.ajan .ad{font-size:10px;padding:1px 6px 2px;top:13px;left:11px}.ajan .not{font-size:10px;top:32px;left:11px;max-width:170px}.ajan.bekle .ad{display:none}}
 </style>
 <script>
-/* Ajan imleçleri (26.12, kullanıcı isteği): her renkli ok sistemin bir ajanını temsil eder ve adını taşır. Yalnızca görseldir; tıklamayı engellemez (pointer-events:none). */
+/* Ajan imleçleri (26.12, kullanıcı isteği): her renkli ok sistemin bir ajanını temsil eder ve adını taşır. Oklar kendi işlerine ait gerçek satır ve kartlara gider,
+   orada durur, tıklar ve veri.json'daki gerçek değeri kısa bir notla söyler; işine ait hiçbir öğe ekranda değilse kenarda bekler. Yalnızca görseldir (pointer-events:none). */
 (function(){
  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const AJ=[["Tarama ajanı","#82b4ec","scanP"],["Model ajanı","#b3a5f2","hero"],["Haber ajanı","#eba55c",null],["Kasa ajanı","#3ecb9c","kasaC"],["Risk ajanı","#f2707f","kasaC"],["Özellik laboratuvarı","#5fd0d6","ozSek"],["Hareket laboratuvarı","#f08fc8","hrkSek"],["Sektör ajanı","#d4b67a","skSek"]];
- const dar=innerWidth<=640,L=dar?AJ.filter((_,i)=>i<5):AJ;
- const k=document.createElement("div");k.id="ajanK";k.setAttribute("aria-hidden","true");
- const rnd=(a,b)=>a+Math.random()*(b-a);
- function hedef(id){
-  const W=innerWidth,H=innerHeight,m=dar?70:130;
-  const e=id&&document.getElementById(id);
-  if(e&&Math.random()<.6){const r=e.getBoundingClientRect();
-   if(r.width>40&&r.bottom>60&&r.top<H-60){const x1=Math.max(8,r.left),x2=Math.min(W-m,r.right-20),y1=Math.max(8,r.top),y2=Math.min(H-40,r.bottom-10);
-    if(x2>x1&&y2>y1)return[rnd(x1,x2),rnd(y1,y2)]}}
-  return[rnd(8,Math.max(9,W-m)),rnd(8,Math.max(9,H-48))]}
- L.forEach(([ad,renk,ev],i)=>{
-  const a=document.createElement("div");a.className="ajan";a.style.setProperty("--renk",renk);
-  a.innerHTML='<svg viewBox="0 0 18 18"><path d="M2 1.5 L15.5 8.2 L9.4 9.9 L7.2 16 Z" fill="'+renk+'" stroke="#0b0f16" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-  const s=document.createElement("span");s.textContent=ad;a.append(s);
-  let p=hedef(null);a.style.transform="translate("+p[0]+"px,"+p[1]+"px)";k.append(a);
-  (function git(){
-   if(!document.hidden){const q=hedef(ev),uz=Math.hypot(q[0]-p[0],q[1]-p[1]),sure=Math.min(4.2,Math.max(1.1,uz/260))+rnd(0,.6);
-    a.style.setProperty("--sure",sure.toFixed(2)+"s");a.style.transform="translate("+q[0].toFixed(1)+"px,"+q[1].toFixed(1)+"px)";p=q;
-    setTimeout(git,sure*1000+rnd(500,2600))}
-   else setTimeout(git,1500)})();
-  });
- (document.body||document.documentElement).append(k);
+ const dar=innerWidth<=640,rnd=(a,b)=>a+Math.random()*(b-a),sec=a=>a[Math.floor(Math.random()*a.length)];
+ const veri=()=>{try{return typeof D!=="undefined"&&D?D:null}catch(e){return null}};
+ const tl=n=>Math.round(n).toLocaleString("tr-TR")+" ₺",isr=n=>(n>0?"+":"")+tl(n);
+ const kodOf=e=>{for(const x of e.querySelectorAll("b,button,a,span,td,th")){const t=(x.firstChild&&x.firstChild.nodeType===3?x.firstChild.nodeValue:x.childElementCount?"":x.textContent||"").trim();if(/^[A-Z][A-Z0-9]{3,5}$/.test(t))return t}return null};
+ const M3="#hero .hc:nth-of-type(3) li",M1="#hero .hc:nth-of-type(1)",M2="#hero .hc:nth-of-type(2)";
+ const AJ=[
+  ["Tarama ajanı","#82b4ec",[["#scanP",d=>d.son_tarama.taranan+" hisse tarandı"],["#live",d=>"Son tarama "+d.son_tarama.tarama],["#nxt",()=>"Sıradaki tarama bekleniyor"],["#bRows tbody tr",(d,e)=>kodOf(e)?kodOf(e)+" tarandı":null],["#clock",d=>"Veri "+d.guncelleme]]],
+  ["Model ajanı","#b3a5f2",[[M3,(d,e)=>{const k=kodOf(e),x=(d.kalite_kapisi.en_iyi||[]).find(y=>y[0]===k);return x?k+" skoru "+(x[1]>0?"+":"")+Number(x[1]).toFixed(2).replace(".",","):null}],[M3,d=>"Evren "+d.kalite_kapisi.evren+" hisse puanlandı"],[M1,d=>"Öğrenme "+d.ogrenme_asamasi.sonuc+" / "+d.ogrenme_asamasi.gerekli_sonuc+" sonuç"],["#mkT tbody tr",()=>"Canlı sınama ölçülüyor"]]],
+  ["Haber ajanı","#eba55c",[[M3,(d,e)=>{const k=kodOf(e);return k?(d.haber_olumsuz&&d.haber_olumsuz[k]?k+": olumsuz haber, elendi":k+": olumsuz haber kaydı yok"):null}],[M3,d=>Object.keys(d.haber_olumsuz||{}).length+" hisse haber nedeniyle elenmiş"],["#ksA tbody tr",(d,e)=>{const k=kodOf(e);return k?k+": olumsuz haber kaydı yok":null}]]],
+  ["Kasa ajanı","#3ecb9c",[["#ksA tbody tr",(d,e)=>{const k=kodOf(e),x=(d.kasa.acik||[]).find(y=>y.kod===k);return x?k+" açık: "+isr(x.kar_tl):null}],["#ksGun1",d=>"Bugün "+isr(d.kasa.ozet.gun_kar_tl)],["#ksTop2",d=>"Toplam "+isr(d.kasa.ozet.toplam_kar_tl)],["#ksIs",d=>d.kasa.ozet.islem+" işlem kapandı"],["#ksHr tbody tr",(d,e)=>kodOf(e)?kodOf(e)+" hareketi işlendi":null],["#ksNak",d=>"Nakit "+tl(d.kasa.ozet.nakit)]]],
+  ["Risk ajanı","#f2707f",[["#ksA tbody tr",(d,e)=>{const k=kodOf(e),x=(d.kasa.acik||[]).find(y=>y.kod===k);return x&&x.stop?k+" stop "+String(Number(x.stop).toFixed(2)).replace(".",","):null}],[M2,d=>"Piyasa süzgeci: "+(d.piyasa_suzgec.dusus?"düşüş, seçim yok":"geçti")],[M1,d=>"Stop oranı %"+Math.round(d.ogrenme_asamasi.stop*100)],["#ksAcik",d=>d.kasa.ozet.acik_sayi+" açık pozisyon izleniyor"]]],
+  ["Özellik laboratuvarı","#5fd0d6",[["#ozSek tbody tr",()=>"Özellik sınanıyor"],["#ozSek h2,#ozTag",d=>"Tur "+d.lab_ozellik.tur.tur+": "+d.lab_ozellik.tur.ozellik_toplam+" özellik"],["#ozSek",d=>d.lab_ozellik.tur.sayac.kullaniliyor+" özellik kullanımda"]]],
+  ["Hareket laboratuvarı","#f08fc8",[["#hrkT tbody tr",()=>"Hareket örüntüsü ölçülüyor"],["#hrkSek h2,#hrkTag",d=>d.hareket_lab.gun_sayisi+" gün gözlem"],["#srpSek tbody tr,#bykSek tbody tr",()=>"Büyük hareket inceleniyor"]]],
+  ["Sektör ajanı","#d4b67a",[["#skT tbody tr",()=>"Sektör gücü karşılaştırılıyor"],["#skSek h2,#skTag",()=>"Sektörler sıralandı"]]]];
+ const L=dar?AJ.slice(0,5):AJ;
+ const K=document.createElement("div");K.id="ajanK";K.setAttribute("aria-hidden","true");
+ const altB=()=>innerHeight-(dar?86:24);
+ function gorunur(e){if(!e||!e.getClientRects().length)return null;const r=e.getBoundingClientRect();return r.width>10&&r.height>6&&r.top>56&&r.bottom<altB()&&r.left>=0&&r.left<innerWidth-30?r:null}
+ function isBul(a){const d=veri();if(!d)return null;const H=[];
+  a.is.forEach(([q,f])=>{let E;try{E=[...document.querySelectorAll(q)].slice(0,40)}catch(e){return}E=E.filter(gorunur);if(E.length)H.push([sec(E),f])});
+  for(let n=0;n<4&&H.length;n++){const[e,f]=H.splice(Math.floor(Math.random()*H.length),1)[0];if(e===a.el)continue;let t=null;try{t=f(d,e)}catch(x){}if(t&&!/undefined|NaN|null/.test(t))return{e,t}}
+  return null}
+ const AL=L.map(([ad,renk,is],i)=>{
+  const n=document.createElement("div");n.className="ajan bekle";n.style.setProperty("--renk",renk);
+  n.innerHTML='<i class="hl"></i><svg viewBox="0 0 18 18"><path d="M2 1.5 L15.5 8.2 L9.4 9.9 L7.2 16 Z" fill="'+renk+'" stroke="#0b0f16" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  const s=document.createElement("span");s.className="ad";s.textContent=ad;const b=document.createElement("span");b.className="not";n.append(s,b);K.append(n);
+  const a={i,ad,is,n,s,b,x:innerWidth+40,y:120+i*40,durum:"dur",t0:0,sure:0,el:null,ox:0,oy:0,sonra:performance.now()+600+i*450};
+  return a});
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ function yola(a,hx,hy,simdi,sonraki){const uz=Math.hypot(hx-a.x,hy-a.y),e=rnd(-.22,.22)*uz,dx=(hx-a.x)/(uz||1),dy=(hy-a.y)/(uz||1);
+  a.p0=[a.x,a.y];a.p2=[hx,hy];a.p1=[(a.x+hx)/2-dy*e,(a.y+hy)/2+dx*e];a.t0=simdi;a.sure=Math.min(1700,320+uz*1.25)*rnd(.85,1.2);a.durum="git";a.ardi=sonraki}
+ function park(a,simdi){a.el=null;a.n.classList.add("bekle");a.n.classList.remove("konus","sol");a.s.textContent=a.ad;
+  const px=innerWidth-(dar?22:26),py=(dar?96:110)+a.i*(dar?30:34);if(Math.hypot(px-a.x,py-a.y)>6){a.n.classList.add("sol");yola(a,px,py,simdi,"park")}else{a.n.classList.add("sol");a.durum="park";a.sonra=simdi+rnd(1800,3200)}}
+ function basla(a,simdi){const g=isBul(a);if(!g){park(a,simdi);return}
+  const r=g.e.getBoundingClientRect();a.el=g.e;a.metin=g.t;a.ox=rnd(.12,Math.min(.7,160/Math.max(r.width,1)+.12));a.oy=rnd(.3,.7);
+  a.n.classList.remove("bekle","konus","sol");a.s.textContent=a.ad;yola(a,r.left+r.width*a.ox,r.top+r.height*a.oy,simdi,"var")}
+ function kare(simdi){
+  if(!document.hidden)for(const a of AL){
+   if(a.durum==="git"){let t=Math.min(1,(simdi-a.t0)/a.sure);
+    if(a.ardi==="var"&&a.el){const r=gorunur(a.el);if(!r){a.durum="dur";a.sonra=simdi;continue}a.p2=[r.left+r.width*a.ox,r.top+r.height*a.oy]}
+    const k=ease(t),u=1-k;a.x=u*u*a.p0[0]+2*u*k*a.p1[0]+k*k*a.p2[0];a.y=u*u*a.p0[1]+2*u*k*a.p1[1]+k*k*a.p2[1];
+    if(t>=1){if(a.ardi==="var"){a.durum="oku";a.sonra=simdi+rnd(350,900)}else{a.durum="park";a.sonra=simdi+rnd(1800,3200)}}}
+   else if(a.durum==="oku"||a.durum==="konus"){const r=gorunur(a.el);
+    if(!r){a.n.classList.remove("konus");a.durum="dur";a.sonra=simdi+200}
+    else{a.x=r.left+r.width*a.ox+Math.sin(simdi/420+a.i)*1.2;a.y=r.top+r.height*a.oy+Math.cos(simdi/510+a.i)*1;
+     if(simdi>=a.sonra){if(a.durum==="oku"){a.n.classList.add("tik");setTimeout(()=>a.n.classList.remove("tik"),460);a.b.textContent=a.metin;a.n.classList.toggle("sol",a.x>innerWidth-(dar?190:260));a.n.classList.add("konus");a.durum="konus";a.sonra=simdi+rnd(2400,3800)}
+      else{a.n.classList.remove("konus");a.durum="dur";a.sonra=simdi+rnd(250,1100)}}}}
+   else if(simdi>=a.sonra)basla(a,simdi);
+   a.n.style.transform="translate("+a.x.toFixed(1)+"px,"+a.y.toFixed(1)+"px)"}
+  requestAnimationFrame(kare)}
+ (document.body||document.documentElement).append(K);requestAnimationFrame(kare);
 })();
 </script>
 </body></html><!-- genel tarama 16.11 13:49 -->
