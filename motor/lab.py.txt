@@ -85,7 +85,6 @@ def gostergeler(df):
     f["dist250"] = c / h.rolling(250, min_periods=120).max() - 1; f["dist_dip20"] = c / l.rolling(20).min() - 1
     rg = (h - l).replace(0, np.nan); f["clpos"] = (c - l) / rg; f["govde"] = (c - o) / o; f["bosluk"] = o / c.shift() - 1
     f["ust_fitil"] = (h - np.maximum(o, c)) / rg; f["alt_fitil"] = (np.minimum(o, c) - l) / rg
-    f["ic_gun"] = ((h < h.shift()) & (l > l.shift())).astype(float)
     up = (c > c.shift()).astype(int); f["seri_yukari"] = up.groupby((up != up.shift()).cumsum()).cumsum() * up
     dn = (c < c.shift()).astype(int); f["seri_asagi"] = dn.groupby((dn != dn.shift()).cumsum()).cumsum() * dn
     ll, hh = l.rolling(14).min(), h.rolling(14).max(); f["stoch"] = (c - ll) / (hh - ll).replace(0, np.nan) * 100; f["stoch_d"] = f.stoch.diff()
@@ -224,9 +223,6 @@ def kutuphane():
     ek("sert_dusus_hacimli_yesil", "Son 5 günde -%8 ve fazla düşmüş, bugün hacim 1,3 katı ve üstü yeşil kapanış (sert düşüş sonrası hacimli tepki)", lambda d: (d.ret5 <= -0.08) & (d.rv >= 1.3) & (d.govde > 0))
     ek("trend_geri_cekilme_rsi_orta", "EMA dizilimi yukarı, ADX 25 üstü, RSI 40-55 arası ve yukarı dönüyor (güçlü trendde geri çekilme)", lambda d: (d.ema20 < 0.03) & (d.ema50 < 0) & (d.ema50 > d.ema200) & (d.adx > 25) & (d.rsi >= 40) & (d.rsi < 55) & (d.rsi_d > 0))
     ek("alt_bant_guclu_kapanis", "Alt Bollinger bandına yakın (%B 0,1 altı bir önceki mumda) ve bugün aralığın üst %30'unda yeşil kapanış", lambda d: (d.pctb.shift(1) < 0.1) & (d.clpos >= 0.7) & (d.govde > 0))
-    ek("bosluk_asagi_guclu_toparlama", "Güne -%1 ve altı boşlukla açıldı ama aralığın üst %20'sinde yeşil kapandı (satışı geri alan alıcı)", lambda d: (d.bosluk <= -0.01) & (d.clpos >= 0.8) & (d.govde > 0))
-    ek("ic_gun_ema50_ustu_sessiz", "İç gün (aralık dünün içinde), hacim ortalamanın altında (0,8x), fiyat EMA50 üstünde (trend içi sessiz duraklama)", lambda d: (d.ic_gun > 0) & (d.rv < 0.8) & (d.ema50 < 0))
-    ek("yesil_seri_ema20_yakin", "3+ gün üst üste yeşil kapanış ve fiyat EMA20'nin %0-%3 üstünde (ısınmadan süren yükseliş)", lambda d: (d.seri_yukari >= 3) & (d.ema20 < 0) & (d.ema20 > -0.03))
     return B
 
 # ------------------------------------------------------------------ ana akış
