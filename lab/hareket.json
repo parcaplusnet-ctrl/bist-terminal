@@ -12762,7 +12762,7 @@
    ]
   }
  },
- "guncelleme": "28.12 14:18",
+ "guncelleme": "28.12 15:18",
  "gun_sayisi": 27,
  "nedenler": {
   "GUNDG": {
@@ -18613,6 +18613,10 @@
   ],
   "2026-12-28|VESTL": [
    {
+    "ts": 1798457931,
+    "baslik": "Vestel Elektronik, Finansal Yeniden Yapılandırma sürecinde Türk finans kuruluşlarıyla yürütülen müzakerelerin tamamlandığını açıkladı-KAP"
+   },
+   {
     "ts": 1798431864,
     "baslik": "Vadeli İşlem ve Opsiyon Piyasasında işlem görmekte olan Astor Enerji ve Vestel Elektronik pay vadeli işlem sözleşmelerinde yeni vade ayların"
    },
@@ -18655,10 +18659,6 @@
    {
     "ts": 1794548401,
     "baslik": "Zorlu Holding'in yeni Yönetim Kurulu Başkanı Olgun Zorlu oldu"
-   },
-   {
-    "ts": 1794542363,
-    "baslik": "Vestel Elektronik Yönetim Kurulu Başkanlığı görevine Olgun Zorlu atandı"
    }
   ],
   "2026-12-28|LYDHO": [
