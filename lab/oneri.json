@@ -1,47 +1,5 @@
 [
  {
-  "id": "ust_fitil_asildi",
-  "aciklama": "Önceki gün uzun üst fitil (satış baskısı) vardı, bugün yükselip günün üst %30'unda kapandı",
-  "kod": "ek(\"ust_fitil_asildi\", \"Önceki gün uzun üst fitil (satış baskısı) vardı, bugün yükselip günün üst %30'unda kapandı\", lambda d: (d.ust_fitil.shift(1) >= 0.5) & (d.ret1 > 0) & (d.clpos >= 0.7))",
-  "tarih": "10.12",
-  "ilk_olcum": {
-   "oran": 0.2744,
-   "stop": 0.3706,
-   "fark": 0.0432,
-   "getiri_fark": 0.285,
-   "ornek": 24971,
-   "durum": "test"
-  }
- },
- {
-  "id": "ust_bant_sakin_hacimli",
-  "aciklama": "Bollinger üst bandının %80-%100 bölgesinde, oynaklık %3 altı, hacim ortalama üstü ve fiyat EMA20 üstünde",
-  "kod": "ek(\"ust_bant_sakin_hacimli\", \"Bollinger üst bandının %80-%100 bölgesinde, oynaklık %3 altı, hacim ortalama üstü ve fiyat EMA20 üstünde\", lambda d: (d.pctb >= 0.8) & (d.pctb <= 1.0) & (d.atrp < 0.03) & (d.rv >= 1.0) & (d.ema20 < 0))",
-  "tarih": "10.12",
-  "ilk_olcum": {
-   "oran": 0.1749,
-   "stop": 0.2128,
-   "fark": -0.0563,
-   "getiri_fark": 0.261,
-   "ornek": 5785,
-   "durum": "elendi"
-  }
- },
- {
-  "id": "iki_kirmizi_sonra_hacimli_yesil",
-  "aciklama": "Önceki 2 gün düşüşle kapandı, bugün +%1 üstü yeşil kapanış ve hacim ortalama üstü",
-  "kod": "ek(\"iki_kirmizi_sonra_hacimli_yesil\", \"Önceki 2 gün düşüşle kapandı, bugün +%1 üstü yeşil kapanış ve hacim ortalama üstü\", lambda d: (d.ret1.shift(1) < 0) & (d.ret1.shift(2) < 0) & (d.ret1 >= 0.01) & (d.rv >= 1.0))",
-  "tarih": "11.12",
-  "ilk_olcum": {
-   "oran": 0.2633,
-   "stop": 0.4336,
-   "fark": 0.0323,
-   "getiri_fark": 0.043,
-   "ornek": 20164,
-   "durum": "test"
-  }
- },
- {
   "id": "ema5_geri_alindi_dipte",
   "aciklama": "Fiyat EMA20'nin %5+ altındayken EMA5 üstüne çıktı ve gün yükseğine yakın (üst %30) kapattı",
   "kod": "ek(\"ema5_geri_alindi_dipte\", \"Fiyat EMA20'nin %5+ altındayken EMA5 üstüne çıktı ve gün yükseğine yakın (üst %30) kapattı\", lambda d: (d.ema20 >= 0.05) & (d.ema5 < 0) & (d.clpos >= 0.7))",
@@ -417,6 +375,48 @@
    "getiri_fark": -0.225,
    "ornek": 4621,
    "durum": "elendi"
+  }
+ },
+ {
+  "id": "bosluk_asagi_guclu_toparlama",
+  "aciklama": "Güne -%1 ve altı boşlukla açıldı ama aralığın üst %20'sinde yeşil kapandı (satışı geri alan alıcı)",
+  "kod": "ek(\"bosluk_asagi_guclu_toparlama\", \"Güne -%1 ve altı boşlukla açıldı ama aralığın üst %20'sinde yeşil kapandı (satışı geri alan alıcı)\", lambda d: (d.bosluk <= -0.01) & (d.clpos >= 0.8) & (d.govde > 0))",
+  "tarih": "28.12",
+  "ilk_olcum": {
+   "oran": 0.237,
+   "stop": 0.4718,
+   "fark": 0.0062,
+   "getiri_fark": -0.206,
+   "ornek": 9530,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "ic_gun_ema50_ustu_sessiz",
+  "aciklama": "İç gün (aralık dünün içinde), hacim ortalamanın altında (0,8x), fiyat EMA50 üstünde (trend içi sessiz duraklama)",
+  "kod": "f[\"ic_gun\"] = ((h < h.shift()) & (l > l.shift())).astype(float)  # gostergeler\nek(\"ic_gun_ema50_ustu_sessiz\", \"İç gün (aralık dünün içinde), hacim ortalamanın altında (0,8x), fiyat EMA50 üstünde (trend içi sessiz duraklama)\", lambda d: (d.ic_gun > 0) & (d.rv < 0.8) & (d.ema50 < 0))",
+  "tarih": "28.12",
+  "ilk_olcum": {
+   "oran": 0.2562,
+   "stop": 0.3935,
+   "fark": 0.0254,
+   "getiri_fark": 0.124,
+   "ornek": 25586,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "yesil_seri_ema20_yakin",
+  "aciklama": "3+ gün üst üste yeşil kapanış ve fiyat EMA20'nin %0-%3 üstünde (ısınmadan süren yükseliş)",
+  "kod": "ek(\"yesil_seri_ema20_yakin\", \"3+ gün üst üste yeşil kapanış ve fiyat EMA20'nin %0-%3 üstünde (ısınmadan süren yükseliş)\", lambda d: (d.seri_yukari >= 3) & (d.ema20 < 0) & (d.ema20 > -0.03))",
+  "tarih": "28.12",
+  "ilk_olcum": {
+   "oran": 0.2192,
+   "stop": 0.3363,
+   "fark": -0.0116,
+   "getiri_fark": 0.111,
+   "ornek": 11616,
+   "durum": "test"
   }
  }
 ]

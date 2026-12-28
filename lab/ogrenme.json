@@ -166,5 +166,11 @@
   "tarih": "25.12",
   "bulgu": "Özellik laboratuvarı: tur 57, 959 özellik ölçüldü, 17 kullanılıyor, 823 test, 37 elendi, 82 az örnek. Bugün (genis_alim koşulu tutmadığı için) 0 hisse lab puanı aldı. Durum değişimi yok (17 kullanılıyor aynı). En iyi yeni tek özellik: fitilsiz_hacimli_kapanis (+%5 oranı %28,7, taban %23,1).",
   "degisiklik": "3 yeni özellik önerildi: seri_dusus_hacimli_yesil (oran %25,2, fark +2,1 puan, test), fitilsiz_hacimli_kapanis (oran %28,7, fark +5,7 puan, ileri test +7,8, test), dip_birikim_obv_cmf (oran %16,6, fark -6,5 puan, elendi)."
+ },
+ {
+  "no": 29,
+  "tarih": "28.12",
+  "bulgu": "Özellik laboratuvarı: tur 59, 963 özellik ölçüldü (1866 grafik: 622 günlük, 622 1S, 622 4S), 17 özellik kullanılıyor, durum değişimi yok. En iyi kullanılan kombinasyon: genis_alim + ATR %8+ + gün +%5/+%9,5 (+%5 oranı %40, taban %23, 610 örnek). Bugün lab puanı taşıyan hisse yok.",
+  "degisim": "3 yeni özellik önerildi: bosluk_asagi_guclu_toparlama (fark +0,6 puan, ileri test +5,5), ic_gun_ema50_ustu_sessiz (fark +2,5), yesil_seri_ema20_yakin (fark -1,2); üçü de şimdilik test aşamasında, onay bekliyor."
  }
 ]
