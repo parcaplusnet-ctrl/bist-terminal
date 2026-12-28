@@ -12762,7 +12762,7 @@
    ]
   }
  },
- "guncelleme": "28.12 15:18",
+ "guncelleme": "28.12 16:18",
  "gun_sayisi": 27,
  "nedenler": {
   "GUNDG": {
@@ -18613,6 +18613,10 @@
   ],
   "2026-12-28|VESTL": [
    {
+    "ts": 1798461419,
+    "baslik": "Vestel, bankalar birliğiyle finansal yeniden yapılandırma için anlaşma sağladı"
+   },
+   {
     "ts": 1798457931,
     "baslik": "Vestel Elektronik, Finansal Yeniden Yapılandırma sürecinde Türk finans kuruluşlarıyla yürütülen müzakerelerin tamamlandığını açıkladı-KAP"
    },
@@ -18655,10 +18659,6 @@
    {
     "ts": 1794974378,
     "baslik": "Fitch, Vestel Elektronik'in \"CCC-\" olan Uzun Vadeli Yerel ve Yabancı Para Cinsinden kredi notunu \"C\" olarak revize etti"
-   },
-   {
-    "ts": 1794548401,
-    "baslik": "Zorlu Holding'in yeni Yönetim Kurulu Başkanı Olgun Zorlu oldu"
    }
   ],
   "2026-12-28|LYDHO": [
