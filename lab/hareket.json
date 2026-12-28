@@ -13247,7 +13247,7 @@
    ]
   }
  },
- "guncelleme": "28.12 18:18",
+ "guncelleme": "28.12 21:46",
  "gun_sayisi": 28,
  "nedenler": {
   "GUNDG": {
@@ -13347,7 +13347,7 @@
    "neden": "haber yok: teknik ya da spekülatif hareket"
   },
   "AVOD": {
-   "tarih": "2026-12-25",
+   "tarih": "2026-12-28",
    "neden": "haber yok: teknik ya da spekülatif hareket"
   },
   "RALYH": {
@@ -13355,8 +13355,8 @@
    "neden": "haber yok: teknik ya da spekülatif hareket"
   },
   "YYAPI": {
-   "tarih": "2026-12-25",
-   "neden": "olumlu: 17.12 Yeşil Global Enerji paylarını geri alma kararı (eski haber)"
+   "tarih": "2026-12-28",
+   "neden": "olumlu: 17.12 Yeşil Global Enerji paylarını geri alma kararı"
   },
   "BARMA": {
    "tarih": "2026-12-25",
@@ -13384,6 +13384,78 @@
   },
   "ISVEA": {
    "tarih": "2026-12-25",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "KPEKS": {
+   "tarih": "2026-12-28",
+   "neden": "olumlu: 28.12 ST şok tüpü CE belgelendirmesi tamamlandı, ANFO tesisi için \"ÇED Gerekli Değildir\" kararı"
+  },
+  "MANAS": {
+   "tarih": "2026-12-28",
+   "neden": "olumlu: 25.12 Kocaeli Su ve Kanalizasyon İdaresi ihalesi için sözleşme imzalandı"
+  },
+  "NETAS": {
+   "tarih": "2026-12-28",
+   "neden": "olumlu: 17.12 Set Top Box ve sabit kablosuz erişim satışı bildirimi"
+  },
+  "ASTOR": {
+   "tarih": "2026-12-28",
+   "neden": "olumsuz: 23.12 Yıldız Pazar için yeniden değerlendirme başvurusu uygun bulunmadı (bugün yükseliş, vadeli işlem vade ayı duyurusu 28.12)"
+  },
+  "SERNT": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "ETYAT": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "FENER": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "BJKAS": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "EDATA": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "EGEPO": {
+   "tarih": "2026-12-28",
+   "neden": "olumlu: 21.12 pay geri alım programı başlatıldı (bugün düşüş, haber açıklamıyor)"
+  },
+  "USHOL": {
+   "tarih": "2026-12-28",
+   "neden": "olumsuz: 18.12 VBTS kapsamında 15 Ocak seans sonuna kadar açığa satışa ve kredili işleme kapatıldı"
+  },
+  "IZFAS": {
+   "tarih": "2026-12-28",
+   "neden": "olumsuz: 01.12 SPK manipülasyon suç duyurusu haberi (eski, doğrudan bağı belirsiz)"
+  },
+  "ORZAX": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket (yalnız aracı kurum toplantı notları ve 09.12 geri alım sözleri)"
+  },
+  "GENIL": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "ECILC": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "MEDTR": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "DEVA": {
+   "tarih": "2026-12-28",
+   "neden": "haber yok: teknik ya da spekülatif hareket"
+  },
+  "ECZYT": {
+   "tarih": "2026-12-28",
    "neden": "haber yok: teknik ya da spekülatif hareket"
   }
  },
@@ -19459,223 +19531,259 @@
  ],
  "oto_seri": {
   "gün=<-%3": {
-   "gun": "2026-12-25",
-   "sayi": 19
+   "gun": "2026-12-28",
+   "sayi": 20
   },
   "3P kriter=0-3|gün=<-%3": {
-   "gun": "2026-12-25",
-   "sayi": 18
+   "gun": "2026-12-28",
+   "sayi": 19
   },
   "1 ay zirve=zirveye >%15|gün=<-%3": {
-   "gun": "2026-12-25",
-   "sayi": 18
+   "gun": "2026-12-28",
+   "sayi": 19
   },
   "gün=<-%3|modül Trend=0": {
-   "gun": "2026-12-25",
-   "sayi": 18
+   "gun": "2026-12-28",
+   "sayi": 19
   },
   "gün=<-%3|modül Hacim=0": {
-   "gun": "2026-12-25",
-   "sayi": 15
+   "gun": "2026-12-28",
+   "sayi": 16
   },
   "gün=<-%3|teknik 1S=Güçlü Sat": {
-   "gun": "2026-12-25",
-   "sayi": 15
+   "gun": "2026-12-28",
+   "sayi": 16
   },
   "gün=<-%3|piyasa değeri=<1,5 mlr": {
-   "gun": "2026-12-25",
-   "sayi": 15
+   "gun": "2026-12-28",
+   "sayi": 16
   },
   "1 ay=<-%10|gün=<-%3": {
-   "gun": "2026-12-25",
-   "sayi": 12
+   "gun": "2026-12-28",
+   "sayi": 13
   },
   "gün=-%3/-%1|likidite (günlük ciro)=<5 mn": {
-   "gun": "2026-12-25",
-   "sayi": 12
+   "gun": "2026-12-28",
+   "sayi": 13
   },
   "modül Hacim=+|teknik 4S=Al": {
-   "gun": "2026-12-25",
-   "sayi": 10
+   "gun": "2026-12-28",
+   "sayi": 11
   },
   "likidite (günlük ciro)=<5 mn|teknik 4S=Güçlü Sat": {
-   "gun": "2026-12-25",
-   "sayi": 10
+   "gun": "2026-12-28",
+   "sayi": 11
   },
   "gün=+%1/+%3|hafta=≥+%10": {
-   "gun": "2026-12-25",
-   "sayi": 9
+   "gun": "2026-12-28",
+   "sayi": 10
   },
   "piyasa değeri=1,5-10 mlr|puan=6-7": {
-   "gun": "2026-12-25",
-   "sayi": 9
+   "gun": "2026-12-28",
+   "sayi": 10
   },
   "RSI G=45-55|hacim=1,5-3x": {
-   "gun": "2026-12-25",
-   "sayi": 6
+   "gun": "2026-12-28",
+   "sayi": 7
   },
   "gün=+%4,7/+%9,5": {
-   "gun": "2026-12-25",
-   "sayi": 5
+   "gun": "2026-12-28",
+   "sayi": 6
   },
   "gün=+%4,7/+%9,5|modül Dip=+": {
-   "gun": "2026-12-25",
-   "sayi": 5
+   "gun": "2026-12-28",
+   "sayi": 6
   },
   "hafta=≥+%10|teknik 4S=Al": {
-   "gun": "2026-12-25",
-   "sayi": 4
-  },
-  "gün=+%3/+%4,7": {
-   "gun": "2026-12-25",
-   "sayi": 4
+   "gun": "2026-12-28",
+   "sayi": 5
   },
   "sinyal=hacimle yükseldi": {
-   "gun": "2026-12-25",
-   "sayi": 4
-  },
-  "gün=+%3/+%4,7|radar uygun=hayır": {
-   "gun": "2026-12-25",
-   "sayi": 4
+   "gun": "2026-12-28",
+   "sayi": 5
   },
   "gün=<-%3|likidite (günlük ciro)=<5 mn": {
-   "gun": "2026-12-25",
-   "sayi": 4
+   "gun": "2026-12-28",
+   "sayi": 5
   },
   "gün=+%4,7/+%9,5|teknik 4S=Al": {
-   "gun": "2026-12-25",
-   "sayi": 4
+   "gun": "2026-12-28",
+   "sayi": 5
   },
   "gün=<-%3|teknik G=Güçlü Sat": {
-   "gun": "2026-12-25",
-   "sayi": 4
-  },
-  "hacim=≥3x|puan=<3": {
-   "gun": "2026-12-25",
-   "sayi": 4
-  },
-  "1 ay=-%10/0|RSI G=55-65": {
-   "gun": "2026-12-25",
-   "sayi": 4
-  },
-  "3P kriter=0-3|hacim=≥3x": {
-   "gun": "2026-12-25",
-   "sayi": 4
+   "gun": "2026-12-28",
+   "sayi": 5
   },
   "1 ay zirve=zirveye %5-15|hafta=≥+%10": {
-   "gun": "2026-12-25",
-   "sayi": 3
+   "gun": "2026-12-28",
+   "sayi": 4
   },
   "gün=<-%3|teknik 4S=Güçlü Sat": {
-   "gun": "2026-12-25",
-   "sayi": 3
+   "gun": "2026-12-28",
+   "sayi": 4
   },
   "gün=<-%3|hafta=<-%5": {
-   "gun": "2026-12-25",
-   "sayi": 3
+   "gun": "2026-12-28",
+   "sayi": 4
   },
   "gün=<-%3|hacim=<0,5x": {
-   "gun": "2026-12-25",
-   "sayi": 3
+   "gun": "2026-12-28",
+   "sayi": 4
   },
   "hafta=≥+%10|teknik G=Al": {
-   "gun": "2026-12-25",
-   "sayi": 3
+   "gun": "2026-12-28",
+   "sayi": 4
   },
   "hacim=≥3x|modül Hacim=+": {
-   "gun": "2026-12-25",
-   "sayi": 3
+   "gun": "2026-12-28",
+   "sayi": 4
   },
   "RSI G=<30|gün=<-%3": {
-   "gun": "2026-12-25",
-   "sayi": 3
-  },
-  "1 ay=-%10/0|hafta=≥+%10": {
-   "gun": "2026-12-25",
-   "sayi": 3
-  },
-  "3P kriter=8-10|hafta=≥+%10": {
-   "gun": "2026-12-25",
-   "sayi": 2
-  },
-  "hafta=≥+%10|teknik 1S=Al": {
-   "gun": "2026-12-25",
-   "sayi": 2
+   "gun": "2026-12-28",
+   "sayi": 4
   },
   "hafta=≥+%10|piyasa değeri=1,5-10 mlr": {
-   "gun": "2026-12-25",
-   "sayi": 2
+   "gun": "2026-12-28",
+   "sayi": 3
   },
   "modül Hacim=+|modül RSI-MACD=+": {
-   "gun": "2026-12-25",
-   "sayi": 2
-  },
-  "hafta=≥+%10|likidite (günlük ciro)=20-50 mn": {
-   "gun": "2026-12-25",
-   "sayi": 2
+   "gun": "2026-12-28",
+   "sayi": 3
   },
   "1 ay=≥+%25|teknik G=Al": {
-   "gun": "2026-12-25",
-   "sayi": 2
+   "gun": "2026-12-28",
+   "sayi": 3
   },
   "1 ay zirve=zirveye >%15|teknik 4S=Al": {
-   "gun": "2026-12-25",
-   "sayi": 2
+   "gun": "2026-12-28",
+   "sayi": 3
   },
   "RSI 1S=70-82|teknik 1S=Güçlü Al": {
-   "gun": "2026-12-25",
-   "sayi": 2
-  },
-  "likidite (günlük ciro)=50-100 mn|teknik G=Nötr": {
-   "gun": "2026-12-25",
-   "sayi": 2
-  },
-  "3P kriter=11-12|teknik 1S=Güçlü Al": {
-   "gun": "2026-12-25",
-   "sayi": 2
+   "gun": "2026-12-28",
+   "sayi": 3
   },
   "likidite (günlük ciro)=50-100 mn|teknik 4S=Al": {
-   "gun": "2026-12-25",
-   "sayi": 2
+   "gun": "2026-12-28",
+   "sayi": 3
   },
   "3P kriter=8-10|likidite (günlük ciro)=50-100 mn": {
-   "gun": "2026-12-25",
-   "sayi": 2
+   "gun": "2026-12-28",
+   "sayi": 3
   },
   "3P kriter=8-10|gün=+%1/+%3": {
-   "gun": "2026-12-25",
-   "sayi": 2
-  },
-  "gün=+%3/+%4,7|modül Dip=0": {
-   "gun": "2026-12-25",
-   "sayi": 1
+   "gun": "2026-12-28",
+   "sayi": 3
   },
   "RSI G=30-45|gün=+%3/+%4,7": {
-   "gun": "2026-12-25",
-   "sayi": 1
+   "gun": "2026-12-28",
+   "sayi": 2
   },
   "gün=<-%3|likidite (günlük ciro)=5-20 mn": {
-   "gun": "2026-12-25",
-   "sayi": 1
+   "gun": "2026-12-28",
+   "sayi": 2
   },
   "1 ay zirve=zirveye %5-15|RSI G=55-65": {
-   "gun": "2026-12-25",
-   "sayi": 1
+   "gun": "2026-12-28",
+   "sayi": 2
   },
   "hafta=≥+%10|puan=6-7": {
-   "gun": "2026-12-25",
+   "gun": "2026-12-28",
+   "sayi": 2
+  },
+  "RSI 1S=30-50|gün=<-%3": {
+   "gun": "2026-12-28",
    "sayi": 1
   },
-  "gün=+%1/+%3|modül Trend=0": {
-   "gun": "2026-12-25",
+  "modül Hacim=+|teknik 1S=Al": {
+   "gun": "2026-12-28",
    "sayi": 1
   },
-  "gün=+%1/+%3|teknik G=Nötr": {
-   "gun": "2026-12-25",
+  "1 ay=≥+%25|modül Dip=+": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "gün=+%4,7/+%9,5|hafta=≥+%10": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "1 ay=+%10/+%25|hafta=≥+%10": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "3P kriter=11-12|hafta=≥+%10": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "1 ay zirve=zirveye %5-15|1 ay=≥+%25": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "hacim=≥3x|teknik 4S=Al": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "3P kriter=11-12|piyasa değeri=1,5-10 mlr": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "likidite (günlük ciro)=5-20 mn|modül Hacim=+": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "RSI G=30-45|gün=+%4,7/+%9,5": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "gün=+%4,7/+%9,5|teknik 1S=Güçlü Al": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "modül Hacim=+|puan=6-7": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "gün=+%4,7/+%9,5|hacim=≥3x": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "hafta=+%5/+%10|modül Trend=0": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "RSI G=65-75|günlük trend=aşağı": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "1 ay=≥+%25|RSI G=65-75": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "RSI G=<30|modül Hacim=+": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "gün=+%1/+%3|hacim=1,5-3x": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "RSI 1S=<30|piyasa değeri=<1,5 mlr": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "RSI 1S=<30|likidite (günlük ciro)=<5 mn": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "likidite (günlük ciro)=<5 mn|teknik G=Güçlü Sat": {
+   "gun": "2026-12-28",
+   "sayi": 1
+  },
+  "likidite (günlük ciro)=50-100 mn|teknik 1S=Al": {
+   "gun": "2026-12-28",
    "sayi": 1
   }
  },
- "oto_son": "25.12 21:47",
+ "oto_son": "28.12 21:46",
  "oto_yasak": {
   "1 ay=≥+%25": "15.12 21:46"
  }
