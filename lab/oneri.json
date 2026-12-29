@@ -1,33 +1,5 @@
 [
  {
-  "id": "ema5_geri_alindi_dipte",
-  "aciklama": "Fiyat EMA20'nin %5+ altındayken EMA5 üstüne çıktı ve gün yükseğine yakın (üst %30) kapattı",
-  "kod": "ek(\"ema5_geri_alindi_dipte\", \"Fiyat EMA20'nin %5+ altındayken EMA5 üstüne çıktı ve gün yükseğine yakın (üst %30) kapattı\", lambda d: (d.ema20 >= 0.05) & (d.ema5 < 0) & (d.clpos >= 0.7))",
-  "tarih": "11.12",
-  "ilk_olcum": {
-   "oran": 0.2973,
-   "stop": 0.4351,
-   "fark": 0.0663,
-   "getiri_fark": 0.208,
-   "ornek": 4245,
-   "durum": "test"
-  }
- },
- {
-  "id": "zayif_piyasada_guclu_kapanis",
-  "aciklama": "Hisselerin %35'ten azının yükseldiği günde hisse yükseldi ve gün yükseğine yakın (üst %30) kapattı",
-  "kod": "ek(\"zayif_piyasada_guclu_kapanis\", \"Hisselerin %35'ten azının yükseldiği günde hisse yükseldi ve gün yükseğine yakın (üst %30) kapattı\", lambda d: (d.genislik < 0.35) & (d.ret1 > 0) & (d.clpos >= 0.7), kaynak=\"P\")",
-  "tarih": "14.12",
-  "ilk_olcum": {
-   "oran": 0.2359,
-   "stop": 0.4988,
-   "fark": 0.005,
-   "getiri_fark": -0.29,
-   "ornek": 16487,
-   "durum": "test"
-  }
- },
- {
   "id": "satis_kurudu_dondu",
   "aciklama": "5 günde -%8 ve fazla düşmüş, hacim ortalamanın %80'inin altına inmiş ve bugün yükseldi",
   "kod": "ek(\"satis_kurudu_dondu\", \"5 günde -%8 ve fazla düşmüş, hacim ortalamanın %80'inin altına inmiş ve bugün yükseldi\", lambda d: (d.ret5 <= -0.08) & (d.rv < 0.8) & (d.ret1 > 0))",
@@ -416,6 +388,34 @@
    "fark": -0.0116,
    "getiri_fark": 0.111,
    "ornek": 11616,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "adx_dusuk_yeni_tepe55",
+  "aciklama": "Trend zayıfken (ADX 20 altı) 55 günlük zirve kırılımı (yatay aralıktan çıkış)",
+  "kod": "ek(\"adx_dusuk_yeni_tepe55\", \"Trend zayıfken (ADX 20 altı) 55 günlük zirve kırılımı (yatay aralıktan çıkış)\", lambda d: (d.adx < 20) & (d.yeni_tepe55 > 0))",
+  "tarih": "29.12",
+  "ilk_olcum": {
+   "oran": 0.2409,
+   "stop": 0.3965,
+   "fark": 0.0101,
+   "getiri_fark": 0.039,
+   "ornek": 1594,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "bosluk_yukari_tutundu_hacimli",
+  "aciklama": "Yukarı açılış boşluğu %1,5 ve üstü, gün aralığının üst %30'unda kapanış, hacim 1,2 katı ve üstü (boşluk dolmadan tutundu)",
+  "kod": "ek(\"bosluk_yukari_tutundu_hacimli\", \"Yukarı açılış boşluğu %1,5 ve üstü, gün aralığının üst %30'unda kapanış, hacim 1,2 katı ve üstü (boşluk dolmadan tutundu)\", lambda d: (d.bosluk >= 0.015) & (d.clpos >= 0.7) & (d.rv >= 1.2))",
+  "tarih": "29.12",
+  "ilk_olcum": {
+   "oran": 0.2835,
+   "stop": 0.5129,
+   "fark": 0.0527,
+   "getiri_fark": -0.097,
+   "ornek": 4145,
    "durum": "test"
   }
  }

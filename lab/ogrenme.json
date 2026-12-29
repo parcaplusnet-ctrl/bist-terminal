@@ -172,5 +172,12 @@
   "tarih": "28.12",
   "bulgu": "Özellik laboratuvarı: tur 59, 963 özellik ölçüldü (1866 grafik: 622 günlük, 622 1S, 622 4S), 17 özellik kullanılıyor, durum değişimi yok. En iyi kullanılan kombinasyon: genis_alim + ATR %8+ + gün +%5/+%9,5 (+%5 oranı %40, taban %23, 610 örnek). Bugün lab puanı taşıyan hisse yok.",
   "degisim": "3 yeni özellik önerildi: bosluk_asagi_guclu_toparlama (fark +0,6 puan, ileri test +5,5), ic_gun_ema50_ustu_sessiz (fark +2,5), yesil_seri_ema20_yakin (fark -1,2); üçü de şimdilik test aşamasında, onay bekliyor."
+ },
+ {
+  "no": 30,
+  "tarih": "29.12",
+  "bulgu": "Özellik laboratuvarı: tur 61, 1003 özellik ölçüldü (1866 grafik: 622 günlük, 622 1S, 622 4S), 17 özellik kullanılıyor, durum değişimi yok. En iyi kombinasyon: genis_alim + ATR %8+ + gün +%5/+%9,5 (fark +17,6 puan, ileri test +30,1, 615 örnek). Bugün 134 hisse lab puanı taşıdı.",
+  "degisim": "2 yeni özellik önerildi: adx_dusuk_yeni_tepe55 (fark +1,0 puan, ileri test -9,4, 1594 örnek) ve bosluk_yukari_tutundu_hacimli (fark +5,3 puan, ileri test +8,2 ama getiri farkı negatif, 4145 örnek); ikisi de test aşamasında, onay bekliyor.",
+  "degisiklik": "2 yeni özellik önerildi: adx_dusuk_yeni_tepe55 (fark +1,0 puan, ileri test -9,4, 1594 örnek) ve bosluk_yukari_tutundu_hacimli (fark +5,3 puan, ileri test +8,2 ama getiri farkı negatif, 4145 örnek); ikisi de test aşamasında, onay bekliyor."
  }
 ]
