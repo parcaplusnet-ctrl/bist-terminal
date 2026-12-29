@@ -13247,7 +13247,7 @@
    ]
   }
  },
- "guncelleme": "29.12 10:35",
+ "guncelleme": "29.12 11:18",
  "gun_sayisi": 28,
  "nedenler": {
   "GUNDG": {
@@ -13460,350 +13460,6 @@
   }
  },
  "surpriz_haber": {
-  "2026-12-15|DSTKF": [
-   {
-    "ts": 1795406417,
-    "baslik": "Destek Holding AŞ'ye kayyum atandı"
-   },
-   {
-    "ts": 1795147158,
-    "baslik": "VBTS kapsamında KLSYN.E, BIGEN.E ve DSTKF.E payları seans başından 18 Aralık seans sonuna kadar açığa satışa ve kredili işlemlere konu edile"
-   },
-   {
-    "ts": 1794254566,
-    "baslik": "DSTKF Destek Finans Faktoring konsolide bilanço 2026 9 aylık net karı 1,468,459,000 TL (Önceki: 2,583,640,000 TL net kar)"
-   },
-   {
-    "ts": 1792036785,
-    "baslik": "Destek Finans Faktoring Genel Müdürlük görevine Seyhan Ergin atandı"
-   },
-   {
-    "ts": 1791518365,
-    "baslik": "Destek Finans Faktoring'e TMSF kayyım olarak atandı"
-   },
-   {
-    "ts": 1790136108,
-    "baslik": "Fon soruşturmasında Tera Yatırım Holding ve Pusula Holding YKB'leri dahil beş kişi tutuklandı"
-   },
-   {
-    "ts": 1789618410,
-    "baslik": "SPK, üç hissedeki işlemleri sebebiyle çok sayıda kişi hakkında suç duyurusunda bulundu, Pusula Portföy'e işlem yasağı getirildi"
-   },
-   {
-    "ts": 1789617554,
-    "baslik": "SPK tarafından getirilen geçici lisans iptalleri - 1"
-   },
-   {
-    "ts": 1789617554,
-    "baslik": "SPK tarafından getirilen işlem yasakları - 4"
-   },
-   {
-    "ts": 1789617554,
-    "baslik": "SPK tarafından yapılan suç duyuruları - 4"
-   },
-   {
-    "ts": 1786371668,
-    "baslik": "Destek Faktoring’in İlk Yarı Net Kârı %74 Artarak 2,6 Milyar TL’yi Aştı"
-   },
-   {
-    "ts": 1784606445,
-    "baslik": "VBTS kapsamında DSTKF.E, OZATD.E ve SUNTK.E payları 21 temmuz seans başından 20 ağustos seans sonuna kadar açığa satışa ve kredili işlemlere"
-   }
-  ],
-  "2026-12-15|POLHO": [
-   {
-    "ts": 1793986821,
-    "baslik": "POLHO Polisan Holding konsolide bilanço 2026 9 aylık net zararı 1,879,298,772 TL (Önceki: 730,068,026 TL net zarar)"
-   },
-   {
-    "ts": 1786990551,
-    "baslik": "POLHO Polisan Holding konsolide bilanço 2026 6 aylık net zararı 1,452,165,294 TL (Önceki: 567,464,170 TL net zarar)"
-   },
-   {
-    "ts": 1784260844,
-    "baslik": "Polisan Holding paylarının Zorunlu Pay Alım Teklifi yoluyla CoreX tarafından devralınmasına ilişkin formun onayı için SPK'na başvuru yapıldı"
-   },
-   {
-    "ts": 1783569555,
-    "baslik": "Polisan Holding genel müdürlüğüne Selçuk Denizhan getirildi"
-   },
-   {
-    "ts": 1783569555,
-    "baslik": "Polisan Holding'de devir süreci tamamlandı ve zorunlu pay alım teklifi tutarı belli oldu"
-   },
-   {
-    "ts": 1778270021,
-    "baslik": "POLHO Polisan Holding konsolide bilanço 2026 3 aylık net zararı 336,082,138 TL (Önceki: 401,039,146 TL net zarar)"
-   },
-   {
-    "ts": 1773909418,
-    "baslik": "Polisan Holding sürdürülebilirlik endeksi'nde 9. yılında: 517 şirket arasında 6. sıraya yükseldi"
-   },
-   {
-    "ts": 1773736296,
-    "baslik": "Polisan Holding, BİST Sürdürülebilirlik Endeksi’nde 9 yıl üst üste yer aldı"
-   },
-   {
-    "ts": 1773028759,
-    "baslik": "Polisan Holding, 2025 yılında 6,4 milyar TL konsolide gelir ve 1,1 milyon TL FAVÖK elde etti"
-   },
-   {
-    "ts": 1772834223,
-    "baslik": "POLHO Polisan Holding konsolide bilanço 2025 Yıllık net zararı 1,443,414,557 TL (Önceki: 828,896,834 TL net zarar)"
-   },
-   {
-    "ts": 1772683171,
-    "baslik": "Polisan Holding bağlı ortalıkları Polisan Kimya Sanayii ve Polisan Yapıkim'de Toplu İş Sözleşmesi imzalandı"
-   },
-   {
-    "ts": 1769786162,
-    "baslik": "KAP: POLHO  [ ] POLİSAN HOLDİNG A.Ş.  Özel Durum Açıklaması (Genel)"
-   }
-  ],
-  "2026-12-15|VEYAS": [
-   {
-    "ts": 1794817225,
-    "baslik": "Türker Veyaş/Papila:Elektrifikasyonun geleceği dağıtımda verimlilik ve dijitalleşmeden geçiyor"
-   },
-   {
-    "ts": 1794455988,
-    "baslik": "Türker Vangölü Enerji bağlı ortaklığı VEDAŞ'ın ilave yatırım kredisi kullandırılmasına ilişkin sözleşmeler ve tadil protokolleri imzalandı"
-   },
-   {
-    "ts": 1788897116,
-    "baslik": "VEYAS Türker Vangölü Enerji Yatırım konsolide bilanço 2026 6 aylık net karı 365,098,000 TL (Önceki: 754,218,000 TL net kar)"
-   },
-   {
-    "ts": 1787214662,
-    "baslik": "Borsa İstanbul’da gong Türker VEYAŞ için çaldı"
-   }
-  ],
-  "2026-12-15|KRONT": [
-   {
-    "ts": 1794307437,
-    "baslik": "Kron Teknoloji Küresel Büyümesini Sürdürüyor: İlk 9 Ayda Yurt Dışı Gelirlerinin Payı %36’ya Ulaştı"
-   },
-   {
-    "ts": 1793947865,
-    "baslik": "Bilanço analizi - KRONT (PhillipCapital)"
-   },
-   {
-    "ts": 1793937575,
-    "baslik": "Kron Teknoloji, 2026 yılının ilk dokuz ayında UFRS gelirini reel bazda %11 artırırken, FAVÖK marjını %46 seviyesine çıkarttı"
-   },
-   {
-    "ts": 1793899484,
-    "baslik": "KRONT Kron Teknoloji konsolide bilanço 2026 9 aylık net karı 67,115,323 TL (Önceki: 70,792,518 TL net kar)"
-   },
-   {
-    "ts": 1792768036,
-    "baslik": "Kron Teknoloji, kritik PHP açıklarına karşı yama ve güncelleme çalışmalarının yanı sıra, kurumların ayrıcalıklı erişimleri de gözden geçirme"
-   },
-   {
-    "ts": 1790849968,
-    "baslik": "Kron Teknoloji, Kron PAM’in yeni 3.9.0 sürümünü kullanıma sundu"
-   },
-   {
-    "ts": 1787052075,
-    "baslik": "Bilanço analizi -KRONT  (Ahlatcı Yatırım)"
-   },
-   {
-    "ts": 1787041857,
-    "baslik": "Kron Teknoloji'nin uluslararası gelirleri ilk yarıda %65 arttı"
-   },
-   {
-    "ts": 1787025560,
-    "baslik": "Kron, 2026 yılına ilişkin öngörülerini korudu"
-   },
-   {
-    "ts": 1786985666,
-    "baslik": "KRONT Kron Teknoloji konsolide bilanço 2026 6 aylık net karı 38,065,416 TL (Önceki: 67,225,400 TL net kar)"
-   },
-   {
-    "ts": 1785395204,
-    "baslik": "Kron Teknoloji Eş Genel Müdürü Yenel: Siber güvenlikte başarı, erişimi kontrol edebilme yeteneğiyle ölçülecek"
-   },
-   {
-    "ts": 1782889526,
-    "baslik": "Kron Teknoloji, 2026 Gartner Peer Insights \"Voice of the Customer\" Raporunda Güçlü Oyuncu Olarak Konumlandı"
-   }
-  ],
-  "2026-12-15|SANFM": [
-   {
-    "ts": 1794247604,
-    "baslik": "SANFM Sanifoam Endüstri ve Tüketim Ürünleri Sanayi Tic. konsolide bilanço 2026 9 aylık net karı 29,526,367 TL (Önceki: 27,068,060 TL net kar"
-   },
-   {
-    "ts": 1786720335,
-    "baslik": "SANFM Sanifoam Endüstri ve Tüketim Ürünleri Sanayi Tic. konsolide bilanço 2026 6 aylık net karı 28,276,928 TL (Önceki: 14,508,552 TL net kar"
-   },
-   {
-    "ts": 1778738607,
-    "baslik": "Sanifoam, Sakarya Hendek 2. OSB'deki mevcut alanın genişletilmesi amacıyla bitişikteki taşınmazın tahsis ve tevhit işlemlerine yönelik resmi"
-   },
-   {
-    "ts": 1778558319,
-    "baslik": "Sanifoam, Sakarya'da şube açacak"
-   },
-   {
-    "ts": 1778553305,
-    "baslik": "SANFM Sanifoam Endüstri ve Tüketim Ürünleri Sanayi Ticaret  konsolide bilanço 2026 3 aylık net karı 5.409.164 TL (Önceki: 23.182.783 TL net "
-   },
-   {
-    "ts": 1776657538,
-    "baslik": "Borsa İstanbul, BIST Temettü ve BIST Temettü 25 endekslerin 1 Mayıs-31 Temmuz 2026 dönemi değişikliklerini açıkladı"
-   },
-   {
-    "ts": 1771946072,
-    "baslik": "SANFM Sanifoam Endüstri ve Tüketim Ürünleri Sanayi Tic. konsolide bilanço 2025 Yıllık net karı 1,801,854 TL (Önceki: 61,787,098 TL net kar)"
-   },
-   {
-    "ts": 1769613279,
-    "baslik": "KAP:   [ALARK ALFAS BARMA BEGYO BLCYT BNTAS BVSAN CASA CELHA CEMAS CEMZY CEOEM CWENE DGNMO DOHOL DSTKF ECOGR ENERY ENPRA ERCB EREGL FADE FEN"
-   },
-   {
-    "ts": 1769526745,
-    "baslik": "KAP: SANFM  [ ] SANİFOAM ENDÜSTRİ VE TÜKETİM ÜRÜNLERİ SANAYİ TİCARET A.Ş.  Özel Durum Açıklaması (Genel)"
-   },
-   {
-    "ts": 1769497742,
-    "baslik": "KAP:   [SANFM ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
-   },
-   {
-    "ts": 1766980767,
-    "baslik": "Sanifoam, savunma sanayine yönelik ekipman ve ürünlerin sevkiyatında kullanılan özel ambalaj malzemeleri alanındaki projelerde yer almaya ba"
-   },
-   {
-    "ts": 1766462418,
-    "baslik": "Sanifoam, yeni nesil araç izolasyon malzemelerinin geliştirme çalışmalarını tamamladı"
-   }
-  ],
-  "2026-12-15|GOLDA": [
-   {
-    "ts": 1793127361,
-    "baslik": "GOLDA Golda Gıda Sanayi ve Tic. solo bilanço 2026 9 aylık net zararı 76,316,536 TL (Önceki: 24,632,589 TL net kar)"
-   },
-   {
-    "ts": 1790574279,
-    "baslik": "Ağustos ayında Dahilde İşleme İzin Belgesi alan BİST firmaları"
-   },
-   {
-    "ts": 1789649336,
-    "baslik": "Golda Gıda, n makarna ürünlerinin satışına ilişkin, yurt dışında yerleşik müşteriler ile toplam 2.983.897 ABD Doları tutarında anlaşmaya var"
-   },
-   {
-    "ts": 1786382713,
-    "baslik": "GOLDA Golda Gıda Sanayi ve Tic. solo bilanço 2026 6 aylık net zararı 70,136,698 TL (Önceki: 19,914,042 TL net kar)"
-   },
-   {
-    "ts": 1783584777,
-    "baslik": "Gedik Yatırım, Golda Gıda’nın yaklaşık 805 milyon TL büyüklüğündeki halka arzına liderlik etti"
-   },
-   {
-    "ts": 1783503329,
-    "baslik": "Borsa İstanbul’da gong Golda Gıda için çaldı"
-   }
-  ],
-  "2026-12-15|HATSN": [
-   {
-    "ts": 1796788756,
-    "baslik": "Hat-San Gemi İnşaa,  yurt dışında yerleşik bir firma ile yapılan Gemi Tamir, Bakım ve Onarım Sözleşmesi kapsamındaki işleri teslim ettiğini "
-   },
-   {
-    "ts": 1793118673,
-    "baslik": "HATSN Hat-san Gemi İnşaa Bakım Onarım Deniz Nakliyat Sanayi ve Tic. solo bilanço 2026 9 aylık net zararı 604,263,759 TL (Önceki: 333,550,920"
-   },
-   {
-    "ts": 1788235151,
-    "baslik": "VBTS kapsamında HATSN.E payları seans başından 30 Eylül seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
-   },
-   {
-    "ts": 1786123308,
-    "baslik": "HATSN Hat-san Gemi İnşaa Bakım Onarım Deniz Nakliyat Sanayi ve Tic. solo bilanço 2026 6 aylık net zararı 370,838,954 TL (Önceki: 262,413,690"
-   },
-   {
-    "ts": 1782273613,
-    "baslik": "Hat-San Gemi İnşaa, yurt dışında yerleşik bir firma ile yapılan gemi tamir, bakım ve onarım sözleşmesi kapsamındaki projenin teslim edildiği"
-   },
-   {
-    "ts": 1777476976,
-    "baslik": "HATSN Hat-san Gemi İnşaa Bakım Onarım Deniz Nakliyat Sanayi ve Tic. solo bilanço 2026 3 aylık net zararı 70,180,474 TL (Önceki: 88,659,112 T"
-   },
-   {
-    "ts": 1776830396,
-    "baslik": "Hat-San Gemi İnşaa, Rekabet Kurulu'nun idari para cezasını erken ödeme indiriminden yararlanarak ödemeyi değerlendirecek"
-   },
-   {
-    "ts": 1776830396,
-    "baslik": "Hat-San Gemi İnşaa, Yalova/Altınova'da bulunan tersane sahasında Güneş Enerji Santrali kurulumu işine ilişkin sözleşme imzaladı"
-   },
-   {
-    "ts": 1774593612,
-    "baslik": "Hat-San: Şirketimiz ile yurt dışında yerleşik bir firma arasında, yeni gemi inşaa sözleşmesi imzalanmıştır; sözleşmenin tutarı 42.625.000 US"
-   },
-   {
-    "ts": 1769572672,
-    "baslik": "Hat-San Gemi İnşaa, yüzer havuz projesinde işletme izin belgesi alındığını ve faaliyetlerine başlandığını açıkladı"
-   },
-   {
-    "ts": 1769541978,
-    "baslik": "KAP: HATSN  [ ] HAT-SAN GEMİ İNŞAA BAKIM ONARIM DENİZ NAKLİYAT SANAYİ VE TİCARET A.Ş.  Özel Durum Açıklaması (Genel)"
-   },
-   {
-    "ts": 1769486381,
-    "baslik": "Hat-San Gemi İnşaa, yurt dışında yerleşik bir firma ile yapılan Gemi Tamir Bakım ve Onarım Sözleşmesini teslim etti"
-   }
-  ],
-  "2026-12-15|TGSAS": [
-   {
-    "ts": 1794238787,
-    "baslik": "TGSAS Tgs Dış Tic. konsolide bilanço 2026 9 aylık net karı 33,802,498 TL (Önceki: 15,559,240 TL net zarar)"
-   },
-   {
-    "ts": 1789385581,
-    "baslik": "TGS Dış Ticaret/Nukan:Şu an için işler aslında bizim istediğimiz gibi gidiyor diyebiliriz, yılı hedeflediğimiz rakama ulaşıp kapatmak istiyo"
-   },
-   {
-    "ts": 1789385509,
-    "baslik": "TGS Dış Ticaret/Nukan:2026 yılında yıl sonu rakamlar açıklandığında da daha net görülecek, farklı sektörlerle destek verdiğimiz sektör gamın"
-   },
-   {
-    "ts": 1789385415,
-    "baslik": "TGS Dış Ticaret/Nukan: 2026 yılında yeni sektörler bazında çok hızlı yol katediyoruz - BloombergHT"
-   },
-   {
-    "ts": 1789385276,
-    "baslik": "TGS Dış Ticaret/Nukan: TGS'nin imalatçı firmaların tahsilatlarına aracılık ettiğini düşünecek olursak, bu alacak ve borçlar bizim değil- Blo"
-   },
-   {
-    "ts": 1789385161,
-    "baslik": "TGS Dış Ticaret/Nukan: Yönetimin yeniden yapılanması gibi bir durum söz konusu değil- BloombergHT"
-   },
-   {
-    "ts": 1788454908,
-    "baslik": "TGSAS Tgs Dış Tic. konsolide bilanço 2026 6 aylık net karı 26,794,540 TL (Önceki: 15,011,013 TL net zarar)"
-   },
-   {
-    "ts": 1787284796,
-    "baslik": "SPK Bülteni diğer başvuru sonuçları - TGS Dış Ticaret"
-   },
-   {
-    "ts": 1783396777,
-    "baslik": "TGS Dış Ticaret'in kar payı dağıtım teklifi belli oldu"
-   },
-   {
-    "ts": 1783078398,
-    "baslik": "TGS Dış ticaret/Nukan:  2026 yılı ikinci yarıda daha yüksek bir karlılık oranı bekliyoruz, hedefliyoruz - BloombergHT"
-   },
-   {
-    "ts": 1783078328,
-    "baslik": "TGS Dış ticaret/Nukan: 2026 yılını hala görüşülmeye devam eden firmalarla birlikte, 4.5 milyar dolar seviyesinde bir ihracat rakamıyla kapat"
-   },
-   {
-    "ts": 1783078069,
-    "baslik": "TGS Dış ticaret/Nukan:  TGS'nin büyümesine paralel ihracat rakamlarının da arttığını görüyoruz- BloombergHT"
-   }
-  ],
   "2026-12-16|ICUGS": [
    {
     "ts": 1796788756,
@@ -19466,6 +19122,56 @@
    {
     "ts": 1789129349,
     "baslik": "Yatırımcı Sunumu Notları -YEO Teknoloji (İş Yatırım)"
+   }
+  ],
+  "2026-12-29|LYDHO": [
+   {
+    "ts": 1794251599,
+    "baslik": "LYDHO Lydia Holding konsolide bilanço 2026 9 aylık net zararı 2,847,049,042 TL (Önceki: 166,253,667 TL net kar)"
+   },
+   {
+    "ts": 1786986888,
+    "baslik": "LYDHO Lydia Holding konsolide bilanço 2026 6 aylık net zararı 372,723,056 TL (Önceki: 342,743,773 TL net kar)"
+   },
+   {
+    "ts": 1774873637,
+    "baslik": "Matriks YouTube Şirket Raporu programına Lydia Holding CEO’su Semra Demircioğlu konuk oldu: Birleşme ile faaliyet alanları genişledi"
+   },
+   {
+    "ts": 1774872201,
+    "baslik": "Lydia Holding/Demircioğlu: Yatırımlar ve faaliyet alanları genişletme konularında çıkan fırsatları değerlendireceğiz-Matriks YouTube"
+   },
+   {
+    "ts": 1774871368,
+    "baslik": "Lydia Holding/Demircioğlu: Enerji, gayrimenkul ve finansal alanlarda faaliyetlerimizi artırdık-Matriks YouTube"
+   },
+   {
+    "ts": 1774871354,
+    "baslik": "Lydia Holding/Demircioğlu: Birleşme ile sektör ve faaliyet alanlarımızı genişlettik-Matriks YouTube"
+   },
+   {
+    "ts": 1774863400,
+    "baslik": "Matriks YouTube Şirket Raporu programına bugün Lydia Holding CEO'su Semra Demircioğlu konuk oluyor"
+   },
+   {
+    "ts": 1774583889,
+    "baslik": "Lydia Holding bağlı ortaklığı Lydia Enerji Elektrik'in depolamalı GES projesi için ÇED Olumlu Kararı verildi"
+   },
+   {
+    "ts": 1773262250,
+    "baslik": "LYDHO Lydia Holding konsolide bilanço 2025 Yıllık net karı 385,930,858 TL (Önceki: 619,296,846 TL net zarar)"
+   },
+   {
+    "ts": 1769521333,
+    "baslik": "KAP:   [CELHA ECOGR ISBIR LYDHO PEKGY ] MERKEZİ KAYIT KURULUŞU A.Ş.  Borsada İşlem Gören Tipe Dönüşüm Duyurusu"
+   },
+   {
+    "ts": 1769510923,
+    "baslik": "KAP:   [BAYRK FRIGO LYDHO PEKGY ZGYO ] BORSA İSTANBUL A.Ş.  Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri"
+   },
+   {
+    "ts": 1769155014,
+    "baslik": "KAP:   [LYDHO ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
    }
   ]
  },
