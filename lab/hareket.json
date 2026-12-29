@@ -184,6 +184,11 @@
      "zaman": "23.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -541,6 +546,11 @@
      "zaman": "28.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -1167,6 +1177,11 @@
      "zaman": "28.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -1188,6 +1203,11 @@
      "zaman": "11.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 17
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -1852,6 +1872,11 @@
      "zaman": "28.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -1964,6 +1989,11 @@
      "zaman": "25.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 27
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -3233,6 +3263,11 @@
      "zaman": "24.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -3372,6 +3407,11 @@
      "zaman": "15.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 19
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -4341,6 +4381,11 @@
      "zaman": "25.11 18:20",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 7
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -4780,6 +4825,11 @@
      "zaman": "21.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 23
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -5401,6 +5451,11 @@
      "zaman": "10.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 16
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -5656,6 +5711,11 @@
      "zaman": "24.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -5728,6 +5788,11 @@
      "zaman": "24.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -5764,6 +5829,11 @@
      "zaman": "24.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -5825,6 +5895,11 @@
      "zaman": "22.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 24
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -6205,6 +6280,11 @@
      "zaman": "28.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -6440,6 +6520,11 @@
      "zaman": "24.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -6961,6 +7046,11 @@
      "zaman": "24.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -7813,6 +7903,11 @@
      "zaman": "01.12 18:21",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 10
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -8450,6 +8545,11 @@
      "zaman": "17.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -8477,6 +8577,11 @@
      "zaman": "28.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -8873,6 +8978,11 @@
      "zaman": "17.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -9191,6 +9301,11 @@
      "zaman": "23.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -9595,6 +9710,11 @@
      "zaman": "28.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -10048,6 +10168,11 @@
      "zaman": "28.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -10240,6 +10365,11 @@
      "zaman": "23.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -10907,6 +11037,11 @@
      "zaman": "14.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 18
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -11274,6 +11409,11 @@
      "zaman": "28.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -11355,6 +11495,11 @@
      "zaman": "17.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -11398,6 +11543,11 @@
      "zaman": "17.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 21
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -11752,6 +11902,11 @@
      "zaman": "22.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 24
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -11826,6 +11981,11 @@
      "zaman": "28.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -11967,6 +12127,11 @@
      "zaman": "22.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 24
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -12109,6 +12274,11 @@
      "zaman": "28.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -12147,6 +12317,11 @@
      "zaman": "23.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -12360,6 +12535,11 @@
      "zaman": "23.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -13023,6 +13203,11 @@
      "zaman": "25.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 27
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -13089,6 +13274,11 @@
      "zaman": "28.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -13100,6 +13290,11 @@
      "zaman": "28.12 18:18",
      "durum": "Kanıt yok",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "29.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 29
     }
    ]
   },
@@ -13245,78 +13440,121 @@
      "gun_sayisi": 28
     }
    ]
+  },
+  "3P kriter=8-10|aşırı ısınma=evet": {
+   "aciklama": "3P kriter=8-10 ve aşırı ısınma=evet",
+   "ilk_gorulme": "29.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "29.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 29
+    }
+   ]
+  },
+  "3P kriter=8-10|modül RSI-MACD=-": {
+   "aciklama": "3P kriter=8-10 ve modül RSI-MACD=-",
+   "ilk_gorulme": "29.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "29.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 29
+    }
+   ]
+  },
+  "RSI 1S=≥82|puan=5-6": {
+   "aciklama": "RSI 1S=≥82 ve puan=5-6",
+   "ilk_gorulme": "29.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "29.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 29
+    }
+   ]
+  },
+  "3P kriter=0-3|gün=+%3/+%4,7": {
+   "aciklama": "3P kriter=0-3 ve gün=+%3/+%4,7",
+   "ilk_gorulme": "29.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
+    }
+   ]
+  },
+  "günlük trend=aşağı|puan=7-8": {
+   "aciklama": "günlük trend=aşağı ve puan=7-8",
+   "ilk_gorulme": "29.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "29.12 18:18",
+     "durum": "İleri test bekliyor",
+     "gun_sayisi": 29
+    }
+   ]
+  },
+  "RSI G=65-75|teknik 4S=Al": {
+   "aciklama": "RSI G=65-75 ve teknik 4S=Al",
+   "ilk_gorulme": "29.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
+    }
+   ]
+  },
+  "1 ay=<-%10|hafta=+%5/+%10": {
+   "aciklama": "1 ay=<-%10 ve hafta=+%5/+%10",
+   "ilk_gorulme": "29.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
+    }
+   ]
+  },
+  "1 ay zirve=1 ay zirvesinde|modül Hacim=+": {
+   "aciklama": "1 ay zirve=1 ay zirvesinde ve modül Hacim=+",
+   "ilk_gorulme": "29.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Kanıt yok",
+     "gun_sayisi": 29
+    }
+   ]
+  },
+  "teknik 4S=Güçlü Sat|teknik G=Güçlü Sat": {
+   "aciklama": "teknik 4S=Güçlü Sat ve teknik G=Güçlü Sat",
+   "ilk_gorulme": "29.12 18:18",
+   "durum_gecmisi": [
+    {
+     "zaman": "29.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 29
+    }
+   ]
   }
  },
- "guncelleme": "29.12 17:18",
- "gun_sayisi": 28,
+ "guncelleme": "29.12 18:18",
+ "gun_sayisi": 29,
  "nedenler": {
-  "GUNDG": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
-  "ISBIR": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
   "VEYAS": {
    "tarih": "2026-12-25",
    "neden": "olumsuz: 25.12 VBTS tedbiri, 22 Ocak'a kadar açığa satış ve kredili işlem yasağı"
-  },
-  "SEYKM": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
-  "KTLEV": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
-  "SKTAS": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
   },
   "RODRG": {
    "tarih": "2026-12-25",
    "neden": "haber yok: teknik ya da spekülatif hareket"
   },
-  "KSTUR": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
-  "CASA": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
-  "BRMEN": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
-  "SEGYO": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
-  "BALAT": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
-  "ADEL": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket"
-  },
   "KERVN": {
    "tarih": "2026-12-25",
    "neden": "haber yok: 09.12 SPK bülteni dışında güncel haber yok, teknik hareket"
-  },
-  "DOGUB": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket (VBTS emir paketi tedbiri 24.12'ye kadar)"
-  },
-  "DMRGD": {
-   "tarih": "2026-12-24",
-   "neden": "olumlu: DMR Unlu Mamuller, Simit Sarayı bünyesindeki Alta Gıda'yı devralma kararı aldı (24.12)"
-  },
-  "BIGEN": {
-   "tarih": "2026-12-24",
-   "neden": "haber yok: teknik ya da spekülatif hareket (SPK idari para cezası duyurusu 23.12)"
   },
   "MERKO": {
    "tarih": "2026-12-25",
@@ -20448,6 +20686,106 @@
    {
     "ts": 1771819168,
     "baslik": "FTSE Global EIS değişiklikleri açıklandı"
+   }
+  ],
+  "2026-12-29|NTHOL": [
+   {
+    "ts": 1794256144,
+    "baslik": "NTHOL Net Holding konsolide bilanço 2026 9 aylık net zararı 744,795,000 TL (Önceki: 1,973,108,000 TL net kar)"
+   },
+   {
+    "ts": 1792987235,
+    "baslik": "Net Holding, Hırvatistan'ın Dubrovnik şehrinde bulunan \"Merit Casino Libertas\" unvanlı şans oyunları salonunun işletilmesine yönelik faaliye"
+   },
+   {
+    "ts": 1790168755,
+    "baslik": "Net Holding, yeni bir pay geri alım programı başlattı"
+   },
+   {
+    "ts": 1787153404,
+    "baslik": "NTHOL Net Holding konsolide bilanço 2026 6 aylık net zararı 141,139,000 TL (Önceki: 603,611,000 TL net kar)"
+   },
+   {
+    "ts": 1781710580,
+    "baslik": "Merit Otelleri, 2025 yılında çok sayıda ödüle layık görüldü."
+   },
+   {
+    "ts": 1780286359,
+    "baslik": "Net Holding, TIME ve Statista’nın “World’s Growth Leaders 2026” Listesinde Dünyanın En Hızlı Büyüyen Şirketleri Arasında Yer Aldı"
+   },
+   {
+    "ts": 1779365778,
+    "baslik": "NET Holding, yasa dışı bahis reklamlarıyla ilişkilendirilen “Merit” markasının izinsiz kullanımına karşı açtığı davada önemli bir sonuç elde"
+   },
+   {
+    "ts": 1779276971,
+    "baslik": "NET Holding/Hande Tibuk: Merit ailesi olarak oldukça iyi bir sezona hazırlandık"
+   },
+   {
+    "ts": 1777967601,
+    "baslik": "Net Holding/Hande Tibuk: Turizmde destekler çok önemli daha fazla gelmesini bekliyorum- CNBC-e"
+   },
+   {
+    "ts": 1777967442,
+    "baslik": "Net Holding/Hande Tibuk: Turizmciler için en zor denklem fiyatlama, talep Avrupa'ya kayıyor - CNBC-e"
+   },
+   {
+    "ts": 1773836507,
+    "baslik": "Net Holding/Hande Tibuk: Karadağ'da da büyümeyi planlıyoruz, burada  yatırım fırsatlarına bakıyoruz, henüz bir şey yok - CNBC-e"
+   },
+   {
+    "ts": 1773835863,
+    "baslik": "Net Holding/Hande Tibuk: (Karadağ) Bu sene rezervasyonlarımız iyi gidiyor - CNBC-e"
+   }
+  ],
+  "2026-12-29|GRSEL": [
+   {
+    "ts": 1797923675,
+    "baslik": "Şirket Raporu-GRSEL (Garanti BBVA Yatırım)"
+   },
+   {
+    "ts": 1797840922,
+    "baslik": "Kuveyt Türk Yatırım GRSEL için 430 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 422 TL)"
+   },
+   {
+    "ts": 1795504596,
+    "baslik": "İş Yatırım: GRSEL için hedef fiyat 399.33 TL, tavsiye AL"
+   },
+   {
+    "ts": 1795504429,
+    "baslik": "İzleme listesine ekleme - GRSEL (İş Yatırım)"
+   },
+   {
+    "ts": 1794580430,
+    "baslik": "Analist Toplantı Notu-GRSEL (Ahlatcı Yatırım)"
+   },
+   {
+    "ts": 1794310084,
+    "baslik": "Kuveyt Türk Yatırım GRSEL için 422 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 422 TL)"
+   },
+   {
+    "ts": 1794292819,
+    "baslik": "Bilanço analizi - GRSEL (PhillipCapital)"
+   },
+   {
+    "ts": 1794283213,
+    "baslik": "Gür-Sel Turizm, 2026 yılı için 15,0–17,0 milyar TL satış geliri ve 5,0–6,0 milyar TL FAVÖK beklenti aralıklarını korudu"
+   },
+   {
+    "ts": 1794247101,
+    "baslik": "GRSEL 2026 3. çeyrek net karı 547.89 milyon TL  (Matriks haber anketi medyan beklenti: 855.00 milyon TL net kar )"
+   },
+   {
+    "ts": 1794247059,
+    "baslik": "GRSEL Gür-sel Turizm Taşımacılık ve Servis Tic. konsolide bilanço 2026 9 aylık net karı 2,366,645,960 TL (Önceki: 2,394,901,281 TL net kar)"
+   },
+   {
+    "ts": 1792562491,
+    "baslik": "Matriks Haber Anketi-GRSEL 2026 yılı 3.çeyrek net dönem karının 855,0 milyon TL olması bekleniyor (2025 3Ç: 845,4 milyon TL)"
+   },
+   {
+    "ts": 1787224619,
+    "baslik": "Toplantı notları - GRSEL (Deniz Yatırım)"
    }
   ]
  },
