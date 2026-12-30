@@ -404,3 +404,11 @@ Kullanıcı talebi (25.12): "Sistemi baştan sona analiz et, hatalar varsa gider
 **Sınırlar (açıkça).** (a) Son çeyrekte (08.10-22.12) yeni kural da ekside (-0,38; araştırma çalıştırmasında +0,08): eski kuralın kaybını dörtte bire indiriyor ama bu dönemde kâr göstermiyor. (b) Eğitim anları 14:30 ve 16:30'dur; canlı taramalar 14:16, 15:16, 16:16: 15:16 iki ölçülen an arasında, doğrudan ölçülmedi. (c) Saat etkisi birkaç seçenek arasından seçildi; güveni artıran şey dört anın sıralı artması, iki modelde ve iki evrende aynı çıkması ve 09.12'den beri bağımsız görülmesi. (d) Öğrenme aşaması kuralı aynen: 30 sonuç ve artı net olmadan seçim öneri sayılmaz. 26.12 öncesi sonuçlar eski (sabah ağırlıklı) kuraldandır; son 60 seçim penceresi yeni kuralla doldukça ölçü yeni kuralı gösterir.
 
 **Giderilen hatalar.** (1) egit.py "seçim kuralı benzetimi" canlı kuralı izlemiyordu (piyasa süzgeci ve seçim saati yoktu): artık ilk satır canlı kuralın kendisi, yanında eski kural ve kıyas satırları; çeyrek dökümü eklendi. (2) model.json doğrulama metni sığ tahta eşiğini hâlâ "50 mn" yazıyordu: artık LIKIT_MIN ve OYNAK_MAX değerlerinden üretiliyor. (3) radar.py "SEÇİM SAATİ DEĞİL" açıklaması eskiydi. Açık pozisyonlara dokunulmadı.
+
+### 30.12 Yıl değişimi hatası: BTCIM yanlışlıkla "süre doldu" sayıldı
+
+- **Hata:** tarihler yılsız ("04.01") tutuluyor; `bitis_gecti`, `vade_ts` ve `_dm` içinde bulunulan yılı varsayıyordu. 30.12 16:18'de seçilen BTCIM'in vadesi 04.01 (31.12 işlem günü, 01.01 tatil); motor bunu 04.01.2026 okudu ve 17:16 taramasında kaydı Başarısız sayıp kasadan sattı (-20,56 TL komisyon).
+- **Düzeltme:** `_yil(ay, gun)`: yılsız tarihin yılı, bugünden en çok 20 gün ileride olan en geç yıldır. `tarih_ts`, `bitis_gecti`, `vade_ts`, `_dm` (ay yıl değişiminde artmaya devam eder), `sayfa_kontrol.py` ve sayfadaki `tsDM` / `etTs` / arşiv dosya adı bu kuralı kullanır.
+- **Veri onarımı:** BTCIM history kaydı Bekliyor'a döndü; kasada satış geri alındı, pozisyon yeniden açık (vade 04.01 18:00).
+- **Takvim:** 2027 resmî tatilleri eklendi (dinî bayram tarihleri hesapla alındı, Borsa İstanbul duyurusuyla doğrulanmalı).
+- **Sınama:** 30.12, 31.12, 04.01.2027 (17:16 ve 18:16) ve 15.06.2027 anları benzetildi; kasa adımı onarılmış veride BTCIM'i 04.01 sabahına kadar açık tuttu.

@@ -415,23 +415,31 @@ def bist_saatlik(sembol, bas_ts):
         else: S[k] = (h, l, c)
     return [((k.timestamp() + 600) if k.hour == 17 else k.timestamp(), h, l, c) for k, (h, l, c) in sorted(S.items())]
 
-def tarih_ts(t):  # "08.11 20:04" → epoch (yıl: içinde bulunulan yıl)
-    g, ay = t.split(" ")[0].split("."); n = simdi()
+def _yil(ay, gun, n=None):
+    """Yılsız 'gg.aa' tarihinin yılı (30.12 düzeltmesi): bugünden en çok 20 gün ileride olan en geç yıl.
+    Böylece aralıkta yazılan '04.01' vadesi gelecek yıla, ocakta okunan '30.12' kaydı geçen yıla düşer."""
+    n = n or simdi()
+    for y in (n.year + 1, n.year, n.year - 1):
+        try: d = datetime.datetime(y, int(ay), int(gun), tzinfo=IST)
+        except ValueError: continue
+        if d <= n + datetime.timedelta(days=20): return y
+    return n.year - 1
+
+def tarih_ts(t):  # "08.11 20:04" → epoch (yıl: _yil kuralı)
+    g, ay = t.split(" ")[0].split(".")
     hh, mm = (t.split(" ")[1].split(":") + ["0"])[:2] if " " in t else ("0", "0")
-    d = datetime.datetime(n.year, int(ay), int(g), int(hh), int(mm), tzinfo=IST)
-    if d > n + datetime.timedelta(days=2): d = d.replace(year=n.year - 1)
-    return d.timestamp()
+    return datetime.datetime(_yil(ay, g), int(ay), int(g), int(hh), int(mm), tzinfo=IST).timestamp()
 
 def bitis_gecti(bitis, piyasa):
-    g, ay = bitis.split("."); n = simdi(); d = datetime.datetime(n.year, int(ay), int(g), 18 if piyasa == "bist" else 23, 59, tzinfo=IST)
+    g, ay = bitis.split("."); n = simdi(); d = datetime.datetime(_yil(ay, g, n), int(ay), int(g), 18 if piyasa == "bist" else 23, 59, tzinfo=IST)
     # BIST: vade günü 18:00 seans kapanışıdır; 18:05'ten sonra süre dolmuş sayılır (18:16 taraması aynı gün sonuçlandırır)
     if piyasa == "bist": return n > d.replace(hour=18, minute=0) + datetime.timedelta(minutes=5)
     return n > d + datetime.timedelta(hours=1, minutes=10)
 
 def vade_ts(bitis, piyasa):
     """Vade sonu zaman damgası: BIST için bitiş günü 18:00; sonrasında açılan mumlar sonuca katılmaz."""
-    g, ay = bitis.split("."); n = simdi()
-    return datetime.datetime(n.year, int(ay), int(g), 18, 0, tzinfo=IST).timestamp() if piyasa == "bist" else None
+    g, ay = bitis.split(".")
+    return datetime.datetime(_yil(ay, g), int(ay), int(g), 18, 0, tzinfo=IST).timestamp() if piyasa == "bist" else None
 
 def sonuclandir(r, mumlar, piyasa, giris_alan="giris"):
     """Giriş tarihinden SONRAKİ günlerin mumlarıyla (giriş günü kapanıştan girildiği için hariç) sonuç belirler."""
@@ -505,7 +513,8 @@ def cmd_paket(a):
 
 # Resmî tatiller (tam gün kapalı). Yarım günler işlem günü sayılır.
 TATIL = {"bist": {"2026-01-01", "2026-03-20", "2026-04-23", "2026-05-01", "2026-05-19", "2026-05-27", "2026-05-28", "2026-05-29",
-                  "2026-07-15", "2026-10-29", "2027-01-01"},
+                  "2026-07-15", "2026-10-29", "2027-01-01", "2027-03-09", "2027-03-10", "2027-03-11", "2027-04-23", "2027-05-17", "2027-05-18", "2027-05-19",
+                  "2027-07-15", "2027-08-30", "2027-10-29"},
          "abd": {"2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07",
                  "2026-11-26", "2026-12-25", "2027-01-01"}}
 
@@ -1192,7 +1201,8 @@ def _dm(s):
     """'16.11 10:00 mumu' -> (ay, gun, saat, dk) siralama anahtari"""
     m = re.search(r"(\d{2})\.(\d{2})(?:\s+(\d{1,2}):(\d{2}))?", str(s or ""))
     if not m: return (0, 0, 0, 0)
-    return (int(m.group(2)), int(m.group(1)), int(m.group(3) or 0), int(m.group(4) or 0))
+    ay, gun = int(m.group(2)), int(m.group(1))
+    return (ay + 12 * (_yil(ay, gun) - 2026), gun, int(m.group(3) or 0), int(m.group(4) or 0))  # ay yıl değişiminde de artar (ocak 2027 = 13)
 
 def cmd_kasa(a):
     """Sanal kasa: history kayitlarindaki sonuc ve fiyatlara gore acik pozisyonlari gunceller (satis), yeni secimleri alir.

@@ -638,7 +638,8 @@ const pickOf=r=>(D.picks||[]).find(p=>p.kod===r.kod&&p.tarama===r.tarama);
 const stopOf=r=>r.stop||(pickOf(r)||{}).stop||null;
 const ilerle=r=>{const g=r.giris||0,sp=stopOf(r),sy=sp&&g?sp/g-1:-0.03,v=r.degisim==null?0:r.degisim;return{sy,v,pr:(v-sy)/(0.05-sy)}};
 const fiyatOf=r=>r.kontrol_fiyat!=null?r.kontrol_fiyat:(r.giris&&r.degisim!=null?r.giris*(1+r.degisim):null);
-const tsDM=s=>{const m=String(s||"").match(/(\d{2})\.(\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);if(!m)return 0;return Date.UTC(new Date().getFullYear(),+m[2]-1,+m[1],m[3]!=null?+m[3]:0,m[4]!=null?+m[4]:0)};
+const yilDM=(ay,gun)=>{const n=Date.now()+20*864e5,y=new Date().getFullYear();for(const k of[y+1,y,y-1])if(Date.UTC(k,ay-1,gun)<=n)return k;return y-1};
+const tsDM=s=>{const m=String(s||"").match(/(\d{2})\.(\d{2})(?:\s+(\d{1,2}):(\d{2}))?/);if(!m)return 0;return Date.UTC(yilDM(+m[2],+m[1]),+m[2]-1,+m[1],m[3]!=null?+m[3]:0,m[4]!=null?+m[4]:0)};
 /* 16.11: takip tablosu kaydırmalı; isabet = (tuttu + kâr korundu) / sonuçlanan */
 /* Takipteki hisseler: ilk 10 satır görünür, gerisi kaydırılır (yükseklik gerçek satır boylarından hesaplanır) */
 function kes10(){const T=$("gT"),w=T&&T.parentNode;if(!w)return;const R=T.tBodies[0]?[...T.tBodies[0].rows]:[];w.style.maxHeight="";if(R.length<=10||!T.tHead||!T.offsetParent)return;
@@ -897,7 +898,7 @@ function render(){tvApply();ogrAsama();sagAsama();try{ozetCiz()}catch(e){console
 function eskiDuzelt(D){(D.history||[]).forEach(r=>{if(r.sonuc!=="Başarısız"||r.bitis)return;r.eski_kural=1;if(r.max_degisim!=null&&r.max_degisim>=0.05){r.sonuc="Başarılı";r.hedef_tarih=r.hedef_tarih||r.kontrol}else if(r.degisim!=null&&r.degisim<=-0.03){r.sonuc="Stop";r.stop_tarih=r.stop_tarih||r.kontrol}else r.sonuc="Erken kapandı"})}
 
 /* 15 dk fiyat güncellemesi (canli/fiyat): yalnızca fiyat, stop riski ve hedef; stop ve süre kararı :16 taramasında */
-const etTs=s=>{try{const[d,t]=String(s).split(" ");const[dd,mm]=d.split(".");const[H,M]=t.split(":");return Date.UTC(new Date().getFullYear(),+mm-1,+dd,+H-3,+M)}catch(e){return 0}};
+const etTs=s=>{try{const[d,t]=String(s).split(" ");const[dd,mm]=d.split(".");const[H,M]=t.split(":");return Date.UTC(yilDM(+mm,+dd),+mm-1,+dd,+H-3,+M)}catch(e){return 0}};
 function applyFiyat(){if(!D||!FY||!FY.f)return false;const vT=etTs(D.guncelleme),fT=Date.parse(FY.at)||0;if(fT<=vT){FY_ET="";return false}let ch=false;
  (D.history||[]).forEach(r=>{const f=FY.f[r.kod];if(!f||f.tarama!==r.tarama||r.sonuc!=="Bekliyor")return;r.degisim=f.degisim;r.kontrol_fiyat=f.fiyat;r.kontrol=FY.etiket;if(f.max_degisim!=null){r.max_degisim=f.max_degisim;r.min_degisim=f.min_degisim}
   if(f.stop_riski){const sp=stopOf(r);if(sp&&f.fiyat!=null&&f.fiyat>=sp){delete r.stop_riski;r.stop_igne=r.stop_igne||f.stop_riski.son_mum||f.stop_riski.etiket||""}else r.stop_riski=f.stop_riski}else if("stop_riski" in f)delete r.stop_riski;
@@ -1289,7 +1290,7 @@ function hisse(kod){SKOD=kod;const B=$("modB");B.innerHTML="";
  B.appendChild(el("div","note","Veriler 15 dakika gecikmelidir. Yatırım tavsiyesi değildir."))}
 /* güncel aday/izleme kaydı olmayan hisseler için son taramadan (gözlem arşivi) not üret */
 let ARSK="",ARSP=null;
-function arsivYukle(){const m=String((D.son_tarama||{}).tarama||D.guncelleme||"").match(/(\d{2})\.(\d{2})/);if(!m)return Promise.resolve(null);const u=`arsiv/gozlem_bist_${new Date().getFullYear()}-${m[2]}-${m[1]}.json`,k=u+"|"+D.guncelleme;
+function arsivYukle(){const m=String((D.son_tarama||{}).tarama||D.guncelleme||"").match(/(\d{2})\.(\d{2})/);if(!m)return Promise.resolve(null);const u=`arsiv/gozlem_bist_${yilDM(+m[2],+m[1])}-${m[2]}-${m[1]}.json`,k=u+"|"+D.guncelleme;
  if(ARSP&&ARSK===k)return ARSP;ARSK=k;ARSP=fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(a=>a?{a,gun:m[1]+"."+m[2]}:null).catch(()=>null);return ARSP}
 function arsivNot(kod,p){arsivYukle().then(R=>{if(!p.isConnected)return;
  if(!R){p.textContent="Son tarama arşivi okunamadı. Hisse son taramada aday ya da izleme listesinde değildi.";return}

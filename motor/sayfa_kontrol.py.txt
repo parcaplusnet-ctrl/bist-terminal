@@ -31,11 +31,15 @@ def etiket(s):
         return None
     g, a = int(m.group(1)), int(m.group(2))
     sa, dk = int(m.group(3) or 0), int(m.group(4) or 0)
-    y = ist_simdi().year
-    try:
-        return datetime.datetime(y, a, g, sa, dk)
-    except ValueError:
-        return None
+    n = ist_simdi().replace(tzinfo=None)
+    for y in (n.year + 1, n.year, n.year - 1):  # yılsız tarih: bugünden en çok 20 gün ileride olan en geç yıl
+        try:
+            d = datetime.datetime(y, a, g, sa, dk)
+        except ValueError:
+            continue
+        if d <= n + datetime.timedelta(days=20):
+            return d
+    return None
 
 
 def main():
