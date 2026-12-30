@@ -220,6 +220,11 @@
      "zaman": "10.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 16
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -277,6 +282,11 @@
      "zaman": "24.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -551,6 +561,11 @@
      "zaman": "29.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 29
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -899,6 +914,11 @@
      "zaman": "25.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 27
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -1650,6 +1670,11 @@
      "zaman": "24.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -1877,6 +1902,11 @@
      "zaman": "29.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 29
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -1994,6 +2024,11 @@
      "zaman": "29.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 29
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -2522,6 +2557,11 @@
      "zaman": "24.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -2978,11 +3018,6 @@
    "ilk_gorulme": "20.11 18:22",
    "durum_gecmisi": [
     {
-     "zaman": "30.11 18:21",
-     "durum": "İleri test bekliyor",
-     "gun_sayisi": 9
-    },
-    {
      "zaman": "02.12 18:21",
      "durum": "Onay bekliyor",
      "gun_sayisi": 11
@@ -3036,6 +3071,11 @@
      "zaman": "28.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -3124,6 +3164,11 @@
      "zaman": "23.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -3789,6 +3834,11 @@
      "zaman": "14.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 18
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -5100,6 +5150,11 @@
      "zaman": "23.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -5716,6 +5771,11 @@
      "zaman": "29.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 29
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -6317,6 +6377,11 @@
      "zaman": "10.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 16
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -6525,6 +6590,11 @@
      "zaman": "29.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 29
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -7015,6 +7085,11 @@
      "zaman": "01.12 18:21",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 10
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -8066,6 +8141,11 @@
      "zaman": "22.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 24
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -8582,6 +8662,11 @@
      "zaman": "29.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 29
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -9079,6 +9164,11 @@
      "zaman": "28.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -9427,6 +9517,11 @@
      "zaman": "23.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -9591,6 +9686,11 @@
      "zaman": "23.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -9632,6 +9732,11 @@
      "zaman": "24.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -10259,6 +10364,11 @@
      "zaman": "28.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -10344,6 +10454,11 @@
      "zaman": "28.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -10370,6 +10485,11 @@
      "zaman": "29.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 29
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -10533,6 +10653,11 @@
      "zaman": "11.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 17
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -10581,6 +10706,11 @@
      "zaman": "22.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 24
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -10999,6 +11129,11 @@
      "zaman": "14.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 18
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -11270,6 +11405,11 @@
      "zaman": "25.12 18:18",
      "durum": "Elendi (ileri test)",
      "gun_sayisi": 27
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -11575,6 +11715,11 @@
      "zaman": "24.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -11714,6 +11859,11 @@
      "zaman": "28.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 28
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -11735,6 +11885,11 @@
      "zaman": "23.12 18:18",
      "durum": "Onay bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Elendi (ileri test)",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -12247,6 +12402,11 @@
      "zaman": "22.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 24
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -12279,6 +12439,11 @@
      "zaman": "29.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 29
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -12431,6 +12596,11 @@
      "zaman": "23.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -12469,6 +12639,11 @@
      "zaman": "23.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 25
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -12967,6 +13142,11 @@
      "zaman": "24.12 18:18",
      "durum": "İleri test bekliyor",
      "gun_sayisi": 26
+    },
+    {
+     "zaman": "30.12 18:18",
+     "durum": "Onay bekliyor",
+     "gun_sayisi": 30
     }
    ]
   },
@@ -13541,8 +13721,8 @@
    ]
   }
  },
- "guncelleme": "30.12 17:18",
- "gun_sayisi": 29,
+ "guncelleme": "30.12 18:18",
+ "gun_sayisi": 30,
  "nedenler": {
   "GLRYH": {
    "tarih": "2026-12-29",
@@ -21268,6 +21448,206 @@
    {
     "ts": 1784606445,
     "baslik": "VBTS kapsamında DSTKF.E, OZATD.E ve SUNTK.E payları 21 temmuz seans başından 20 ağustos seans sonuna kadar açığa satışa ve kredili işlemlere"
+   }
+  ],
+  "2026-12-30|TUKAS": [
+   {
+    "ts": 1794887966,
+    "baslik": "SPK tarafından getirilen işlem yasakları"
+   },
+   {
+    "ts": 1794196753,
+    "baslik": "• TUKAS Tukaş Gıda Sanayi ve Ticaret konsolide bilanço 2026 9 aylık net zararı 691.863.475 TL (Önceki: 1.422.905.721 TL net kar)"
+   },
+   {
+    "ts": 1793600623,
+    "baslik": "Bilanço analizi - TUKAS (PhillipCapital)"
+   },
+   {
+    "ts": 1793393808,
+    "baslik": "TUKAS Tukaş Gıda Sanayi ve Tic. solo bilanço 2026 9 aylık net zararı 691,863,475 TL (Önceki: 1,422,905,721 TL net kar)"
+   },
+   {
+    "ts": 1790049586,
+    "baslik": "Tukaş Gıda, kullandığı ve kullanacağı kredilere karşılık olarak, Vakıfbank lehine Bor fabrikasındaki taşınmazlar üzerinde ipotek tesis edilm"
+   },
+   {
+    "ts": 1786383772,
+    "baslik": "TUKAS Tukaş Gıda Sanayi ve Tic. solo bilanço 2026 6 aylık net zararı 464,429,505 TL (Önceki: 285,924,220 TL net kar)"
+   },
+   {
+    "ts": 1778212852,
+    "baslik": "SPK, toplam 11 şirketin borçlanma aracı ihraç belgesini onayladı"
+   },
+   {
+    "ts": 1777483181,
+    "baslik": "TUKAS Tukaş Gıda Sanayi ve Tic. solo bilanço 2026 3 aylık net karı 132,915,830 TL (Önceki: 638,814,873 TL net kar)"
+   },
+   {
+    "ts": 1776744052,
+    "baslik": "Tukaş Gıda'nın Niğde/Bor fabrika yerleşkesindeki Çatı GES sistemi devreye alındı"
+   },
+   {
+    "ts": 1775534479,
+    "baslik": "Tukaş Gıda, yurtiçinde 2 milyar TL'ye kadar borçlanma aracı ihracına ilişkin karar aldı"
+   },
+   {
+    "ts": 1772504891,
+    "baslik": "(Kaynaktan düzeltme) TUKAS Tukaş Gıda Sanayi ve Tic. solo bilanço 2025 Yıllık net karı 512.290.950 TL (Önceki: 1,022,545,968 TL net kar)"
+   },
+   {
+    "ts": 1772118929,
+    "baslik": "(Kaynaktan düzeltildi) TUKAS Tukaş Gıda Sanayi ve Tic. solo bilanço 2025 Yıllık net karı 512.290.950 TL (Önceki: 1,022,545,968 TL net kar)"
+   }
+  ],
+  "2026-12-30|FRIGO": [
+   {
+    "ts": 1797393563,
+    "baslik": "VBTS kapsamında HEDEF.E, CEMZY.E, IMASM.E ve FRIGO.E payları seans başından 15 Ocak seans sonuna kadar açığa satışa ve kredili işlemlere kon"
+   },
+   {
+    "ts": 1794241264,
+    "baslik": "FRIGO Frigo-pak Gıda Maddeleri Sanayi ve Tic. konsolide bilanço 2026 9 aylık net zararı 252,188,634 TL (Önceki: 466,351,286 TL net zarar)"
+   },
+   {
+    "ts": 1787074734,
+    "baslik": "FRIGO Frigo-pak Gıda Maddeleri Sanayi ve Tic. konsolide bilanço 2026 6 aylık net zararı 142,478,095 TL (Önceki: 406,744,406 TL net zarar)"
+   },
+   {
+    "ts": 1783310460,
+    "baslik": "Frigo-Pak Gıda, 2023 hesap dönemine ilişkin yürütülen vergi incelemesi sonucunda düzenlenen vergi ve ceza ihbarnamelerine karşı iptal davası"
+   },
+   {
+    "ts": 1782100750,
+    "baslik": "VBTS kapsamında EDATA.E, ENSRI.E, FRIGO.E ve INFO.E payları seans başından 21 Temmuz seans sonuna kadar açığa satışa ve kredili işlemlere ko"
+   },
+   {
+    "ts": 1778212852,
+    "baslik": "SPK, halka açık iki şirketin sermaye artırımına ilişkin pay ihraç belgesini onayladı"
+   },
+   {
+    "ts": 1776052863,
+    "baslik": "VBTS kapsamında FRIGO.E ve MOGAN.E payları seans başından 12 Mayıs seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1775793563,
+    "baslik": "Frigo-Pak Gıda, Geri Alım Programı çerçevesinde alınan paylardan satış gerçekleştirdi"
+   },
+   {
+    "ts": 1775534479,
+    "baslik": "Frigo-Pak Gıda, geri alınan paylardan satış gerçekleştirdi"
+   },
+   {
+    "ts": 1772812092,
+    "baslik": "FRIGO Frigo-pak Gıda Maddeleri Sanayi ve Tic. konsolide bilanço 2025 Yıllık net zararı 296,513,427 TL (Önceki: 140,594,168 TL net kar)"
+   },
+   {
+    "ts": 1771819168,
+    "baslik": "VBTS kapsamında FRIGO.E payları seans başından 19 Mart seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecek"
+   },
+   {
+    "ts": 1769756102,
+    "baslik": "KAP:   [FRIGO ] MERKEZİ KAYIT KURULUŞU A.Ş.  Merkezi Kayıt Kuruluşu A.Ş. Duyurusu"
+   }
+  ],
+  "2026-12-30|HDFGS": [
+   {
+    "ts": 1793373130,
+    "baslik": "HDFGS Hedef Girişim Sermayesi Yatırım Ortaklığı solo bilanço 2026 9 aylık net zararı 218,979,194 TL (Önceki: 89,725,843 TL net zarar)"
+   },
+   {
+    "ts": 1789963162,
+    "baslik": "Hedef Girişim SYO, girişim yatırımı portföyünde bulunan Seyitler Kimya'nın 6.000.000 adet payın borsada işlem gören tipe dönüştürülmesine ve"
+   },
+   {
+    "ts": 1789617554,
+    "baslik": "Yürütülen bir soruşturma kapsamında, Hedef Holding Yönetim Kurulu Başkanı Namık Kemal Gökalp, bilgisine başvurulmak üzere emniyete davet edi"
+   },
+   {
+    "ts": 1785769916,
+    "baslik": "HDFGS Hedef Girişim Sermayesi Yatırım Ortaklığı solo bilanço 2026 6 aylık net zararı 88,499,931 TL (Önceki: 492,677,546 TL net zarar)"
+   },
+   {
+    "ts": 1778471983,
+    "baslik": "Hedef Girişim Sermayesi YO sermaye artış kararı aldı"
+   },
+   {
+    "ts": 1777863574,
+    "baslik": "HDFGS Hedef Girişim Sermayesi Yatırım Ortaklığı solo bilanço 2026 3 aylık net zararı 21.599.676 TL (Önceki: 336.749.580 TL net zarar)"
+   },
+   {
+    "ts": 1776052862,
+    "baslik": "Hedef Girişim SYO, İstanbul Portföy Yönetimi'nin sermayesinde %5 oranındaki payın GFS Holding'den devralınmasına ilişkin sözleşme imzaladı"
+   },
+   {
+    "ts": 1771600287,
+    "baslik": "HDFGS Hedef Girişim Sermayesi Yatırım Ortaklığı solo bilanço 2025 Yıllık net karı 296,221,357 TL (Önceki: 385,758,092 TL net zarar)"
+   },
+   {
+    "ts": 1769780457,
+    "baslik": "KAP:   [BARMA BUCIM CEMZY EGEGY GZNMI HDFGS ISBTR ISCTR SAFKR TEZOL VRGYO ] MERKEZİ KAYIT KURULUŞU A.Ş.  Borsada İşlem Gören Tipe Dönüşüm Du"
+   },
+   {
+    "ts": 1769613279,
+    "baslik": "KAP:   [ALARK ALFAS BARMA BEGYO BLCYT BNTAS BVSAN CASA CELHA CEMAS CEMZY CEOEM CWENE DGNMO DOHOL DSTKF ECOGR ENERY ENPRA ERCB EREGL FADE FEN"
+   },
+   {
+    "ts": 1768834508,
+    "baslik": "KAP:   [HDFGS ] BORSA İSTANBUL BISTECH DEVRE KESİCİ UYGULAMASI  Devre Kesici Uygulaması"
+   },
+   {
+    "ts": 1767671879,
+    "baslik": "VBTS kapsamında HDFGS.E ve KNFRT.E payları seans başından 5 Şubat seans sonuna kadar açığa satışa ve kredili işlemlere konu edilemeyecekt"
+   }
+  ],
+  "2026-12-30|TURSG": [
+   {
+    "ts": 1797920034,
+    "baslik": "Gedik Yatırım TURSG için 4.3 TL hedef fiyat ve Endeks Üstü Getiri tavsiyesi verdi. (Önceki hedef fiyat: 7 TL önceki tavsiye:)"
+   },
+   {
+    "ts": 1797503435,
+    "baslik": "İş Yatırım TURSG için 5.91 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 11.06 TL)"
+   },
+   {
+    "ts": 1797339662,
+    "baslik": "Ünlü & Co TURSG için 3.9 TL hedef fiyat ve TUT tavsiyesi verdi. (Önceki hedef fiyat: 10 TL önceki tavsiye:AL)"
+   },
+   {
+    "ts": 1794807124,
+    "baslik": "Türkiye Sigorta, tasfiye kapsamındaki fonlardan elde ettiği 1.6 milyar TL'lik kazancı TMSF'ye iade etti"
+   },
+   {
+    "ts": 1794801745,
+    "baslik": "Türkiye Sigorta fon kazancını TMSF'ye iade etti"
+   },
+   {
+    "ts": 1794583877,
+    "baslik": "Türkiye Sigorta, COP31’in “Sigorta Sağlayıcısı”, Sigorta Evi’nin “Sürdürülebilirlik Partneri” Oldu"
+   },
+   {
+    "ts": 1794573787,
+    "baslik": "Ziraat Yatırım TURSG için 6.5 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 9.6 TL)"
+   },
+   {
+    "ts": 1794573590,
+    "baslik": "Bilanço Analizi-Tursg (Ziraat Yatırım)"
+   },
+   {
+    "ts": 1794559811,
+    "baslik": "Türkiye Sigorta, COP31’in “Sigorta Sağlayıcısı”, Sigorta Evi’nin “Sürdürülebilirlik Partneri” oldu"
+   },
+   {
+    "ts": 1794210982,
+    "baslik": "• Türkiye Sİgorta'nın 01.01.2026 - 31.10.2026 dönemi brüt prim üretimi bir önceki yılın aynı dönemine göre %27 oranında arttı"
+   },
+   {
+    "ts": 1793885221,
+    "baslik": "Türkiye Sigorta, yılın üçüncü çeyreğine ilişkin finansal sonuçlarını açıkladı"
+   },
+   {
+    "ts": 1793868304,
+    "baslik": "Şeker Yatırım TURSG için 6.55 TL hedef fiyat belirledi ve AL tavsiyesini korudu. (Önceki hedef fiyat: 9.2 TL)"
    }
   ]
  },
