@@ -223,9 +223,6 @@ def kutuphane():
     ek("sert_dusus_hacimli_yesil", "Son 5 günde -%8 ve fazla düşmüş, bugün hacim 1,3 katı ve üstü yeşil kapanış (sert düşüş sonrası hacimli tepki)", lambda d: (d.ret5 <= -0.08) & (d.rv >= 1.3) & (d.govde > 0))
     ek("trend_geri_cekilme_rsi_orta", "EMA dizilimi yukarı, ADX 25 üstü, RSI 40-55 arası ve yukarı dönüyor (güçlü trendde geri çekilme)", lambda d: (d.ema20 < 0.03) & (d.ema50 < 0) & (d.ema50 > d.ema200) & (d.adx > 25) & (d.rsi >= 40) & (d.rsi < 55) & (d.rsi_d > 0))
     ek("alt_bant_guclu_kapanis", "Alt Bollinger bandına yakın (%B 0,1 altı bir önceki mumda) ve bugün aralığın üst %30'unda yeşil kapanış", lambda d: (d.pctb.shift(1) < 0.1) & (d.clpos >= 0.7) & (d.govde > 0))
-    ek("panik_gunu_dip_hisse_yesil", "Hisselerin %35'ten azının yükseldiği panik gününde, yıllık tepenin %25+ altındaki hisse yeşil kapattı (genel satışta dipten alıcı)", lambda d: (d.genislik < 0.35) & (d.dist250 < -0.25) & (d.govde > 0), kaynak="P")
-    ek("ema50_destek_sert_geri_cekilme", "Fiyat EMA50'nin %0-%3 üstünde, son 5 günde -%5 ve fazla düşmüş, gün aralığının üst %40'ında kapanış (EMA50 desteğinden dönüş)", lambda d: (d.ema50 < 0) & (d.ema50 > -0.03) & (d.ret5 <= -0.05) & (d.clpos >= 0.6))
-    ek("lider_sektor_hacimli_kirilim", "Sektörü son 20 günde en güçlü 3 sektörden, 20 günün zirvesini hacim 1,5 katı ve üstüyle kırdı (lider sektörde hacimli kırılım)", lambda d: (d.sek_sira <= 3) & (d.yeni_tepe20 > 0) & (d.rv >= 1.5), kaynak="S")
     return B
 
 # ------------------------------------------------------------------ ana akış
