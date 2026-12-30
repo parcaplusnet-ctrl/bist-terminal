@@ -1,47 +1,5 @@
 [
  {
-  "id": "satis_kurudu_dondu",
-  "aciklama": "5 günde -%8 ve fazla düşmüş, hacim ortalamanın %80'inin altına inmiş ve bugün yükseldi",
-  "kod": "ek(\"satis_kurudu_dondu\", \"5 günde -%8 ve fazla düşmüş, hacim ortalamanın %80'inin altına inmiş ve bugün yükseldi\", lambda d: (d.ret5 <= -0.08) & (d.rv < 0.8) & (d.ret1 > 0))",
-  "tarih": "14.12",
-  "ilk_olcum": {
-   "oran": 0.2772,
-   "stop": 0.4615,
-   "fark": 0.0463,
-   "getiri_fark": 0.029,
-   "ornek": 7890,
-   "durum": "test"
-  }
- },
- {
-  "id": "sikisma_hacimli_kirilim",
-  "aciklama": "Bollinger sıkışması sonrası hacim 1,5 kat ve üstü ile +%2 üstü yükseliş",
-  "kod": "ek(\"sikisma_hacimli_kirilim\", \"Bollinger sıkışması sonrası hacim 1,5 kat ve üstü ile +%2 üstü yükseliş\", lambda d: (d.bbw_min120 > 0) & (d.rv >= 1.5) & (d.ret1 >= 0.02))",
-  "tarih": "14.12",
-  "ilk_olcum": {
-   "oran": 0.2658,
-   "stop": 0.4206,
-   "fark": 0.0349,
-   "getiri_fark": 0.094,
-   "ornek": 982,
-   "durum": "test"
-  }
- },
- {
-  "id": "nr7_yesil_ust_kapanis",
-  "aciklama": "Son 7 günün en dar aralıklı günü, yeşil mum ve kapanış gün aralığının üst yarısında",
-  "kod": "ek(\"nr7_yesil_ust_kapanis\", \"Son 7 günün en dar aralıklı günü, yeşil mum ve kapanış gün aralığının üst yarısında\", lambda d: (d.nr7 > 0) & (d.govde > 0) & (d.clpos >= 0.5))  # + gostergeler: f[\"nr7\"] = (rg <= rg.rolling(7).min()).astype(float)",
-  "tarih": "15.12",
-  "ilk_olcum": {
-   "oran": 0.2419,
-   "stop": 0.3332,
-   "fark": 0.0108,
-   "getiri_fark": 0.235,
-   "ornek": 28474,
-   "durum": "test"
-  }
- },
- {
   "id": "yukselen_dipler_hacimli",
   "aciklama": "3 gün üst üste yükselen dipler ve hacim 20 gün ortalamasının üstünde",
   "kod": "ek(\"yukselen_dipler_hacimli\", \"3 gün üst üste yükselen dipler ve hacim 20 gün ortalamasının üstünde\", lambda d: (d.yuk_dip3 > 0) & (d.rv >= 1.0))  # + gostergeler: f[\"yuk_dip3\"] = ((l > l.shift(1)) & (l.shift(1) > l.shift(2))).astype(float)",
@@ -416,6 +374,48 @@
    "fark": 0.0527,
    "getiri_fark": -0.097,
    "ornek": 4145,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "panik_gunu_dip_hisse_yesil",
+  "aciklama": "Hisselerin %35'ten azının yükseldiği panik gününde, yıllık tepenin %25+ altındaki hisse yeşil kapattı (genel satışta dipten alıcı)",
+  "kod": "ek(\"panik_gunu_dip_hisse_yesil\", \"Hisselerin %35'ten azının yükseldiği panik gününde, yıllık tepenin %25+ altındaki hisse yeşil kapattı (genel satışta dipten alıcı)\", lambda d: (d.genislik < 0.35) & (d.dist250 < -0.25) & (d.govde > 0), kaynak=\"P\")",
+  "tarih": "30.12",
+  "ilk_olcum": {
+   "oran": 0.2283,
+   "stop": 0.4775,
+   "fark": -0.0028,
+   "getiri_fark": -0.269,
+   "ornek": 18456,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "ema50_destek_sert_geri_cekilme",
+  "aciklama": "Fiyat EMA50'nin %0-%3 üstünde, son 5 günde -%5 ve fazla düşmüş, gün aralığının üst %40'ında kapanış (EMA50 desteğinden dönüş)",
+  "kod": "ek(\"ema50_destek_sert_geri_cekilme\", \"Fiyat EMA50'nin %0-%3 üstünde, son 5 günde -%5 ve fazla düşmüş, gün aralığının üst %40'ında kapanış (EMA50 desteğinden dönüş)\", lambda d: (d.ema50 < 0) & (d.ema50 > -0.03) & (d.ret5 <= -0.05) & (d.clpos >= 0.6))",
+  "tarih": "30.12",
+  "ilk_olcum": {
+   "oran": 0.2483,
+   "stop": 0.4459,
+   "fark": 0.0172,
+   "getiri_fark": -0.074,
+   "ornek": 1792,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "lider_sektor_hacimli_kirilim",
+  "aciklama": "Sektörü son 20 günde en güçlü 3 sektörden, 20 günün zirvesini hacim 1,5 katı ve üstüyle kırdı (lider sektörde hacimli kırılım)",
+  "kod": "ek(\"lider_sektor_hacimli_kirilim\", \"Sektörü son 20 günde en güçlü 3 sektörden, 20 günün zirvesini hacim 1,5 katı ve üstüyle kırdı (lider sektörde hacimli kırılım)\", lambda d: (d.sek_sira <= 3) & (d.yeni_tepe20 > 0) & (d.rv >= 1.5), kaynak=\"S\")",
+  "tarih": "30.12",
+  "ilk_olcum": {
+   "oran": 0.2935,
+   "stop": 0.5013,
+   "fark": 0.0624,
+   "getiri_fark": -0.014,
+   "ornek": 2613,
    "durum": "test"
   }
  }

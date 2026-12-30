@@ -179,5 +179,11 @@
   "bulgu": "Özellik laboratuvarı: tur 61, 1003 özellik ölçüldü (1866 grafik: 622 günlük, 622 1S, 622 4S), 17 özellik kullanılıyor, durum değişimi yok. En iyi kombinasyon: genis_alim + ATR %8+ + gün +%5/+%9,5 (fark +17,6 puan, ileri test +30,1, 615 örnek). Bugün 134 hisse lab puanı taşıdı.",
   "degisim": "2 yeni özellik önerildi: adx_dusuk_yeni_tepe55 (fark +1,0 puan, ileri test -9,4, 1594 örnek) ve bosluk_yukari_tutundu_hacimli (fark +5,3 puan, ileri test +8,2 ama getiri farkı negatif, 4145 örnek); ikisi de test aşamasında, onay bekliyor.",
   "degisiklik": "2 yeni özellik önerildi: adx_dusuk_yeni_tepe55 (fark +1,0 puan, ileri test -9,4, 1594 örnek) ve bosluk_yukari_tutundu_hacimli (fark +5,3 puan, ileri test +8,2 ama getiri farkı negatif, 4145 örnek); ikisi de test aşamasında, onay bekliyor."
+ },
+ {
+  "no": 31,
+  "tarih": "30.12",
+  "bulgu": "Özellik laboratuvarı: tur 63, 1.024 özellik ölçüldü, 17 tanesi kullanılıyor (874 test, 36 elendi, 97 az örnek); durum değişimi yok, 139 hisse lab puanı aldı. Kullanılanlar hep geniş piyasa alımı (genis_alim), güçlü yeşil mum ve derin dip hacimli dönüş çevresinde toplanıyor.",
+  "degisiklik": "3 yeni özellik önerildi: panik_gunu_dip_hisse_yesil (+%5 oranı %22,8, fark -0,3 puan), ema50_destek_sert_geri_cekilme (%24,8, fark +1,7 puan), lider_sektor_hacimli_kirilim (%29,4, fark +6,2 puan, getiri farkı -0,014). Üçü de test aşamasında, kullanılıyor eşiğine (fark >= +10) varmadı."
  }
 ]
