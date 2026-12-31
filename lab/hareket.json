@@ -13721,7 +13721,7 @@
    ]
   }
  },
- "guncelleme": "31.12 13:18",
+ "guncelleme": "31.12 14:18",
  "gun_sayisi": 30,
  "nedenler": {
   "GLRYH": {
@@ -21810,6 +21810,62 @@
    {
     "ts": 1769610104,
     "baslik": "KAP: AYX  [AKHAN ] AHLATCI YATIRIM MENKUL DEĞERLER A.Ş.  Fiyat Tespit Raporu'na İlişkin Analist Raporu (Halka Arza Aracılık Eden Kuruluş Dış"
+   }
+  ],
+  "2026-12-31|ISVEA": [
+   {
+    "ts": 1795492782,
+    "baslik": "VBTS kapsamında MAGEN.E, LYDYE.E, ISVEA.E, BULGS.E ve IHLGM.E payları seans başından 23 Aralık seans sonuna kadar açığa satışa ve kredili iş"
+   },
+   {
+    "ts": 1794247866,
+    "baslik": "ISVEA İsvea Seramik ve Banyo Ürünleri Sanayi konsolide bilanço 2026 9 aylık net karı 54,744,302 TL (Önceki: 26,997,648 TL net kar)"
+   },
+   {
+    "ts": 1794199356,
+    "baslik": "SPK Trive Yatırım Menkul Değerler'in faaliyetlerini geçici durdurdu; bazı pay piyasası işlemleri ikle ilgili çok sayıda suç duyurusunda bulu"
+   },
+   {
+    "ts": 1794196755,
+    "baslik": "SPK tarafından duyurulan geçici lisans iptalleri - 2"
+   },
+   {
+    "ts": 1794196755,
+    "baslik": "SPK tarafından getirilen işlem yasakları - 2"
+   },
+   {
+    "ts": 1794196755,
+    "baslik": "SPK tarafından yapılan suç duyuruları - 2"
+   },
+   {
+    "ts": 1790767995,
+    "baslik": "Isvea/Çenesiz:  Çok net bir şekilde net karın her çeyrekte daha iyi olacağını öngörüyoruz - Bloomberg HT"
+   },
+   {
+    "ts": 1790767799,
+    "baslik": "Isvea/Çenesiz: Ürün miximizdeki değişimimizi çok net planladık ve yatırımları bu yüzden yapıyoruz bu yatırımların bir kısmı tamamlanmak üzer"
+   },
+   {
+    "ts": 1790767706,
+    "baslik": "İsvea/Çenesiz:  Muhtemelen 9 aylık finansallar daha güzel olur, çünkü finansal yapıda daha güçlü bir pozisyon oluştu- Bloomberg HT"
+   },
+   {
+    "ts": 1787160691,
+    "baslik": "ISVEA İsvea Seramik ve Banyo Ürünleri Sanayi konsolide bilanço 2026 6 aylık net karı 103,073,843 TL (Önceki: 22,938,891 TL net kar)"
+   },
+   {
+    "ts": 1787111949,
+    "baslik": "VBTS kapsamında ISVEA.E paylarında seans başından 18 Eylül seans sonuna kadar brüt takas uygulanacak"
+   },
+   {
+    "ts": 1784779224,
+    "baslik": "VBTS kapsamında BIGEN.E, ANELE.E ve ISVEA.E payları 23 temmuz seans başından 21 ağustos seans sonuna kadar açığa satışa ve kredili işlemlere"
+   }
+  ],
+  "2026-12-31|BKRGY": [
+   {
+    "ts": 1794409984,
+    "baslik": "Bakırcı GYO, Bakırcı Zenit Topkapı projesi için satış ofisinde ön talep toplama etkinliği düzenledi"
    }
   ]
  },
