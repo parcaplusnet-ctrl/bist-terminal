@@ -558,11 +558,12 @@ def _kalite_kapisi(a, B, V):
             if rec["lt"] < lt_min or rec["chg"] >= .09 or k in oynak: continue   # sığ ya da tavana yakın: alınamaz, sıralamaya girmez
             out[k] = round(_agac_tahmin(mj, rec), 3)
         except Exception as e: print("UYARI: kalite kapısı", k, e)
-    dg = mj.get("dogrulama") or {}
+    dg = mj.get("dogrulama") or {}; fy_ = {s_["kod"]: s_.get("fiyat") for s_ in B.get("tum", [])}
     if tahta:   # 09.12 kullanıcı kararı: sığ tahta (20 günlük ortalama ciro eşik altı) seçilmez; açık kayıtlarda terminal "SIĞ TAHTA" etiketi gösterir
         em = round(mj.get("likit_min_tl", 2e7) / 1e6); V["tahta"] = {"esik_mn": em, "guncelleme": simdi().strftime("%d.%m %H:%M"), "sig": {k: v for k, v in sorted(tahta.items()) if v < em}, "oynak": dict(sorted(oynak.items())), "oynak_max": (round(oy_max * 100, 1) if oy_max < 9 else None)}
     V["kalite_kapisi"] = {"surum": mj.get("surum"), "evren": len(out), "gunluk_n": dg.get("gunluk_n"), "kademe_yuzde": dg.get("kademe_yuzde"), "dogrulama": (dg.get("top") or {}).get("3"), "olcu": mj.get("olcu", 1), "taban_ev": dg.get("taban_ev"), "test_gun": dg.get("gun"),
-                          "en_iyi": sorted(out.items(), key=lambda kv: -kv[1])[:15]}
+                          "tarama": simdi().strftime("%d.%m %H:%M"),   # 31.12 kullanıcı isteği: listenin saati ve o andaki fiyat terminalde yazılır
+                          "en_iyi": [[k_, v_, fy_.get(k_)] for k_, v_ in sorted(out.items(), key=lambda kv: -kv[1])[:15]]}
     iz = {p_["kod"] for p_ in (V.get("kasa") or {}).get("acik", [])} | {h["kod"] for h in V.get("history", []) if h.get("sonuc") == "Bekliyor"}
     V["kalite_kapisi"]["skor"] = {k: out[k] for k in iz if k in out}   # portföy ve takip hisselerinin güncel model skoru (kasa değiştirme kararı için)
     return out, mj

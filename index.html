@@ -104,6 +104,7 @@ button{font:inherit;color:inherit}
 .hl li button{all:unset;cursor:pointer;font:700 14px var(--sans);letter-spacing:.03em;color:var(--fg)}
 .hl li button:hover{color:var(--acc2)}
 .hl li button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+.hlt{margin:2px 0 8px;font-size:12px;color:var(--mut)}.hl li .hlf{display:flex;flex-direction:column;align-items:flex-end;gap:1px;line-height:1.25}.hl li .hlf .hlk{font-weight:500;font-size:11px;color:var(--mut)}
 .hl li .rk{font:600 12px var(--sans);color:var(--dim);text-align:center}
 .hl li.first .rk{color:var(--acc)}
 .hm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
@@ -1841,7 +1842,10 @@ function ozetCiz(){const H=$("hero");if(!H||!D)return;const C=H.querySelectorAll
    c.append(el("p","hs",E[0][0]+" ilk sırada"));const ul=el("ul","hl");
    E.forEach((x,i)=>{const li=el("li",i?null:"first"),b=el("button",null,x[0]);b.type="button";b.title=x[0]+" ayrıntısını aç";b.addEventListener("click",()=>modAc(x[0]));
     const sg=sigTahta(x[0]);const ad=el("span");ad.append(b);if(sg)ad.append(el("span","ch warn sigt","SIĞ TAHTA"));
-    li.append(el("span","rk",String(i+1)),ad,el("b",null,"skor "+(x[1]>0?"+":"")+String(Number(x[1]).toFixed(2)).replace(".",",")));ul.append(li)});c.append(ul);
+    const sk=el("b",null,"skor "+(x[1]>0?"+":"")+String(Number(x[1]).toFixed(2)).replace(".",","));
+    if(x[2]!=null){const w=el("span","hlf");w.append(el("b","num",Number(x[2]).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₺"),sk);sk.className="hlk";li.append(el("span","rk",String(i+1)),ad,w)}
+    else li.append(el("span","rk",String(i+1)),ad,sk);ul.append(li)});c.append(ul);
+   if(k.tarama)c.insertBefore(el("p","hlt",`${String(k.tarama).slice(6)} taraması (${String(k.tarama).slice(0,5)}) · fiyatlar o andaki fiyat`),ul);
    c.append(el("p","hf",`Bilgi içindir, öneri değildir. Sistem yalnızca 1. sıradaki hisseyi, haber ve piyasa süzgeçlerini geçerse seçer.${k.evren?" Puanlanan evren "+k.evren+" hisse.":""}`))}}}
 if(typeof D!=="undefined"&&D){try{ozetCiz()}catch(e){console.error(e)}}
 </script>
