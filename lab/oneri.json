@@ -1,33 +1,5 @@
 [
  {
-  "id": "yukselen_dipler_hacimli",
-  "aciklama": "3 gün üst üste yükselen dipler ve hacim 20 gün ortalamasının üstünde",
-  "kod": "ek(\"yukselen_dipler_hacimli\", \"3 gün üst üste yükselen dipler ve hacim 20 gün ortalamasının üstünde\", lambda d: (d.yuk_dip3 > 0) & (d.rv >= 1.0))  # + gostergeler: f[\"yuk_dip3\"] = ((l > l.shift(1)) & (l.shift(1) > l.shift(2))).astype(float)",
-  "tarih": "15.12",
-  "ilk_olcum": {
-   "oran": 0.2627,
-   "stop": 0.4233,
-   "fark": 0.0316,
-   "getiri_fark": 0.069,
-   "ornek": 81380,
-   "durum": "test"
-  }
- },
- {
-  "id": "piyasa_yesil_hisse_geride",
-  "aciklama": "Hisselerin %60+ yükseldiği günde hisse -%1 ile -%4 arası düştü (piyasaya göre gerideki dip alım adayı)",
-  "kod": "ek(\"piyasa_yesil_hisse_geride\", \"Hisselerin %60+ yükseldiği günde hisse -%1 ile -%4 arası düştü (piyasaya göre gerideki dip alım adayı)\", lambda d: (d.genislik >= 0.60) & (d.ret1 <= -0.01) & (d.ret1 > -0.04))",
-  "tarih": "15.12",
-  "ilk_olcum": {
-   "oran": 0.2463,
-   "stop": 0.4133,
-   "fark": 0.0152,
-   "getiri_fark": 0.017,
-   "ornek": 20532,
-   "durum": "test"
-  }
- },
- {
   "id": "yatay_hacimli_birikim",
   "aciklama": "Son 10 günde fiyat aralığı %8'den dar ve 5 günlük işlem hacmi 60 günlük ortalamanın 1,3 katı üstü (sessiz birikim)",
   "kod": "ek(\"yatay_hacimli_birikim\", \"...\", lambda d: (d.aralik10 < 0.08) & (d.vol5_60 >= 1.3))  # + gostergeler: f[\"aralik10\"] = h.rolling(10).max() / l.rolling(10).min() - 1",
@@ -417,6 +389,34 @@
    "getiri_fark": -0.014,
    "ornek": 2613,
    "durum": "test"
+  }
+ },
+ {
+  "id": "yil_sonu_dip_sessiz_donus",
+  "aciklama": "Yıllık tepenin %30+ altında, son 10 günde -%8 ve fazla düşmüş, hacim ortalamanın altında kalıp yeşil kapattı (satış baskısı bitti, sessiz dönüş)",
+  "kod": "ek(\"yil_sonu_dip_sessiz_donus\", \"Yıllık tepenin %30+ altında, son 10 günde -%8 ve fazla düşmüş, hacim ortalamanın altında kalıp yeşil kapattı (satış baskısı bitti, sessiz dönüş)\", lambda d: (d.dist250 < -0.30) & (d.ret10 <= -0.08) & (d.rv < 1.0) & (d.govde > 0))",
+  "tarih": "31.12",
+  "ilk_olcum": {
+   "oran": 0.2724,
+   "stop": 0.423,
+   "fark": 0.041,
+   "getiri_fark": 0.113,
+   "ornek": 14588,
+   "durum": "test"
+  }
+ },
+ {
+  "id": "sikisik_hacimli_tepe20_piyasa_yesil",
+  "aciklama": "Bant genişliği 120 günün en dar seviyesinde iken 20 günün zirvesini kırdı ve hisselerin %55+ yükseldiği günde (sıkışma kırılımı piyasa desteğiyle)",
+  "kod": "ek(\"sikisik_hacimli_tepe20_piyasa_yesil\", \"Bant genişliği 120 günün en dar seviyesinde iken 20 günün zirvesini kırdı ve hisselerin %55+ yükseldiği günde (sıkışma kırılımı piyasa desteğiyle)\", lambda d: (d.bbw_min120 > 0) & (d.yeni_tepe20 > 0) & (d.genislik >= 0.55), kaynak=\"P\")",
+  "tarih": "31.12",
+  "ilk_olcum": {
+   "oran": 0.0277,
+   "stop": 0.0238,
+   "fark": -0.2037,
+   "getiri_fark": 0.087,
+   "ornek": 505,
+   "durum": "elendi"
   }
  }
 ]

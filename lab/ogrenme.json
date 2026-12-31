@@ -185,5 +185,11 @@
   "tarih": "30.12",
   "bulgu": "Özellik laboratuvarı: tur 63, 1.024 özellik ölçüldü, 17 tanesi kullanılıyor (874 test, 36 elendi, 97 az örnek); durum değişimi yok, 139 hisse lab puanı aldı. Kullanılanlar hep geniş piyasa alımı (genis_alim), güçlü yeşil mum ve derin dip hacimli dönüş çevresinde toplanıyor.",
   "degisiklik": "3 yeni özellik önerildi: panik_gunu_dip_hisse_yesil (+%5 oranı %22,8, fark -0,3 puan), ema50_destek_sert_geri_cekilme (%24,8, fark +1,7 puan), lider_sektor_hacimli_kirilim (%29,4, fark +6,2 puan, getiri farkı -0,014). Üçü de test aşamasında, kullanılıyor eşiğine (fark >= +10) varmadı."
+ },
+ {
+  "no": 32,
+  "tarih": "31.12",
+  "bulgu": "Özellik laboratuvarı: tur 65, 1045 özellik ölçüldü, 20'si kullanılıyor (tabanı hem geçmişte hem son 60 günde geçiyor). Durum değişimleri: atr_0.05_0.08+genis_alim+bb_ust_disari ve sektorden_guclu+genis_alim+gun_0.05_0.095 test'ten kullanılıyor'a çıktı. En iyi yeni kombinasyon: genis_alim+yil_sonu_dip_sessiz_donus (+%5 oranı %34, taban %23).",
+  "degisiklik": "2 yeni özellik önerildi: yil_sonu_dip_sessiz_donus (+%5 oranı %27.2, stop %42.3, durum test); sikisik_hacimli_tepe20_piyasa_yesil (+%5 oranı %2.8, örnek 505, durum elendi)."
  }
 ]
