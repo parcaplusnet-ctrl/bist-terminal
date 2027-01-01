@@ -879,9 +879,11 @@ addEventListener("resize",()=>{clearTimeout(kesL.t);kesL.t=setTimeout(kesL,150)}
 function ogrAsama(){const e=$("ogrB");if(!e)return;const o=(D||{}).ogrenme_asamasi;if(!o){e.hidden=true;return}e.hidden=false;e.className="ogrb"+(o.aktif?"":" acik");
  e.textContent="";const b=document.createElement("b");b.textContent=o.aktif?"ÖĞRENME AŞAMASI":"ÖNERİ AÇIK";const t=document.createElement("span");
  t.textContent=o.aktif?"Bu seçimler öneri değildir; sistem öğreniyor, seçimler kasada sanal olarak izleniyor. "+(o.sebep||"")+".":(o.sebep||"")+".";e.append(b,t)}
+/* Borsanın tam gün kapalı olduğu resmî tatiller (motor/radar.py TATIL ile aynı liste): bu günlerde "veri bayat" uyarısı verilmez. */
+const BIST_TATIL=new Set(["2027-01-01","2027-03-09","2027-03-10","2027-03-11","2027-04-23","2027-05-17","2027-05-18","2027-05-19","2027-07-15","2027-08-30","2027-10-29"]);
 function sagAsama(){const e=$("sagB");if(!e||!D)return;const L=[...((D.saglik||{}).uyarilar||[])];
  try{const n=new Date(Date.now()+3*36e5),g=n.getUTCDay(),dk=n.getUTCHours()*60+n.getUTCMinutes(),vT=etTs(D.guncelleme);
-  if(g>=1&&g<=5&&dk>=640&&dk<=1140&&vT&&Date.now()-vT>100*6e4)L.push("Veri bayat: son güncelleme "+D.guncelleme+"; saatlik tarama görevi çalışmamış olabilir")}catch(x){}
+  if(g>=1&&g<=5&&!BIST_TATIL.has(n.toISOString().slice(0,10))&&dk>=640&&dk<=1140&&vT&&Date.now()-vT>100*6e4)L.push("Veri bayat: son güncelleme "+D.guncelleme+"; saatlik tarama görevi çalışmamış olabilir")}catch(x){}
  if(!L.length){e.hidden=true;return}e.hidden=false;e.textContent="";const b=document.createElement("b");b.textContent="SİSTEM UYARISI";const t=document.createElement("span");t.textContent=L.join(" · ");e.append(b,t)}
 function render(){tvApply();ogrAsama();sagAsama();try{ozetCiz()}catch(e){console.error(e)}const H=D.history||[],st=D.son_tarama||{};
  const tutK=new Set(((D.kasa||{}).acik||[]).map(p=>p.kod)),open=H.filter(r=>r.sonuc==="Bekliyor"&&!tutK.has(r.kod)),done=H.filter(r=>["Başarılı","Stop","Başarısız","Kâr korundu"].includes(r.sonuc)||EK(r)),hit=done.filter(r=>r.sonuc==="Başarılı").length,kkn=done.filter(r=>r.sonuc==="Kâr korundu").length,ekk=done.filter(EKK).length,bas=hit+kkn+ekk;
