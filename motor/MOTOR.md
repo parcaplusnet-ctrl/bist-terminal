@@ -412,3 +412,8 @@ Kullanıcı talebi (25.12): "Sistemi baştan sona analiz et, hatalar varsa gider
 - **Veri onarımı:** BTCIM history kaydı Bekliyor'a döndü; kasada satış geri alındı, pozisyon yeniden açık (vade 04.01 18:00).
 - **Takvim:** 2027 resmî tatilleri eklendi (dinî bayram tarihleri hesapla alındı, Borsa İstanbul duyurusuyla doğrulanmalı).
 - **Sınama:** 30.12, 31.12, 04.01.2027 (17:16 ve 18:16) ve 15.06.2027 anları benzetildi; kasa adımı onarılmış veride BTCIM'i 04.01 sabahına kadar açık tuttu.
+
+### 01.01.2027 Tatil takvimi doğrulaması
+
+- 2027 listesi, Borsa İstanbul'un 2027 tatil duyurusunu aktaran haberlerle karşılaştırıldı (resmî site bu ortamdan açılmıyor). Tam gün kapalı 11 gün: 01.01, 09-11.03 (Ramazan Bayramı), 23.04, 17-19.05 (Kurban Bayramı, 15-16.05 hafta sonu), 15.07, 30.08, 29.10. Motor ve sayfadaki liste bununla aynı.
+- Yarım gün 2 gün: 08.03 ve 28.10 (seans öğlen kapanır). `YARIM` eklendi: bu günlerde seçim saatleri kapanıştan sonraya düştüğü için yeni seçim yapılmaz; gün işlem günü sayılmaya devam eder.

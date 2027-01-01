@@ -512,6 +512,9 @@ def cmd_paket(a):
     yaz(a, "paketler.json", out); print(f"PAKET: {len(out)} paket, en az {min(len(p['son']) for p in out)} hisse/paket")
 
 # Resmî tatiller (tam gün kapalı). Yarım günler işlem günü sayılır.
+# 2027 listesi Borsa İstanbul'un 2027 tatil duyurusunu aktaran haberlerle karşılaştırıldı (01.01.2027): 11 tam gün, 2 yarım gün.
+# Yarım günlerde (arife) seans öğlen kapanır; seçim saatleri (14-16) kapanıştan sonraya düştüğü için o gün yeni seçim yapılmaz.
+YARIM = {"bist": {"2027-03-08", "2027-10-28"}}
 TATIL = {"bist": {"2026-01-01", "2026-03-20", "2026-04-23", "2026-05-01", "2026-05-19", "2026-05-27", "2026-05-28", "2026-05-29",
                   "2026-07-15", "2026-10-29", "2027-01-01", "2027-03-09", "2027-03-10", "2027-03-11", "2027-04-23", "2027-05-17", "2027-05-18", "2027-05-19",
                   "2027-07-15", "2027-08-30", "2027-10-29"},
@@ -726,7 +729,7 @@ def _model_secim(a, B, V, KK, MJ, K, BAN, ACIK0, SECA, tarih, ban_elenen):
         # 07.12: stop, modelin eğitildiği kuralla aynı (sabit %2,5; saatlik kapanış). Radarın hisseye özel daha dar stopu model kuralıyla uyumsuzdu.
         s["stop"] = round(s["fiyat"] * (1 - STOP_TAVAN), 4); s["stop_yuzde"] = -STOP_TAVAN; s["stop_neden"] = "model kuralı (sabit, saatlik kapanış)"; s["hedef"] = round(s["fiyat"] * 1.05, 4)
         gecen.append(s)
-    secim_saati = simdi().hour in SECA["saat"]
+    secim_saati = simdi().hour in SECA["saat"] and simdi().strftime("%Y-%m-%d") not in YARIM["bist"]
     # 21.12 piyasa süzgeci (MOTOR.md "21.12 karar denetimi"): tarama anında piyasa düşüyorsa (tüm hisselerin ortalama günlük değişimi <= ort_min ya da yükselen oranı < genislik_min)
     # o taramada seçim yapılmaz. İleri testte düşüş anlarında 1. sıranın net getirisi +%0,01 (308 an), diğer anlarda +%1,06 (544 an).
     ps = SECA.get("piyasa_suzgec") or {}; chs = [float(x["ch"]) for x in B.get("tum", []) if isinstance(x.get("ch"), (int, float))]
@@ -795,7 +798,7 @@ def cmd_adaylar(a):
             print(f"UYARI: modelin seçim listesindeki {karar_gerek} için KAP/haber kararı yok. `python3 -I radar.py haber --piyasa bist {' '.join(karar_gerek)}` çalıştır, karar.json'a ekle ve adaylar'ı tekrar çalıştır. veri.json DEĞİŞTİRİLMEDİ.")
             return
         print(f"KALİTE KAPISI (model modu): evren {len(sirali)} hisse, aday ilk {kesim} sıra → filtreyi geçen {len(gecen)} → seçilen {len(sec)} (bugün {bugun_n}/{gn}) · elenenler {ret} · evrenin en iyisi: {', '.join(f'{k} {v}' for k, v in sirali[:5])}")
-        if not secim_saati: print(f"SEÇİM SAATİ DEĞİL: yeni seçim yalnızca saat {', '.join(f'{h}:xx' for h in SECA['saat'])} taramasında yapılır (26.12 denetimi: sabah seçimleri ileri testte kazandırmıyor). Şu anki model listesi: {[s['kod'] for s in gecen]}")
+        if not secim_saati: print(("YARIM GÜN: seans öğlen kapandı, bugün yeni seçim yapılmaz. " if simdi().strftime("%Y-%m-%d") in YARIM["bist"] else "") + f"SEÇİM SAATİ DEĞİL: yeni seçim yalnızca saat {', '.join(f'{h}:xx' for h in SECA['saat'])} taramasında yapılır (26.12 denetimi: sabah seçimleri ileri testte kazandırmıyor). Şu anki model listesi: {[s['kod'] for s in gecen]}")
     else:
         # Seçim kuralı (öğrenilmiş): evren içi sıralamada ilk %kademe_yuzde içinde olan ve radar filtrelerinden (KAP, derinlik, puan) geçen hisseler; günlük sayı ve kademe model tarafından öğrenilir (egit.py)
         dg = MJ.get("dogrulama") or {}; gn = int(dg.get("gunluk_n") or 3); q = int(dg.get("kademe_yuzde") or 3)
