@@ -442,3 +442,5 @@ Kullanıcı talebi (25.12): "Sistemi baştan sona analiz et, hatalar varsa gider
 **Gerçek işlemde.** Kural, aracı kurumda "iz süren stop" emriyle uygulanabilir; sanal kasa 15 dk mumlarla aynı şeyi geriye dönük hesaplar. Sistem saatte bir çalıştığı için çıkışlar sayfaya en geç bir saat gecikmeyle düşer, fiyat ise iz seviyesidir.
 
 **Açık kalanlar.** Boştaki nakde para piyasası fonu getirisi ve günde 3 hisseye kadar alım (canlı sınamada ilk 3: işlem başına +%1,18) ayrıca ele alınacak.
+
+**Ek (02.01 13:22, kullanıcı düzeltmesi).** Günlük işlem sayısı sınırı yoktur; sınır aynı anda en fazla 5 açık pozisyondur (`PORTFOY_MAX = 5`, hisse başına 20.000 ₺). `rules.json secim.gunluk_max = 10` yalnızca emniyet sınırıdır; seçim 10:16-16:16 taramalarında, her taramada yalnız 1. sıra. Satılan hisse aynı gün yeniden seçilebilir (tek engel hissenin o an açık takipte olması).

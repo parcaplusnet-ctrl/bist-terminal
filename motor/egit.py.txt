@@ -209,7 +209,7 @@ def politika(sira, ust_sinir, anlar=(10, 12, 14, 16), suzgec=False, ad=None):
     return {"kural": ad or f"her taramada ilk {sira} sıra, günde en çok {ust_sinir}", "islem": int(len(A)), "islem_basi_net": round(float(ret[A].mean()), 2), "kazanan": round(float((ret[A] > 0).mean() * 100), 1), "hedef": round(float(y[A].mean() * 100), 1), "stop": round(float(s[A].mean() * 100), 1),
             "gunluk_toplam": round(float(g.mean()), 2), "t": tv(g[::3]), "t_islem": tv(ret[A]), "yari1": round(float(g[:len(g) // 2].mean()), 2), "yari2": round(float(g[len(g) // 2:].mean()), 2), "son60": round(float(g[-60:].mean()), 2),
             "ceyrek": [round(float(x.mean()), 2) for x in np.array_split(g, 4)]}
-dog["politika"] = [politika(1, 5, (10, 12, 14, 16), True, "CANLI KURAL (02.01): tüm gün içi anlar, düşüş anı yok, 1. sıra, günde en çok 5"),
+dog["politika"] = [politika(1, 10, (10, 12, 14, 16), True, "CANLI KURAL (02.01): tüm gün içi anlar, düşüş anı yok, her anda 1. sıra (günlük sayı sınırı yok; kasada aynı anda en çok 5 hisse)"),
                    politika(1, 2, (14, 16), True, "önceki kural (26.12-01.01): öğleden sonra anları (14:30, 16:30), düşüş anı yok, 1. sıra, günde en çok 2"),
                    politika(1, 2, (10, 12, 14, 16), True, "eski kural (25.12'ye kadar): tüm gün içi anlar, düşüş anı yok, 1. sıra, günde en çok 2"),
                    politika(1, 2, (10, 12), True, "yalnız sabah-öğlen anları (10:30, 12:30), düşüş anı yok"),
