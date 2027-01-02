@@ -1367,9 +1367,19 @@ def cmd_kasa(a):
         f = r.get("kontrol_fiyat") if r.get("kontrol_fiyat") is not None else (p_["giris"] * (1 + r["degisim"]) if r.get("degisim") is not None else p_["giris"])
         p_["fiyat"] = f; p_["deger"] = round(p_["adet"] * f, 2); p_["kar_tl"] = round(p_["deger"] * (1 - kom) - p_["maliyet"], 2); p_["kar_yuzde"] = round(p_["kar_tl"] / p_["maliyet"], 4)
         toplam_acik += p_["deger"]; ak += p_["kar_tl"]
+    # 02.01.2027 kullanıcı kararı: boştaki nakit para piyasası fonunda değerlenir (büyük banka para piyasası fonları, aylık net ~%2,5 varsayımı: kasa.nakit_getiri_aylik).
+    # Takvim günü başına bileşik işler; yalnız hissede olmayan nakde uygulanır. Geriye dönük işletilmez (kasa.fon_son tarihinden itibaren). Birikim kasa.fon_toplam.
+    fa_ = K.get("nakit_getiri_aylik")
+    if fa_:
+        bg_ = simdi().date(); fs_ = K.get("fon_son")
+        try: gn_ = (bg_ - datetime.date.fromisoformat(fs_)).days if fs_ else 0
+        except Exception: gn_ = 0
+        if gn_ > 0:
+            g_ = round(K["nakit"] * ((1 + float(fa_)) ** (gn_ / 30) - 1), 2); K["nakit"] = round(K["nakit"] + g_, 2); K["fon_toplam"] = round(K.get("fon_toplam", 0) + g_, 2)
+        if gn_ > 0 or not fs_: K["fon_son"] = bg_.isoformat()
     ger = round(sum(k["kar_tl"] for k in K["kapanan"]), 2); top = round(K["nakit"] + toplam_acik, 2)
     zm = simdi().strftime("%d.%m %H:%M")
-    K["ozet"] = {"tarih": zm, "toplam": top, "nakit": K["nakit"], "acik_deger": round(toplam_acik, 2), "acik_sayi": len(K["acik"]), "acik_kar_tl": round(ak, 2), "gerceklesen_tl": ger, "gerceklesen_yuzde": round(ger / bas, 4), "toplam_kar_tl": round(top - bas, 2), "toplam_kar_yuzde": round((top - bas) / bas, 4), "islem": len(K["kapanan"]), "kazanan": sum(1 for k in K["kapanan"] if k["kar_tl"] > 0), "kaybeden": sum(1 for k in K["kapanan"] if k["kar_tl"] <= 0)}
+    K["ozet"] = {"tarih": zm, "toplam": top, "nakit": K["nakit"], "acik_deger": round(toplam_acik, 2), "acik_sayi": len(K["acik"]), "acik_kar_tl": round(ak, 2), "gerceklesen_tl": ger, "gerceklesen_yuzde": round(ger / bas, 4), "toplam_kar_tl": round(top - bas, 2), "toplam_kar_yuzde": round((top - bas) / bas, 4), "islem": len(K["kapanan"]), "kazanan": sum(1 for k in K["kapanan"] if k["kar_tl"] > 0), "kaybeden": sum(1 for k in K["kapanan"] if k["kar_tl"] <= 0), "fon_tl": K.get("fon_toplam") if K.get("nakit_getiri_aylik") else None, "fon_aylik": K.get("nakit_getiri_aylik")}
     # gunluk seyir: her gunun son degeri (kapanis) tutulur; gunluk degisim = simdiki toplam - onceki gunun kapanisi
     g_ = K.setdefault("gunluk", []); gun_ = zm.split()[0]
     if g_ and g_[-1]["gun"] == gun_: g_[-1]["kapanis"] = top

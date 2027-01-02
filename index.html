@@ -385,7 +385,7 @@ tr.grp td{background:rgba(226,208,170,.05);color:var(--acc);font:600 12px var(--
    <div class="k"><small>Toplam kâr / zarar</small><b id="ksKar">—</b><em id="ksKarL">—</em></div>
    <div class="k"><small>Gerçekleşen</small><b id="ksGer">—</b><em>kapanan işlemlerden</em></div>
    <div class="k"><small>Açık pozisyon</small><b id="ksAcik">—</b><em id="ksAcikL">—</em></div>
-   <div class="k"><small>Nakit</small><b id="ksNak">—</b><em>yatırılmamış</em></div>
+   <div class="k"><small>Nakit</small><b id="ksNak">—</b><em id="ksNakE">yatırılmamış</em></div>
    <div class="k"><small>Kapanan işlem</small><b id="ksIs">—</b><em id="ksIsL">—</em></div>
    <div class="k kbist"><button type="button" id="vxC" class="vxc" title="VIX durumunu görsel olarak kopyala" aria-label="Görseli kopyala"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><small>BIST 100</small><b id="kMkt">—</b><em id="kMktL">—</em><em id="kVix" class="kvx">—</em></div>
   </div>
@@ -397,7 +397,7 @@ tr.grp td{background:rgba(226,208,170,.05);color:var(--acc);font:600 12px var(--
   </div>
   <div class="sh" style="border-top:1px solid var(--line)"><h2 style="font-size:14px">Kapanan işlemler</h2><p id="ksHT">—</p></div>
   <div class="tw kay ksKW" tabindex="0" aria-label="Kapanan işlemler, kaydırılabilir"><table id="ksH"></table></div>
-  <div class="note">Kasa gerçek para değildir: 100.000 ₺ ile başlayan sanal bir portföy, sistemin seçimlerini kendi kurallarıyla sınar. Her yeni seçime 20.000 ₺ yatırılır, aynı anda en fazla 5 pozisyon açılır; böylece paranın tamamı çalışabilir. Alım yalnızca seans saatlerinde yapılır. Stopta (saatlik kapanış -%2) ya da iz süren stopla (kâr +%2,5'u geçtikten sonra zirvenin %1-2 altı) satılır, komisyon dahildir.</div>
+  <div class="note">Kasa gerçek para değildir: 100.000 ₺ ile başlayan sanal bir portföy, sistemin seçimlerini kendi kurallarıyla sınar. Her yeni seçime 20.000 ₺ yatırılır, aynı anda en fazla 5 pozisyon açılır; böylece paranın tamamı çalışabilir. Boşta kalan nakit para piyasası fonunda değerlenir (aylık net %2,5 varsayımıyla). Alım yalnızca seans saatlerinde yapılır. Stopta (saatlik kapanış -%2) ya da iz süren stopla (kâr +%2,5'u geçtikten sonra zirvenin %1-2 altı) satılır, komisyon dahildir.</div>
  </section>
  </div>
 
@@ -705,7 +705,7 @@ function kasa(){const K=D.kasa;if(!K||!K.ozet){txt($("ksT"),"ilk tarama bekleniy
  txt($("ksTop2L"),`anlık kazanç ${pct(o.toplam_kar_yuzde)}`);$("ksTop2L").className=cls(o.toplam_kar_tl);
  {const gv=o.gun_kar_tl!=null;txt($("ksGun1"),gv?sTL(o.gun_kar_tl):"—");$("ksGun1").className=gv?cls(o.gun_kar_tl):"";txt($("ksGun1L"),gv?`${pct(o.gun_yuzde)} · dün ${TL(o.gun_oncesi)}`:"ilk kapanış kaydı bekleniyor");}
  txt($("ksKar"),sTL(o.toplam_kar_tl));$("ksKar").className=cls(o.toplam_kar_tl);txt($("ksKarL"),pct(o.toplam_kar_yuzde));
- txt($("ksGer"),sTL(o.gerceklesen_tl));$("ksGer").className=cls(o.gerceklesen_tl);txt($("ksAcik"),o.acik_sayi);txt($("ksAcikL"),`açık kâr ${sTL(o.acik_kar_tl)}`);txt($("ksNak"),TL(o.nakit));txt($("ksIs"),o.islem);txt($("ksIsL"),`${o.kazanan} kâr · ${o.kaybeden} zarar`);
+ txt($("ksGer"),sTL(o.gerceklesen_tl));$("ksGer").className=cls(o.gerceklesen_tl);txt($("ksAcik"),o.acik_sayi);txt($("ksAcikL"),`açık kâr ${sTL(o.acik_kar_tl)}`);txt($("ksNak"),TL(o.nakit));{const oz_=(D.kasa||{}).ozet||{};if($("ksNakE"))txt($("ksNakE"),oz_.fon_aylik?`para piyasası fonunda · getiri +${Math.round(oz_.fon_tl||0).toLocaleString("tr-TR")} ₺`:"yatırılmamış")}txt($("ksIs"),o.islem);txt($("ksIsL"),`${o.kazanan} kâr · ${o.kaybeden} zarar`);
  const HR=[];[...(K.acik||[]),...(K.kapanan||[])].forEach(p=>{HR.push({islem:"al",kod:p.kod,tarama:p.tarama,giris:p.giris,adet:p.adet,maliyet:p.maliyet,hedef:p.hedef,stop:p.stop,t:tsDM(p.alindi||p.tarama)*10,alindi:p.alindi});if(p.cikis!=null)HR.push(Object.assign({},p,{islem:"sat",t:tsDM(p.kapanis)*10+1}))});HR.sort((x,y)=>y.t-x.t);
  const BG=String(o.tarih||"").split(" ")[0];const ALIM=new Set(HR.filter(h=>h.islem==="al"&&String(h.alindi||h.tarama).split(" ")[0]===BG).map(h=>h.kod+"|"+h.tarama));
  const HC=h=>h.islem==="al"?["ALIM","new"]:h.tur==="stop"?["STOP","bad"]:h.tur==="hedef"?["HEDEF","ok"]:h.tur==="kâr korundu"?["KÂR KORUNDU","ok"]:h.tur==="süre doldu"?["SÜRE DOLDU","warn"]:h.tur==="değiştirildi"?["DEĞİŞTİRİLDİ","warn"]:["KAPATILDI · "+String(h.tur||"").toLocaleUpperCase("tr-TR"),"warn"];
