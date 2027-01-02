@@ -1,0 +1,25 @@
+from dene import *
+import pickle
+t0=time.time(); pb=kos(X0); B=olc(pb); yaz("TABAN 14:00",B)
+T=pickle.load(open("taban.pkl","rb")); ix={(s[1],s[2]):k for k,s in enumerate(T["sat"])}; j=np.array([ix.get((s[1],s[2]-1),-1) for s in sat])
+al=lambda a: np.where((j>=0)[:,None],a[np.maximum(j,0)],np.nan).astype(np.float32)
+for g,(nm,a) in N.items(): yaz("+ "+g,olc(kos(np.hstack([X0,al(a)]))),B)
+S=pickle.load(open("saat.pkl","rb"))["saatlik_yapi"][1]; yaz("+ saatlik_yapi (dün)",olc(kos(np.hstack([X0,al(S)]))),B)
+# listede kalıcılık: dünkü kapanış taramasında da üst sıradaydıysa bugün 14:00 seçimi daha mı iyi?
+P18=pickle.load(open("tahmin.pkl","rb"))["taban"]; gun18=np.array([s[0] for s in T["sat"]]); lt18=T["X"][:,T["names"].index("lt")]
+sira18=np.full(len(P18),np.nan)
+for d in np.unique(gun18):
+    m=np.where((gun18==d)&~np.isnan(P18))[0]
+    if len(m): sira18[m]=np.argsort(np.argsort(-P18[m]))/len(m)
+dun=np.where(j>=0,sira18[np.maximum(j,0)],np.nan)
+A=[];Bn=[]
+for k in range(BAS,len(gl)):
+    m=np.where((gk==k)&lik)[0]
+    if len(m)<30: continue
+    o=m[np.argsort(-pb[m])[:5]]
+    for q in o:
+        if np.isnan(dun[q]): continue
+        (A if dun[q]<=.10 else Bn).append(y[q])
+A=np.array(A);Bn=np.array(Bn); print(f"14:00 ilk 5 içinde · dün kapanışta da evrenin ilk %10'undaydı: n {len(A)} ort {A.mean():+.2f} · değildi: n {len(Bn)} ort {Bn.mean():+.2f}")
+from scipy import stats; print("fark t",stats.ttest_ind(A,Bn,equal_var=False))
+print("bitti",int(time.time()-t0))

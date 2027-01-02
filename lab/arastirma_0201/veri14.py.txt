@@ -1,0 +1,65 @@
+import sys, json, time, math, pickle, glob, importlib.util, numpy as np
+from concurrent.futures import ThreadPoolExecutor
+from multiprocessing import Pool
+spec=importlib.util.spec_from_file_location("radar","radar.py"); R=importlib.util.module_from_spec(spec); spec.loader.exec_module(R)
+IZ=R.IZ; ST=R.STOP_TAVAN; KOM=.002
+D=pickle.load(open("taban.pkl","rb")); ham=D["ham"]; t0=time.time()
+def saatlik(kod):
+    for host in ("query1","query2"):
+        try:
+            j=R.http(f"https://{host}.finance.yahoo.com/v8/finance/chart/{kod}.IS?range=730d&interval=60m",deneme=3,bekle=2.0); r=j["chart"]["result"][0]; q=r["indicators"]["quote"][0]; S={}
+            for t,o,h,l,c in zip(r["timestamp"],q["open"],q["high"],q["low"],q["close"]):
+                if None in (o,h,l,c): continue
+                S.setdefault(time.strftime("%Y-%m-%d",time.gmtime(t)),[]).append((int(time.strftime("%H",time.gmtime(t+10800))),o,h,l,c))
+            if len(S)>30: return S
+        except Exception: continue
+    return None
+with ThreadPoolExecutor(12) as ex: SA=dict(zip(ham,ex.map(saatlik,list(ham))))
+SA={k:v for k,v in SA.items() if v}; print(len(SA),"saatlik",int(time.time()-t0),flush=True)
+def oyna_iz(gc,bars,uz):
+    mx=gc; lvl=None; son=None
+    for asama,B in ((0,bars),(1,uz)):
+        if asama and lvl is None: break
+        for h,l,c in B:
+            son=c
+            if lvl is not None and l<=lvl: return min(lvl,h)*(1-IZ["kayma"])/gc-1-KOM
+            if lvl is None and c<gc*(1-ST): return c/gc-1-KOM
+            mx=max(mx,h)
+            if mx>=gc*(1+IZ["tetik"]):
+                lvl=max(lvl or 0,mx*(1-(IZ["mesafe2"] if mx>=gc*(1+IZ["tetik2"]) else IZ["mesafe"])))
+                if c<lvl: return c/gc-1-KOM
+    return None if son is None else son/gc-1-KOM
+AN=int(sys.argv[1]) if len(sys.argv)>1 else 13
+def kod_satir(kod):
+    M=ham[kod]; S=SA.get(kod); out=[]; XS=[]
+    if not S: return out,XS
+    tar=[time.strftime("%Y-%m-%d",time.gmtime(m[0])) for m in M]; n=len(M)
+    for i in range(141,n-2):
+        b0=S.get(tar[i]); b1=S.get(tar[i+1]); b2=S.get(tar[i+2])
+        if not b0 or not b1 or not b2: continue
+        gun=lambda b,k: [(x[2],x[3],x[4]) for x in b]+[(M[i+k][2],M[i+k][4],M[i+k][4])]
+        uz=[]
+        for k in range(3,3+IZ["ek_gun"]):
+            bk=S.get(tar[i+k]) if i+k<n else None
+            if not bk: break
+            uz+=gun(bk,k)
+        hi=-1e18; lo=1e18; bar=None
+        for k,b in enumerate(b0):
+            hi=max(hi,b[2]); lo=min(lo,b[3])
+            if b[0]==AN: bar=(M[i][1],max(hi,M[i][1]),min(lo,M[i][1]),b[4]); kalan=[(x[2],x[3],x[4]) for x in b0[k+1:]]+[(M[i][4],M[i][4],M[i][4])]; break
+        if not bar: continue
+        r=oyna_iz(bar[3],kalan+gun(b1,1)+gun(b2,2),uz)
+        if r is None or abs(r)>.6: continue
+        try: rec=R._oz_notr(M,i,bar)
+        except Exception: rec=None
+        if not rec: continue
+        out.append((tar[i],kod,i,r*100)); XS.append(rec)
+    return out,XS
+if __name__=="__main__":
+    with Pool(2) as hv: P=hv.map(kod_satir,list(SA),chunksize=4)
+    sat=[r for x,_ in P for r in x]; recs=[r for _,x in P for r in x]; names=sorted(recs[0].keys())
+    X=np.array([[r.get(a,float("nan")) for a in names] for r in recs],np.float32)
+    ci=names.index("chg"); gi=names.index("genislik"); g=np.array([s[0] for s in sat])
+    for d in np.unique(g):
+        m=g==d; X[m,gi]=(X[m,ci]>0).mean()
+    pickle.dump(dict(sat=sat,X=X,names=names),open("taban14.pkl","wb")); print(X.shape,len(set(s[0] for s in sat)),"gün",int(time.time()-t0),"sn")

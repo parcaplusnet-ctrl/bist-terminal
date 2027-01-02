@@ -1,0 +1,41 @@
+import pickle, sys, time, numpy as np, warnings
+from sklearn.ensemble import HistGradientBoostingRegressor as G
+from scipy.stats import rankdata
+warnings.filterwarnings("ignore")
+import os; D=pickle.load(open(os.environ.get("TABAN","taban.pkl"),"rb")); N=pickle.load(open("yeni.pkl","rb")); sat=D["sat"]; X0=D["X"]; names=D["names"]
+gun=np.array([s[0] for s in sat]); y=np.array([s[3] for s in sat],np.float32); gl=sorted(set(gun)); gi={g:k for k,g in enumerate(gl)}; gk=np.array([gi[g] for g in gun])
+lt=X0[:,names.index("lt")]
+# likit evren: günün ciroya göre ilk 120 hissesi
+import math
+chg=X0[:,names.index("chg")]; atrp=X0[:,names.index("atrp")]; tr_ok=chg<.09
+lik=tr_ok&(lt>=math.log(1e8))&~(atrp>.10)     # egit.py ile aynı alınabilir evren: tavana yakın, sığ ve aşırı oynak tahtalar hariç
+gm=np.bincount(gk,weights=y)/np.bincount(gk); yd=(y-gm[gk]).astype(np.float32)   # gün ortalamasından arındırılmış etiket (egit.py ile aynı)
+BAS=150; BLOK=30; PURGE=11
+bloklar=[(b,min(b+BLOK,len(gl))) for b in range(BAS,len(gl),BLOK)]
+mk=lambda s=7: G(max_iter=250,learning_rate=.04,max_depth=4,min_samples_leaf=300,l2_regularization=10,random_state=s)
+def kos(X,yy=None,ag=None):
+    yy=yd if yy is None else yy; p=np.full(len(y),np.nan)
+    for b,e in bloklar:
+        tr=(gk<b-PURGE)&tr_ok; te=(gk>=b)&(gk<e); m=mk(); m.fit(X[tr],yy[tr],sample_weight=None if ag is None else ag[tr]); p[te]=m.predict(X[te])
+    return p
+def olc(p):
+    R=[]
+    for k in range(BAS,len(gl)):
+        m=np.where((gk==k)&lik)[0]
+        if len(m)<30: continue
+        o=m[np.argsort(-p[m])]; yy=y[m]; ic=np.corrcoef(rankdata(p[m]),rankdata(yy))[0,1]
+        R.append((y[o[0]],y[o[:3]].mean(),y[o[:5]].mean(),y[o[:10]].mean(),ic,yy.mean()))
+    return np.array(R)
+def yaz(ad,R,B=None):
+    s=f"{ad:28s} ilk1 {R[:,0].mean():+.2f} ilk3 {R[:,1].mean():+.2f} ilk5 {R[:,2].mean():+.2f} ilk10 {R[:,3].mean():+.2f} IC {R[:,4].mean():+.4f} taban {R[:,5].mean():+.2f}"
+    if B is not None:
+        for j,a in ((2,"ilk5"),(3,"ilk10"),(4,"IC")):
+            d=R[:,j]-B[:,j]; s+=f" | {a} fark {d.mean():+.3f} t {d.mean()/(d.std(ddof=1)/np.sqrt(len(d))):+.1f}"
+    print(s,flush=True)
+if __name__=="__main__":
+    t0=time.time(); print(len(gl),"gün",bloklar,"likit satır",lik.sum(),flush=True)
+    pb=kos(X0); B=olc(pb); yaz("TABAN (82 ölçüm)",B); P={"taban":pb}
+    for g,(nm,a) in N.items():
+        p=kos(np.hstack([X0,a])); P[g]=p; yaz("+ "+g+f" ({len(nm)})",olc(p),B); print("   süre",int(time.time()-t0),flush=True)
+    A=np.hstack([X0]+[a for _,a in N.values()]); p=kos(A); P["hepsi"]=p; yaz("+ HEPSİ",olc(p),B)
+    pickle.dump(P,open("tahmin.pkl","wb")); print("bitti",int(time.time()-t0))

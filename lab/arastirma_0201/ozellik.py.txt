@@ -1,0 +1,149 @@
+import pickle, json, time, math, numpy as np, pandas as pd, warnings
+warnings.filterwarnings("ignore")
+D=pickle.load(open("taban.pkl","rb")); sat=D["sat"]; ham=D["ham"]; t0=time.time()
+SA=None
+sek={}
+try:
+    B=json.load(open("/tmp/w3/cikti/bist.json")); rows=B.get("hisseler") or B.get("rows") or B.get("tum") or []
+    if not rows:
+        for k,v in B.items():
+            if isinstance(v,list) and v and isinstance(v[0],dict) and "sektor" in v[0]: rows=v; break
+    sek={r["kod"]:r.get("sektor") or "?" for r in rows}
+except Exception as e: print("sektor yok",e)
+print("sektör haritası",len(sek),len(set(sek.values())))
+F={}   # kod -> DataFrame (index = gün sırası i)
+def roll_slope(s,n):
+    x=np.arange(n); xm=x.mean(); sxx=((x-xm)**2).sum()
+    def f(a):
+        ym=a.mean(); b=((x-xm)*(a-ym)).sum()/sxx; res=a-(ym+b*(x-xm)); ss=((a-ym)**2).sum()
+        return b
+    return s.rolling(n).apply(f,raw=True)
+def roll_r2(s,n):
+    x=np.arange(n); xm=x.mean(); sxx=((x-xm)**2).sum()
+    def f(a):
+        ym=a.mean(); b=((x-xm)*(a-ym)).sum()/sxx; ss=((a-ym)**2).sum()
+        return 0 if ss<=0 else (b*b*sxx)/ss
+    return s.rolling(n).apply(f,raw=True)
+def roll_z(s,n):
+    x=np.arange(n); xm=x.mean(); sxx=((x-xm)**2).sum()
+    def f(a):
+        ym=a.mean(); b=((x-xm)*(a-ym)).sum()/sxx; res=a-(ym+b*(x-xm)); sd=res.std()
+        return 0 if sd<=0 else res[-1]/sd
+    return s.rolling(n).apply(f,raw=True)
+gunler={}
+for kod,M in ham.items():
+    a=np.array(M,float); 
+    if len(a)<150: continue
+    df=pd.DataFrame(a,columns=["t","o","h","l","c","v"]); df["d"]=[time.strftime("%Y-%m-%d",time.gmtime(x)) for x in df.t]
+    o,h,l,c,v=df.o,df.h,df.l,df.c,df.v; pc=c.shift(1); ret=c/pc-1
+    tr=pd.concat([h-l,(h-pc).abs(),(l-pc).abs()],axis=1).max(axis=1); atr=tr.rolling(20).mean()
+    X=pd.DataFrame(index=df.index)
+    n=len(df); H=h.values; L=l.values; C=c.values; A=atr.values
+    # ---- pivotlar (5 sol 5 sağ; j+5 gününde bilinir)
+    ph=[j for j in range(5,n-5) if H[j]==H[j-5:j+6].max()]; pl=[j for j in range(5,n-5) if L[j]==L[j-5:j+6].min()]
+    dd=np.full((n,7),np.nan); fo=np.full((n,4),np.nan)
+    ip=0
+    for i in range(130,n):
+        at=A[i] if A[i]>0 else np.nan; ci=C[i]
+        hs=[H[j] for j in ph if i-120<=j<=i-5]; ls=[L[j] for j in pl if i-120<=j<=i-5]
+        ust=[x for x in hs if x>ci]; alt=[x for x in ls if x<ci]
+        du=(min(ust)-ci)/at if ust else 12.0; da=(ci-max(alt))/at if alt else 12.0
+        dd[i,0]=min(du,12); dd[i,1]=min(da,12); dd[i,2]=du/(du+da+1e-9)
+        if ust: r=min(ust); dd[i,3]=sum(1 for x in hs if abs(x/r-1)<.015)
+        else: dd[i,3]=0
+        if alt: r=max(alt); dd[i,4]=sum(1 for x in ls if abs(x/r-1)<.015)
+        else: dd[i,4]=0
+        son=[j for j in ph if i-60<=j<=i-5]
+        if son:
+            lv=H[son[-1]]; dd[i,5]=(ci-lv)/at; mx=max(H[j] for j in son); dd[i,6]=1.0 if (ci>mx and C[i-1]<=mx) else 0.0
+        # formasyon: yükselen tepe-dip, çift dip
+        sh=[j for j in ph if i-90<=j<=i-5][-2:]; sl=[j for j in pl if i-90<=j<=i-5][-2:]
+        s=0
+        if len(sh)==2: s+=1 if H[sh[1]]>H[sh[0]] else -1
+        if len(sl)==2: s+=1 if L[sl[1]]>L[sl[0]] else -1
+        fo[i,0]=s
+        cd=0; co=0
+        if len(sl)==2 and abs(L[sl[1]]/L[sl[0]]-1)<.03 and sl[1]-sl[0]>=8:
+            ara=H[sl[0]:sl[1]+1].max(); cd=1 if ci>ara*.98 else .5
+        if len(sh)==2 and abs(H[sh[1]]/H[sh[0]]-1)<.03 and sh[1]-sh[0]>=8: co=1
+        fo[i,1]=cd; fo[i,2]=co
+        fo[i,3]=(i-sl[-1]) if sl else 90
+    for k,a_ in enumerate(("dd_ust_atr","dd_alt_atr","dd_konum","dd_ust_dokunus","dd_alt_dokunus","dd_son_tepe_fark","dd_taze_kirilim")): X[a_]=dd[:,k]
+    # ---- fibonacci
+    for w in (60,120):
+        hh=h.rolling(w).max(); ll=l.rolling(w).min(); ih=h.rolling(w).apply(np.argmax,raw=True); il=l.rolling(w).apply(np.argmin,raw=True)
+        ger=(hh-c)/(hh-ll).replace(0,np.nan); X[f"fib_geri{w}"]=ger; X[f"fib_yon{w}"]=(il<ih).astype(float)
+        X[f"fib_yakin{w}"]=pd.concat([(ger-f).abs() for f in (.236,.382,.5,.618,.786)],axis=1).min(axis=1)
+        X[f"fib_boy{w}"]=(hh-ll)/ll
+        X[f"fib_618ust{w}"]=((ger<.618)&(il<ih)).astype(float)
+    # ---- formasyon (sürekli)
+    X["fo_tepe_dip"]=fo[:,0]; X["fo_cift_dip"]=fo[:,1]; X["fo_cift_tepe"]=fo[:,2]; X["fo_son_dip_gun"]=fo[:,3]
+    r5=(h.rolling(5).max()-l.rolling(5).min()); r20=(h.rolling(20).max()-l.rolling(20).min()); r60=(h.rolling(60).max()-l.rolling(60).min())
+    X["fo_sik5_20"]=r5/r20; X["fo_sik20_60"]=r20/r60; X["fo_sik10_atr"]=(h.rolling(10).max()-l.rolling(10).min())/atr
+    bw=(c.rolling(20).std()*4)/c.rolling(20).mean(); X["fo_bb_yuzdelik"]=bw.rolling(120).rank(pct=True)
+    X["fo_on_kosu"]=c.shift(5)/c.shift(25)-1; X["fo_bayrak"]=X["fo_on_kosu"]/(r5/c).replace(0,np.nan)
+    lc=np.log(c)
+    X["fo_egim20"]=roll_slope(lc,20); X["fo_r2_20"]=roll_r2(lc,20); X["fo_egim60"]=roll_slope(lc,60); X["fo_r2_60"]=roll_r2(lc,60); X["fo_kanal_z60"]=roll_z(lc,60)
+    X["fo_ucgen"]=roll_slope(np.log(l),20)-roll_slope(np.log(h),20)
+    X["fo_kapanis_konum5"]=((c-l)/(h-l).replace(0,np.nan)).rolling(5).mean()
+    # ---- hacim yapısı (bugünün hacmi kullanılmaz: gün içinde yarımdır)
+    v1=v.shift(1); r1=ret.shift(1); c1=c.shift(1); h1=h.shift(1); l1=l.shift(1)
+    X["hc_kuruma"]=v1.rolling(5).mean()/v1.rolling(50).mean()
+    up=(v1*(r1>0)).rolling(20).sum(); dn=(v1*(r1<0)).rolling(20).sum(); X["hc_yukari_oran"]=up/(up+dn)
+    obv=(np.sign(r1).fillna(0)*v1).cumsum(); X["hc_obv_egim"]=(obv-obv.shift(20))/v1.rolling(20).sum()
+    mfm=((c1-l1)-(h1-c1))/(h1-l1).replace(0,np.nan); X["hc_cmf20"]=(mfm*v1).rolling(20).sum()/v1.rolling(20).sum()
+    X["hc_birikim_gun"]=((r1>0)&(v1>v1.shift(1))).rolling(20).sum()-((r1<0)&(v1>v1.shift(1))).rolling(20).sum()
+    X["hc_amihud"]=np.log1p((r1.abs()/(v1*c1).replace(0,np.nan)).rolling(20).mean()*1e9)
+    X["hc_egim"]=roll_slope(np.log(v1.replace(0,np.nan)).ffill(),20)
+    tp=(h1+l1+c1)/3; X["hc_vwap20"]=c/((tp*v1).rolling(20).sum()/v1.rolling(20).sum())-1
+    X["hc_zirve_hacim_gun"]=v1.rolling(20).apply(lambda a:len(a)-1-np.argmax(a),raw=True)
+    X["hc_ciro_degisim"]=np.log((v1*c1).rolling(5).mean()/(v1*c1).rolling(60).mean())
+    # ---- oynaklık ve getiri yapısı
+    gece=(o/pc-1); gun=(c/o-1)
+    X["oy_gece20"]=gece.rolling(20).sum(); X["oy_gunici20"]=gun.rolling(20).sum()
+    X["oy_asagi_pay"]=(ret.clip(upper=0)**2).rolling(20).sum()/(ret**2).rolling(20).sum()
+    X["oy_carpiklik60"]=ret.rolling(60).skew(); X["oy_max20"]=ret.rolling(20).max(); X["oy_min20"]=ret.rolling(20).min()
+    X["oy_atr_yuzdelik"]=(atr/c).rolling(120).rank(pct=True); X["oy_rv5_20"]=ret.rolling(5).std()/ret.rolling(20).std()
+    tv=(ret>.094).astype(float); tb=(ret<-.094).astype(float)
+    X["oy_tavan20"]=tv.rolling(20).sum(); X["oy_taban20"]=tb.rolling(20).sum(); X["oy_tavan60"]=tv.rolling(60).sum()
+    X["oy_fitil20"]=((h-np.maximum(o,c))/atr).rolling(20).mean()-((np.minimum(o,c)-l)/atr).rolling(20).mean()
+    X["oy_r120"]=c/c.shift(120)-1; X["oy_r12_1"]=c.shift(20)/c.shift(140)-1
+    X["oy_zirve_gun"]=h.rolling(120).apply(lambda a:len(a)-1-np.argmax(a),raw=True)
+    # ham getiriler (kesit sıralaması için)
+    for w in (1,5,20,60): X[f"_r{w}"]=c/c.shift(w)-1
+    X["_ma20"]=(c>c.rolling(20).mean()).astype(float); X["_ma50"]=(c>c.rolling(50).mean()).astype(float); X["_ciro"]=(v1*c1).rolling(20).mean()
+    X["_atrp"]=atr/c; X["_rv"]=ret.rolling(20).std(); X["_ret"]=ret
+    X["d"]=df.d; X["kod"]=kod; X["i"]=df.index
+    F[kod]=X
+print("hisse bazlı",len(F),int(time.time()-t0))
+T=pd.concat(F.values(),ignore_index=True); T["sek"]=T.kod.map(sek).fillna("?")
+g=T.groupby("d")
+# ---- göreli güç (kesit)
+for w in (1,5,20,60): T[f"gg_sira_r{w}"]=g[f"_r{w}"].rank(pct=True)
+T["gg_sira_atr"]=g["_atrp"].rank(pct=True); T["gg_sira_ciro"]=g["_ciro"].rank(pct=True); T["gg_sira_r120"]=g["oy_r120"].rank(pct=True)
+lik=T[T.groupby("d")["_ciro"].rank(ascending=False)<=100]; piy=lik.groupby("d").agg(p1=("_r1","median"),p5=("_r5","median"),p20=("_r20","median"),p60=("_r60","median"))
+T=T.join(piy,on="d")
+for w in (5,20,60): T[f"gg_endeks_r{w}"]=T[f"_r{w}"]-T[f"p{w}"]
+sg=T.groupby(["d","sek"])
+for w in (5,20): T[f"gg_sek_r{w}"]=sg[f"_r{w}"].transform("median"); T[f"gg_sekfark_r{w}"]=T[f"_r{w}"]-T[f"gg_sek_r{w}"]; T[f"gg_sek_r{w}"]=T[f"gg_sek_r{w}"]-T[f"p{w}"]
+T["gg_sek_sira"]=sg["_r20"].rank(pct=True); T["gg_sek_genislik"]=sg["_ma20"].transform("mean")
+# beta ve artık getiri
+T=T.sort_values(["kod","i"]); T["_p1"]=T["p1"]
+def beta(x):
+    cv=x["_ret"].rolling(60).cov(x["_p1"]); vr=x["_p1"].rolling(60).var(); return cv/vr
+T["gg_beta60"]=T.groupby("kod",group_keys=False).apply(beta)
+T["gg_artik5"]=T["_r5"]-T["gg_beta60"]*T["p5"]
+# ---- piyasa / genişlik
+gn=T.groupby("d").agg(py_yukselen=("_ret",lambda s:(s>0).mean()),py_ma20=("_ma20","mean"),py_ma50=("_ma50","mean"),py_tavan=("_ret",lambda s:(s>.094).mean()),py_taban=("_ret",lambda s:(s<-.094).mean()),py_sacilim=("_ret","std")).sort_index()
+gn["py_r1"]=piy.p1; gn["py_r5"]=piy.p5; gn["py_r20"]=piy.p20; gn["py_oyn20"]=piy.p1.rolling(20).std(); gn["py_ma20_degisim"]=gn.py_ma20-gn.py_ma20.shift(5); gn["py_yukselen5"]=gn.py_yukselen.rolling(5).mean()
+gn["py_cekilme"]=(1+piy.p1).cumprod()/ (1+piy.p1).cumprod().rolling(60,min_periods=10).max()-1
+T=T.join(gn,on="d")
+# ---- takvim
+dt=pd.to_datetime(T.d); T["tk_hafta_gunu"]=dt.dt.dayofweek; T["tk_ay_gunu"]=dt.dt.day; T["tk_ay"]=dt.dt.month; T["tk_ay_sonu"]=(dt.dt.days_in_month-dt.dt.day)
+T=T.set_index(["kod","i"])
+idx=pd.MultiIndex.from_tuples([(s[1],s[2]) for s in sat]); Y=T.reindex(idx)
+assert (Y.d.values==np.array([s[0] for s in sat])).all()
+G={"destek_direnc":"dd_","fibonacci":"fib_","formasyon":"fo_","hacim_yapisi":"hc_","oynaklik_getiri":"oy_","goreli_guc":"gg_","piyasa_genislik":"py_","takvim":"tk_"}
+out={g:([c for c in Y.columns if c.startswith(p)],Y[[c for c in Y.columns if c.startswith(p)]].values.astype(np.float32)) for g,p in G.items()}
+for g,(nm,a) in out.items(): print(g,len(nm),"nan %.3f"%np.isnan(a).mean())
+pickle.dump(out,open("yeni.pkl","wb")); print("bitti",int(time.time()-t0))

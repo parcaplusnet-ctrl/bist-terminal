@@ -1,0 +1,19 @@
+TABAN                        ilk1 +0.94 ilk3 +0.48 ilk5 +0.31 ilk10 +0.06 IC +0.0621 taban -0.39
+kırpma -6..8                 ilk1 +1.14 ilk3 +0.30 ilk5 +0.07 ilk10 -0.06 IC +0.0680 taban -0.39 | ilk5 fark -0.236 t -2.3 | ilk10 fark -0.120 t -2.0 | IC fark +0.006 t +1.7
+kırpma -4..5                 ilk1 +0.91 ilk3 +0.26 ilk5 +0.03 ilk10 -0.13 IC +0.0671 taban -0.39 | ilk5 fark -0.281 t -2.5 | ilk10 fark -0.190 t -2.7 | IC fark +0.005 t +1.2
+kırpma -3..4                 ilk1 +1.09 ilk3 +0.26 ilk5 +0.05 ilk10 -0.11 IC +0.0667 taban -0.39 | ilk5 fark -0.257 t -2.2 | ilk10 fark -0.163 t -2.3 | IC fark +0.005 t +1.1
+kırpma -8..12                ilk1 +0.64 ilk3 +0.21 ilk5 +0.05 ilk10 -0.03 IC +0.0698 taban -0.39 | ilk5 fark -0.263 t -2.7 | ilk10 fark -0.084 t -1.5 | IC fark +0.008 t +2.5
+derin                        ilk1 +0.64 ilk3 +0.34 ilk5 +0.32 ilk10 +0.01 IC +0.0631 taban -0.39 | ilk5 fark +0.015 t +0.2 | ilk10 fark -0.043 t -0.8 | IC fark +0.001 t +0.3
+kırpma -4..5 + derin         ilk1 +0.78 ilk3 +0.15 ilk5 -0.02 ilk10 -0.12 IC +0.0667 taban -0.39 | ilk5 fark -0.325 t -2.8 | ilk10 fark -0.180 t -2.6 | IC fark +0.005 t +1.1
+kırpma -4..5 + torba 5       ilk1 +1.17 ilk3 +0.31 ilk5 +0.08 ilk10 -0.19 IC +0.0662 taban -0.39 | ilk5 fark -0.229 t -2.0 | ilk10 fark -0.243 t -3.5 | IC fark +0.004 t +0.9
+kırpma + derin + torba 5     ilk1 +1.02 ilk3 +0.26 ilk5 +0.12 ilk10 -0.07 IC +0.0671 taban -0.39 | ilk5 fark -0.189 t -1.6 | ilk10 fark -0.124 t -1.8 | IC fark +0.005 t +1.2
+--- yeni ölçümler, kırpma + derin üzerinde (kıyas: kırpma + derin)
++ destek_direnc              ilk1 +1.06 ilk3 +0.44 ilk5 +0.11 ilk10 -0.07 IC +0.0657 taban -0.39 | ilk5 fark +0.128 t +1.5 | ilk10 fark +0.057 t +1.2 | IC fark -0.001 t -0.3
++ fibonacci                  ilk1 +0.73 ilk3 +0.34 ilk5 +0.12 ilk10 -0.07 IC +0.0727 taban -0.39 | ilk5 fark +0.134 t +1.4 | ilk10 fark +0.053 t +0.9 | IC fark +0.006 t +1.7
++ formasyon                  ilk1 +1.09 ilk3 +0.44 ilk5 +0.13 ilk10 -0.02 IC +0.0676 taban -0.39 | ilk5 fark +0.146 t +1.5 | ilk10 fark +0.102 t +1.8 | IC fark +0.001 t +0.2
++ hacim_yapisi               ilk1 +0.49 ilk3 +0.22 ilk5 +0.21 ilk10 -0.05 IC +0.0653 taban -0.39 | ilk5 fark +0.228 t +2.3 | ilk10 fark +0.076 t +1.2 | IC fark -0.001 t -0.5
++ oynaklik_getiri            ilk1 +0.73 ilk3 +0.33 ilk5 +0.11 ilk10 -0.04 IC +0.0743 taban -0.39 | ilk5 fark +0.130 t +1.3 | ilk10 fark +0.078 t +1.3 | IC fark +0.008 t +1.6
++ goreli_guc                 ilk1 +0.94 ilk3 +0.37 ilk5 +0.16 ilk10 -0.10 IC +0.0678 taban -0.39 | ilk5 fark +0.178 t +1.7 | ilk10 fark +0.021 t +0.3 | IC fark +0.001 t +0.2
++ piyasa_genislik            ilk1 +0.61 ilk3 +0.27 ilk5 +0.11 ilk10 -0.06 IC +0.0582 taban -0.39 | ilk5 fark +0.126 t +1.1 | ilk10 fark +0.063 t +0.9 | IC fark -0.009 t -1.6
++ takvim                     ilk1 +0.70 ilk3 +0.33 ilk5 +0.11 ilk10 -0.11 IC +0.0639 taban -0.39 | ilk5 fark +0.132 t +1.5 | ilk10 fark +0.010 t +0.2 | IC fark -0.003 t -0.7
+bitti 1223

@@ -1,0 +1,13 @@
+TABAN 14:00                  ilk1 +0.94 ilk3 +0.48 ilk5 +0.31 ilk10 +0.06 IC +0.0621 taban -0.39
++ destek_direnc              ilk1 +0.66 ilk3 +0.33 ilk5 +0.26 ilk10 +0.15 IC +0.0654 taban -0.39 | ilk5 fark -0.046 t -0.6 | ilk10 fark +0.097 t +2.0 | IC fark +0.003 t +1.2
++ fibonacci                  ilk1 +0.21 ilk3 +0.45 ilk5 +0.28 ilk10 +0.19 IC +0.0735 taban -0.39 | ilk5 fark -0.027 t -0.3 | ilk10 fark +0.137 t +2.3 | IC fark +0.011 t +3.3
++ formasyon                  ilk1 +0.84 ilk3 +0.42 ilk5 +0.28 ilk10 +0.14 IC +0.0654 taban -0.39 | ilk5 fark -0.032 t -0.4 | ilk10 fark +0.083 t +1.4 | IC fark +0.003 t +1.0
++ hacim_yapisi               ilk1 +1.42 ilk3 +0.47 ilk5 +0.26 ilk10 +0.00 IC +0.0651 taban -0.39 | ilk5 fark -0.043 t -0.5 | ilk10 fark -0.055 t -1.1 | IC fark +0.003 t +1.0
++ oynaklik_getiri            ilk1 +0.76 ilk3 +0.30 ilk5 +0.27 ilk10 +0.10 IC +0.0683 taban -0.39 | ilk5 fark -0.035 t -0.4 | ilk10 fark +0.044 t +0.7 | IC fark +0.006 t +1.4
++ goreli_guc                 ilk1 +0.32 ilk3 +0.28 ilk5 +0.26 ilk10 +0.15 IC +0.0654 taban -0.39 | ilk5 fark -0.043 t -0.4 | ilk10 fark +0.089 t +1.3 | IC fark +0.003 t +0.8
++ piyasa_genislik            ilk1 +0.43 ilk3 +0.25 ilk5 +0.18 ilk10 +0.03 IC +0.0587 taban -0.39 | ilk5 fark -0.131 t -1.3 | ilk10 fark -0.032 t -0.6 | IC fark -0.003 t -0.7
++ takvim                     ilk1 +0.92 ilk3 +0.27 ilk5 +0.24 ilk10 +0.05 IC +0.0657 taban -0.39 | ilk5 fark -0.071 t -0.8 | ilk10 fark -0.009 t -0.2 | IC fark +0.004 t +1.3
++ saatlik_yapi (dün)         ilk1 +0.74 ilk3 +0.16 ilk5 +0.21 ilk10 +0.08 IC +0.0630 taban -0.39 | ilk5 fark -0.094 t -1.2 | ilk10 fark +0.027 t +0.6 | IC fark +0.001 t +0.3
+14:00 ilk 5 içinde · dün kapanışta da evrenin ilk %10'undaydı: n 223 ort +0.45 · değildi: n 800 ort +0.28
+fark t TtestResult(statistic=np.float32(0.56400585), pvalue=np.float32(0.5731302), df=np.float32(332.55756))
+bitti 695

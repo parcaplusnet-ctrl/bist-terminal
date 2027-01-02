@@ -1,0 +1,14 @@
+TABAN                        ilk1 +0.17 ilk3 -0.02 ilk5 -0.14 ilk10 -0.12 IC +0.0481 taban -0.35
++ saatlik_yapi (12)          ilk1 +0.22 ilk3 -0.14 ilk5 -0.07 ilk10 -0.17 IC +0.0494 taban -0.35 | ilk5 fark +0.071 t +0.8 | ilk10 fark -0.048 t -0.8 | IC fark +0.001 t +0.2
+ham etiket (arındırmasız)    ilk1 +0.17 ilk3 +0.01 ilk5 -0.09 ilk10 -0.20 IC +0.0389 taban -0.35 | ilk5 fark +0.047 t +0.5 | ilk10 fark -0.077 t -1.2 | IC fark -0.009 t -1.1
+yalnız alınabilir evrenle eğitim ilk1 -0.04 ilk3 -0.13 ilk5 -0.07 ilk10 -0.04 IC +0.0432 taban -0.35 | ilk5 fark +0.073 t +0.6 | ilk10 fark +0.079 t +0.9 | IC fark -0.005 t -0.6
+yakın tarihe ağırlık (250g)  ilk1 +0.45 ilk3 +0.14 ilk5 -0.05 ilk10 -0.09 IC +0.0491 taban -0.35 | ilk5 fark +0.090 t +1.1 | ilk10 fark +0.030 t +0.6 | IC fark +0.001 t +0.3
+yakın tarihe ağırlık (120g)  ilk1 +0.44 ilk3 +0.11 ilk5 -0.01 ilk10 -0.08 IC +0.0449 taban -0.35 | ilk5 fark +0.126 t +1.4 | ilk10 fark +0.042 t +0.7 | IC fark -0.003 t -0.6
+5 modelin ortalaması (torba) ilk1 +0.51 ilk3 -0.03 ilk5 -0.07 ilk10 -0.04 IC +0.0545 taban -0.35 | ilk5 fark +0.069 t +0.9 | ilk10 fark +0.081 t +1.5 | IC fark +0.006 t +1.7
+daha sığ (derinlik 3, 400 ağaç) ilk1 +0.53 ilk3 -0.01 ilk5 -0.11 ilk10 -0.14 IC +0.0494 taban -0.35 | ilk5 fark +0.031 t +0.4 | ilk10 fark -0.019 t -0.4 | IC fark +0.001 t +0.4
+daha derin (derinlik 6, yaprak 150) ilk1 +0.04 ilk3 +0.26 ilk5 +0.08 ilk10 -0.08 IC +0.0629 taban -0.35 | ilk5 fark +0.215 t +2.2 | ilk10 fark +0.039 t +0.6 | IC fark +0.015 t +3.6
+etiket kırpılmış (-6..+8)    ilk1 +0.58 ilk3 +0.21 ilk5 +0.12 ilk10 +0.02 IC +0.0694 taban -0.35 | ilk5 fark +0.262 t +2.3 | ilk10 fark +0.146 t +2.1 | IC fark +0.021 t +4.3
+sınıflandırma: net > %1      ilk1 -0.22 ilk3 -0.17 ilk5 -0.18 ilk10 -0.14 IC +0.0285 taban -0.35 | ilk5 fark -0.037 t -0.3 | ilk10 fark -0.015 t -0.2 | IC fark -0.020 t -2.0
+etiket: gün içi sıra yüzdesi ilk1 +0.44 ilk3 +0.10 ilk5 +0.03 ilk10 -0.15 IC +0.0701 taban -0.35 | ilk5 fark +0.166 t +1.3 | ilk10 fark -0.034 t -0.4 | IC fark +0.022 t +2.8
+mutlak hata kaybı            ilk1 +0.48 ilk3 +0.28 ilk5 +0.05 ilk10 -0.11 IC +0.0554 taban -0.35 | ilk5 fark +0.191 t +1.4 | ilk10 fark +0.012 t +0.1 | IC fark +0.007 t +0.9
+bitti 518

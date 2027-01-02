@@ -1,0 +1,33 @@
+from dene import *
+import pickle
+S=pickle.load(open("saat.pkl","rb")); t0=time.time()
+pb=kos(X0); B=olc(pb); yaz("TABAN",B)
+nm,a=S["saatlik_yapi"]; yaz("+ saatlik_yapi (12)",olc(kos(np.hstack([X0,a]))),B)
+# model tarafı
+yaz("ham etiket (arındırmasız)",olc(kos(X0,y)),B)
+def kos2(X,yy,fab,egit_mask=None,ag=None,tohum=(7,)):
+    p=np.zeros(len(y)); p[:]=np.nan
+    for b,e in bloklar:
+        tr=(gk<b-PURGE)&(tr_ok if egit_mask is None else egit_mask); te=(gk>=b)&(gk<e); t=0
+        for s in tohum:
+            m=fab(s); m.fit(X[tr],yy[tr],sample_weight=None if ag is None else ag[tr]); t=t+(m.predict_proba(X[te])[:,1] if hasattr(m,"predict_proba") else m.predict(X[te]))
+        p[te]=t/len(tohum)
+    return p
+yaz("yalnız alınabilir evrenle eğitim",olc(kos2(X0,yd,mk,lik)),B)
+ag=np.exp((gk-gk.max())/250.0); yaz("yakın tarihe ağırlık (250g)",olc(kos2(X0,yd,mk,ag=ag)),B)
+ag=np.exp((gk-gk.max())/120.0); yaz("yakın tarihe ağırlık (120g)",olc(kos2(X0,yd,mk,ag=ag)),B)
+f=lambda s:G(max_iter=250,learning_rate=.04,max_depth=4,min_samples_leaf=300,l2_regularization=10,random_state=s,max_features=.6)
+yaz("5 modelin ortalaması (torba)",olc(kos2(X0,yd,f,tohum=(1,2,3,4,5))),B)
+yaz("daha sığ (derinlik 3, 400 ağaç)",olc(kos2(X0,yd,lambda s:G(max_iter=400,learning_rate=.03,max_depth=3,min_samples_leaf=500,l2_regularization=10,random_state=s))),B)
+yaz("daha derin (derinlik 6, yaprak 150)",olc(kos2(X0,yd,lambda s:G(max_iter=250,learning_rate=.04,max_depth=6,min_samples_leaf=150,l2_regularization=10,random_state=s))),B)
+yc=np.clip(yd,-6,8); yaz("etiket kırpılmış (-6..+8)",olc(kos2(X0,yc,mk)),B)
+from sklearn.ensemble import HistGradientBoostingClassifier as C
+yk=(y>1.0).astype(int); yaz("sınıflandırma: net > %1",olc(kos2(X0,yk,lambda s:C(max_iter=250,learning_rate=.04,max_depth=4,min_samples_leaf=300,l2_regularization=10,random_state=s))),B)
+# günlük sıra etiketi
+from scipy.stats import rankdata
+ys=np.zeros(len(y),np.float32)
+for k in range(len(gl)):
+    m=np.where(gk==k)[0]; ys[m]=rankdata(y[m])/len(m)
+yaz("etiket: gün içi sıra yüzdesi",olc(kos2(X0,ys,mk)),B)
+yaz("mutlak hata kaybı",olc(kos2(X0,yd,lambda s:G(loss="absolute_error",max_iter=250,learning_rate=.04,max_depth=4,min_samples_leaf=300,random_state=s))),B)
+print("bitti",int(time.time()-t0))

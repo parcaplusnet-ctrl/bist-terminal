@@ -446,3 +446,19 @@ Kullanıcı talebi (25.12): "Sistemi baştan sona analiz et, hatalar varsa gider
 **Ek (02.01 13:22, kullanıcı düzeltmesi).** Günlük işlem sayısı sınırı yoktur; sınır aynı anda en fazla 5 açık pozisyondur (`PORTFOY_MAX = 5`, hisse başına 20.000 ₺). `rules.json secim.gunluk_max = 10` yalnızca emniyet sınırıdır; seçim 10:16-16:16 taramalarında, her taramada yalnız 1. sıra. Satılan hisse aynı gün yeniden seçilebilir (tek engel hissenin o an açık takipte olması).
 
 **Boştaki nakit para piyasası fonunda (02.01.2027, kullanıcı kararı).** Kasada hissede olmayan nakit, büyük banka para piyasası fonlarında durduğu varsayımıyla değerlenir: `kasa.nakit_getiri_aylik = 0.025` (aylık net %2,5). Dayanak (01.01.2027): Ak Portföy ALE aylık %3,22, Vakıfbank VK6 %3,20, İş Portföy para piyasası fonları %3,05-3,11 brüt; stopaj sonrası yaklaşık %2,5-2,7. TCMB politika faizi %36. Getiri `cmd_kasa` içinde takvim günü başına bileşik işler (`kasa.fon_son`, `kasa.fon_toplam`, `ozet.fon_tl`), geriye dönük uygulanmaz. Faiz düştükçe oran elle güncellenmelidir. Fon krizi notu: SPK 17.09.2026'da yedi küçük portföy şirketinin (Tera, Pusula, Hedef, Atlas, A1 Capital, Pardus, Bulls) 131 fonunu tasfiyeye aldı; sorun, fonların halka açıklığı düşük hisselere yüklenmesiydi. Varsayım yalnızca mevduat, ters repo ve devlet tahvili tutan büyük banka para piyasası fonları içindir.
+
+## 02.01.2027 Araştırma: yeni teknik ölçümler ve model ayarları (sonuç: hiçbiri alınmadı)
+
+Kullanıcı isteği: destek, direnç, formasyon ve benzeri başka hangi ölçümler skoru iyileştirir, araştır. Betikler ve ham çıktılar `lab/arastirma_0201/` altında (yeniden çalıştırılabilir; canlı motora bağlı değil).
+
+Yöntem: 540 hisse, 355-360 işlem günü (07.2025 - 12.2026), etiket canlı çıkış kuralı (iz süren stop, saatlik mumlarla). İleri test: 7 blok x 30 gün, eğitim ile test arasında 11 gün boşluk, egit.py ile aynı model ayarı ve aynı alınabilir evren (tavana yakın, sığ ve aşırı oynak tahtalar hariç). Kıyas günlük eşli farkla: ilk 5, ilk 10 ortalaması ve sıra korelasyonu (IC). İki ayrı anda bakıldı: kapanış ve 14:00 (gün içi ölçümler bir gün gecikmeli, sızıntı olmasın diye).
+
+Denenen 9 grup, 106 yeni ölçüm: destek-direnç (pivot tepe ve diplere ATR cinsinden uzaklık, dokunuş sayısı, taze kırılım), Fibonacci (60 ve 120 günlük salınımda geri çekilme, seviyeye yakınlık), formasyon (çift dip, çift tepe, yükselen tepe-dip, bayrak, üçgen, sıkışma, kanal), hacim yapısı, oynaklık ve getiri yapısı, göreli güç (kesit sırası, endekse ve sektöre göre), piyasa genişliği, takvim, saatlik mum yapısı.
+
+Sonuç: hiçbir grup iki anda birden anlamlı iyileşme vermedi. 14:00 anında taban ilk 1 +0,94, ilk 5 +0,31; grupların ilk 5 farkı -0,03 ile -0,13 arası (t -0,3 .. -1,3). Fibonacci 14:00'te IC +0,011 (t 3,3) ve ilk 10 +0,14 (t 2,3) verdi ama kapanışta IC -0,002 ve ilk 10 +0,01: tekrarlanmadı, ilk 1-5 sıraya da yansımadı. Bu ölçümlerin taşıdığı bilgi mevcut 82 ölçümde zaten var.
+
+Model ayarları (11 seçenek): etiket kırpma kapanışta iyi göründü (IC +0,021, t 4,3; ilk 5 +0,26) ama 14:00 anında ilk 5 -0,24 .. -0,33 (t -2,0 .. -2,8) ile TERS çıktı: alınmadı. Derin ağaç, 5 modelin ortalaması, yakın tarihe ağırlık, sıra etiketi, mutlak hata, sınıflandırma: tekrarlanan kazanç yok. Ders: tek anda görülen iyileşme ikinci anda doğrulanmadan modele girmez.
+
+Listede kalıcılık: 14:00 ilk 5'teki hisse dün kapanışta da evrenin ilk %10'undaysa ortalama +0,45, değilse +0,28 (t 0,6): yön olumlu, kanıt yetersiz. model_izi kaydı biriktikçe canlı veriyle yeniden bakılacak.
+
+Bundan sonra araştırılacaklar (fiyat grafiği dışı veri; öncelik sırasıyla): 1) bilanço takvimi ve sürprizi (açıklama sonrası sürüklenme), 2) KAP'ta olumlu bildirim türleri (pay geri alım, yeni iş, bedelsiz) ve açıklama saati, 3) yabancı payı ve takas değişimi, 4) çıkışta destek seviyesine göre stop (seçimde değil çıkışta), 5) listede kalıcılık (model_izi birikince).

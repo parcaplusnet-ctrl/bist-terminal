@@ -1,0 +1,30 @@
+from dene import *
+import pickle, os
+t0=time.time(); GI=os.environ.get("TABAN")=="taban14.pkl"
+def kos2(X,yy,fab=mk,tohum=(7,)):
+    p=np.full(len(y),np.nan)
+    for b,e in bloklar:
+        tr=(gk<b-PURGE)&tr_ok; te=(gk>=b)&(gk<e); t=0
+        for s in tohum: t=t+fab(s).fit(X[tr],yy[tr]).predict(X[te])
+        p[te]=t/len(tohum)
+    return p
+pb=kos2(X0,yd); B=olc(pb); yaz("TABAN",B)
+der=lambda s:G(max_iter=250,learning_rate=.04,max_depth=6,min_samples_leaf=150,l2_regularization=10,random_state=s)
+tor=lambda s:G(max_iter=250,learning_rate=.04,max_depth=4,min_samples_leaf=300,l2_regularization=10,random_state=s,max_features=.6)
+dtor=lambda s:G(max_iter=250,learning_rate=.04,max_depth=6,min_samples_leaf=150,l2_regularization=10,random_state=s,max_features=.6)
+for a,b in ((-6,8),(-4,5),(-3,4),(-8,12)):
+    yaz(f"kırpma {a}..{b}",olc(kos2(X0,np.clip(yd,a,b))),B)
+yc=np.clip(yd,-4,5)
+yaz("derin",olc(kos2(X0,yd,der)),B)
+P1=kos2(X0,yc,der); K=olc(P1); yaz("kırpma -4..5 + derin",K,B)
+yaz("kırpma -4..5 + torba 5",olc(kos2(X0,yc,tor,(1,2,3,4,5))),B)
+P2=kos2(X0,yc,dtor,(1,2,3,4,5)); K2=olc(P2); yaz("kırpma + derin + torba 5",K2,B)
+# yeni ölçümler, en iyi model ayarıyla (gün içi veri setinde bir gün gecikmeli: bugünün kapanışı bilinmez)
+if GI:
+    T=pickle.load(open("taban.pkl","rb")); ix={(s[1],s[2]):k for k,s in enumerate(T["sat"])}; j=np.array([ix.get((s[1],s[2]-1),-1) for s in sat])
+    al=lambda a: np.where((j>=0)[:,None],a[np.maximum(j,0)],np.nan).astype(np.float32)
+else: al=lambda a:a
+print("--- yeni ölçümler, kırpma + derin üzerinde (kıyas: kırpma + derin)")
+for g,(nm,a) in N.items():
+    yaz("+ "+g,olc(kos2(np.hstack([X0,al(a)]),yc,der)),K)
+pickle.dump({"taban":pb,"kd":P1,"kdt":P2},open("tahmin_"+("14" if GI else "18")+".pkl","wb")); print("bitti",int(time.time()-t0))
