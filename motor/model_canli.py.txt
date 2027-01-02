@@ -13,7 +13,7 @@ import numpy as np, pandas as pd
 ap = argparse.ArgumentParser(); ap.add_argument("--lab", default="lab.py"); ap.add_argument("--arsiv", default="arsiv"); ap.add_argument("--cikti", default="model_canli.json")
 ap.add_argument("--veri", default="veri.json"); ap.add_argument("--rejim", default="rejim.json"); a = ap.parse_args()
 sp = importlib.util.spec_from_file_location("lab", a.lab); lab = importlib.util.module_from_spec(sp); sys.modules["lab"] = lab; sp.loader.exec_module(lab)
-HEDEF, STOP, KOM = 0.05, 0.025, 0.001
+HEDEF, STOP, KOM = 0.05, 0.02, 0.001   # 02.01: stop %2,5 → %2 (radar.py STOP_TAVAN ile aynı tutulur); tüm günler güncel kuralla yeniden ölçülür
 t0 = time.time()
 try: REJ = {x["gun"]: x["rejim"] for x in json.load(open(a.rejim, encoding="utf-8")).get("gunler", [])}   # "DD.MM" -> dusus|yatay|yukselis
 except Exception: REJ = {}
@@ -34,8 +34,8 @@ for yol in sorted(glob.glob(os.path.join(a.arsiv, "gozlem_bist_*.json"))):
     GUN[G["tarih"]] = {"saat": t.get("saat"), "model": "yeni" if (t.get("ms_olcu") or 1) >= 2 else "eski", "surum": t.get("ms_surum"),
                        "satir": [(r[ik], float(r[ip]), float(r[im])) for r in t["rows"] if len(r) > im and r[im] is not None and r[ip]]}
 print(f"MODEL CANLI: {len(GUN)} günde model skoru var {sorted(GUN)}")
-YONTEM = ("Her günün son taramasındaki model skoru, sonraki 2 işlem gününün 1 saatlik mumlarıyla canlı kuralla sınanır: saatlik kapanış stopun (%2,5) altındaysa stop, saatlik en yüksek +%5 ise hedef, "
-          "yoksa 2. gün kapanışı; komisyon dahil. Skor sonuçtan önce arşive yazıldığı için ileri testtir. Hisseler aynı gün birbirine bağlı olduğundan istatistik gün bazındadır; birkaç gün anlamlı sonuç vermez. "
+YONTEM = ("Her günün son taramasındaki model skoru, sonraki 2 işlem gününün 1 saatlik mumlarıyla canlı kuralla sınanır: saatlik kapanış stopun (%2) altındaysa stop; +%2,5'tan sonra iz süren stop (zirveden %1, +%5 sonrası %2) ile kârla çıkış, "
+          "iz başlamazsa 2. gün kapanışı; komisyon dahil. \"Hedef\" sütunu kârla (iz süren stopla) çıkış oranıdır. Skor sonuçtan önce arşive yazıldığı için ileri testtir. Hisseler aynı gün birbirine bağlı olduğundan istatistik gün bazındadır; birkaç gün anlamlı sonuç vermez. "
           "Model 06.12'de canlı kuralla yeniden eğitildi; eski ve yeni modelin günleri ayrı tutulur.")
 if not GUN:
     json.dump({"surum": "model_canli", "olcu": 2, "zaman": simdi(), "gun": 0, "gunler": [], "bantlar": {}, "gruplar": {}, "yontem": YONTEM, "durum": "model skoru arşive yeni yazılmaya başladı, ilk sonuç ertesi iki işlem günü sonra"},
@@ -45,23 +45,36 @@ if not GUN:
 kods = sorted({k for g in GUN.values() for k, _, _ in g["satir"]})
 P = lab.indir(kods, "60m", "3mo"); S = {}
 for k, df in P.items():
-    gk = df.index.strftime("%Y-%m-%d").values; H = df.h.values; Cc = df.c.values; D = {}
-    for j, x in enumerate(gk): D.setdefault(x, []).append((float(H[j]), float(Cc[j])))
+    gk = df.index.strftime("%Y-%m-%d").values; H = df.h.values; Lw = df.l.values; Cc = df.c.values; D = {}
+    for j, x in enumerate(gk): D.setdefault(x, []).append((float(H[j]), float(Lw[j]), float(Cc[j])))
     S[k] = (D, sorted(D))
 print(f"MODEL CANLI: {len(S)} hisse saatlik mum, {int(time.time()-t0)} sn")
 
+IZ = {"tetik": 0.025, "mesafe": 0.01, "tetik2": 0.05, "mesafe2": 0.02, "ek_gun": 8, "kayma": 0.0015}   # radar.py IZ ile aynı tutulur (02.01.2027 çıkış kuralı)
 def sonuc(kod, d, giris):
-    """d gününden SONRAKİ ilk iki işlem gününün saatlik mumları, canlı kural. Döner: ('h'|'s'|'z', net getiri) ya da None (iki gün tamamlanmadı ya da veri bozuk)."""
+    """d gününden SONRAKİ işlem günlerinin saatlik mumları, canlı çıkış kuralı "iz" (02.01.2027): saatlik kapanış stopu %2; +%2,5'tan sonra iz süren stop (zirveden %1, +%5 sonrası %2);
+    iz başlamazsa 2. gün kapanışından çıkış, iz etkinse en çok 8 işlem günü daha taşınır. Döner: ('h' kârla çıkış | 's' stop | 'z' süre doldu, net getiri) ya da None (sonuç henüz belli değil ya da veri bozuk)."""
     if kod not in S: return None
     D, gl = S[kod]; sonra = [x for x in gl if x > d]
-    if len(sonra) < 3 and not (len(sonra) == 2 and SON_GUN_BITTI.get(sonra[1])): return None   # 2. günün tamamlandığından emin ol: ya 3. gün başlamış ya da bugün seans kapanmış
-    sp_, hd = giris * (1 - STOP), giris * (1 + HEDEF); son = None
-    for h, c in D[sonra[0]] + D[sonra[1]]:
-        son = c
-        if c < sp_: r = c / giris - 1; return ("s", r - 2 * KOM) if abs(r) < .3 else None
-        if h >= hd: return ("h", HEDEF - 2 * KOM)
-    r = son / giris - 1
-    return ("z", r - 2 * KOM) if abs(r) < .3 else None   # %30'dan büyük fark: bölünme/bedelsiz artığı
+    if len(sonra) < 2: return None
+    tamam2 = len(sonra) >= 3 or SON_GUN_BITTI.get(sonra[1])   # 2. gün tamamlandı mı
+    sp_ = giris * (1 - STOP); mx = giris; lvl = None; son = None
+    def cik(x, tur):
+        r = x / giris - 1
+        return (tur, r - 2 * KOM) if abs(r) < .6 else None
+    for gi_, g in enumerate(sonra[:2 + IZ["ek_gun"]]):
+        if gi_ >= 2 and lvl is None: break
+        for h, l, c in D[g]:
+            son = c
+            if lvl is not None and l <= lvl: return cik(min(lvl, h) * (1 - IZ["kayma"]), "h")
+            if lvl is None and c < sp_: return cik(c, "s")
+            mx = max(mx, h)
+            if mx >= giris * (1 + IZ["tetik"]):
+                lvl = max(lvl or 0, mx * (1 - (IZ["mesafe2"] if mx >= giris * (1 + IZ["tetik2"]) else IZ["mesafe"])))
+                if c < lvl: return cik(c, "h")
+    if lvl is None: return cik(son, "z") if tamam2 else None
+    if len(sonra) > 2 + IZ["ek_gun"]: return cik(son, "h")   # uzatılmış süre de doldu
+    return cik(lvl * (1 - IZ["kayma"]), "h")   # iz etkin, pozisyon hâlâ taşınıyor: şimdilik kilitlenen iz seviyesinden sayılır (geçici, yalnız yukarı yönde değişebilir); böylece süren kazananlar gün ortalamasından düşmez
 _n = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))); SON_GUN_BITTI = {_n.strftime("%Y-%m-%d"): _n.hour * 60 + _n.minute >= 18 * 60 + 15}
 for _k in range(1, 8): SON_GUN_BITTI[(_n - dt.timedelta(days=_k)).strftime("%Y-%m-%d")] = True
 

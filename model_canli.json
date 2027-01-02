@@ -1,7 +1,7 @@
 {
  "surum": "model_canli",
  "olcu": 2,
- "zaman": "31.12 21:49",
+ "zaman": "02.01 13:06",
  "gun": 25,
  "bekleyen": 2,
  "aktif": "yeni",
@@ -10,53 +10,53 @@
    "gun": "2026-11-25",
    "saat": "18:17",
    "model": "eski",
-   "n": 269,
+   "n": 270,
    "puanlanan": 271,
    "rejim": "dusus",
    "en iyi 1": {
     "n": 1,
-    "hedef": 0.0,
+    "hedef": 100.0,
     "stop": 0.0,
     "ort": 1.69
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 0.0,
+    "hedef": 33.3,
     "stop": 66.7,
     "ort": -2.67
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 20.0,
+    "hedef": 40.0,
     "stop": 60.0,
-    "ort": -2.63
+    "ort": -0.11
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 30.0,
-    "stop": 50.0,
-    "ort": -1.2
+    "hedef": 60.0,
+    "stop": 30.0,
+    "ort": 0.51
    },
    "alt yarı": {
     "n": 135,
-    "hedef": 38.5,
-    "stop": 11.9,
-    "ort": 1.9
+    "hedef": 74.1,
+    "stop": 14.8,
+    "ort": 0.73
    },
    "tümü": {
-    "n": 269,
-    "hedef": 38.3,
-    "stop": 17.5,
-    "ort": 1.51
+    "n": 270,
+    "hedef": 75.9,
+    "stop": 16.3,
+    "ort": 0.9
    },
-   "ic": -0.095,
+   "ic": 0.003,
    "durum": "sonuçlandı"
   },
   {
    "gun": "2026-11-26",
    "saat": "17:17",
    "model": "eski",
-   "n": 229,
+   "n": 232,
    "puanlanan": 234,
    "rejim": "yukselis",
    "en iyi 1": {
@@ -67,33 +67,33 @@
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 33.3,
-    "stop": 66.7,
-    "ort": -1.85
+    "hedef": 0.0,
+    "stop": 100.0,
+    "ort": -6.83
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 40.0,
-    "stop": 60.0,
-    "ort": -0.87
+    "hedef": 20.0,
+    "stop": 80.0,
+    "ort": -4.56
    },
    "en iyi 10": {
     "n": 10,
     "hedef": 20.0,
     "stop": 80.0,
-    "ort": -2.83
+    "ort": -3.91
    },
    "alt yarı": {
-    "n": 115,
-    "hedef": 17.4,
-    "stop": 27.8,
-    "ort": -0.41
+    "n": 116,
+    "hedef": 44.0,
+    "stop": 35.3,
+    "ort": -1.1
    },
    "tümü": {
-    "n": 229,
-    "hedef": 22.3,
-    "stop": 42.8,
-    "ort": -0.78
+    "n": 232,
+    "hedef": 41.8,
+    "stop": 46.6,
+    "ort": -1.1
    },
    "ic": -0.183,
    "durum": "sonuçlandı"
@@ -102,53 +102,53 @@
    "gun": "2026-11-27",
    "saat": "18:17",
    "model": "eski",
-   "n": 283,
+   "n": 284,
    "puanlanan": 285,
    "rejim": "yukselis",
    "en iyi 1": {
     "n": 1,
     "hedef": 100.0,
     "stop": 0.0,
-    "ort": 4.8
+    "ort": 17.02
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 66.7,
-    "stop": 33.3,
-    "ort": 2.29
+    "hedef": 100.0,
+    "stop": 0.0,
+    "ort": 6.34
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 40.0,
-    "stop": 40.0,
-    "ort": -0.11
+    "hedef": 80.0,
+    "stop": 20.0,
+    "ort": 2.38
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 30.0,
-    "stop": 50.0,
-    "ort": -0.7
+    "hedef": 60.0,
+    "stop": 40.0,
+    "ort": 0.19
    },
    "alt yarı": {
     "n": 142,
-    "hedef": 16.9,
-    "stop": 24.6,
-    "ort": 0.62
+    "hedef": 49.3,
+    "stop": 25.4,
+    "ort": -0.04
    },
    "tümü": {
-    "n": 283,
-    "hedef": 24.7,
-    "stop": 36.7,
-    "ort": 0.29
+    "n": 284,
+    "hedef": 54.6,
+    "stop": 30.6,
+    "ort": 0.16
    },
-   "ic": -0.068,
+   "ic": 0.025,
    "durum": "sonuçlandı"
   },
   {
    "gun": "2026-11-30",
    "saat": "18:17",
    "model": "eski",
-   "n": 267,
+   "n": 268,
    "puanlanan": 268,
    "rejim": "dusus",
    "en iyi 1": {
@@ -159,42 +159,42 @@
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 0.0,
-    "stop": 100.0,
-    "ort": -4.28
+    "hedef": 33.3,
+    "stop": 66.7,
+    "ort": -3.44
    },
    "en iyi 5": {
     "n": 5,
     "hedef": 20.0,
     "stop": 80.0,
-    "ort": -2.31
+    "ort": -3.11
    },
    "en iyi 10": {
     "n": 10,
     "hedef": 20.0,
-    "stop": 70.0,
-    "ort": -2.44
+    "stop": 80.0,
+    "ort": -3.32
    },
    "alt yarı": {
     "n": 134,
-    "hedef": 22.4,
+    "hedef": 64.9,
     "stop": 20.1,
-    "ort": 0.53
+    "ort": 0.38
    },
    "tümü": {
-    "n": 267,
-    "hedef": 31.1,
-    "stop": 26.2,
-    "ort": 0.43
+    "n": 268,
+    "hedef": 66.4,
+    "stop": 23.5,
+    "ort": 0.38
    },
-   "ic": -0.051,
+   "ic": -0.066,
    "durum": "sonuçlandı"
   },
   {
    "gun": "2026-12-01",
    "saat": "18:17",
    "model": "eski",
-   "n": 271,
+   "n": 274,
    "puanlanan": 275,
    "rejim": "yukselis",
    "en iyi 1": {
@@ -207,40 +207,40 @@
     "n": 3,
     "hedef": 33.3,
     "stop": 66.7,
-    "ort": -0.73
+    "ort": -1.2
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 20.0,
-    "stop": 80.0,
-    "ort": -1.97
+    "hedef": 40.0,
+    "stop": 60.0,
+    "ort": -0.69
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 10.0,
-    "stop": 90.0,
-    "ort": -2.75
+    "hedef": 20.0,
+    "stop": 80.0,
+    "ort": -1.75
    },
    "alt yarı": {
-    "n": 136,
-    "hedef": 5.1,
-    "stop": 53.7,
-    "ort": -1.79
+    "n": 137,
+    "hedef": 18.2,
+    "stop": 62.8,
+    "ort": -1.96
    },
    "tümü": {
-    "n": 271,
-    "hedef": 9.6,
-    "stop": 63.5,
-    "ort": -1.83
+    "n": 274,
+    "hedef": 24.5,
+    "stop": 64.6,
+    "ort": -1.78
    },
-   "ic": -0.171,
+   "ic": -0.008,
    "durum": "sonuçlandı"
   },
   {
    "gun": "2026-12-02",
    "saat": "18:17",
    "model": "eski",
-   "n": 273,
+   "n": 274,
    "puanlanan": 275,
    "rejim": "dusus",
    "en iyi 1": {
@@ -251,42 +251,42 @@
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 66.7,
-    "stop": 33.3,
-    "ort": 1.62
+    "hedef": 33.3,
+    "stop": 66.7,
+    "ort": 2.38
    },
    "en iyi 5": {
     "n": 5,
     "hedef": 60.0,
     "stop": 40.0,
-    "ort": 1.08
+    "ort": 2.08
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 40.0,
-    "stop": 60.0,
-    "ort": -0.95
+    "hedef": 70.0,
+    "stop": 30.0,
+    "ort": 2.44
    },
    "alt yarı": {
     "n": 137,
-    "hedef": 2.2,
+    "hedef": 16.1,
     "stop": 71.5,
-    "ort": -2.38
+    "ort": -1.96
    },
    "tümü": {
-    "n": 273,
-    "hedef": 12.8,
-    "stop": 70.0,
-    "ort": -1.89
+    "n": 274,
+    "hedef": 33.2,
+    "stop": 59.5,
+    "ort": -0.9
    },
-   "ic": -0.058,
+   "ic": 0.242,
    "durum": "sonuçlandı"
   },
   {
    "gun": "2026-12-03",
    "saat": "18:18",
    "model": "eski",
-   "n": 269,
+   "n": 271,
    "puanlanan": 272,
    "rejim": "dusus",
    "en iyi 1": {
@@ -297,88 +297,88 @@
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 0.0,
-    "stop": 100.0,
-    "ort": -4.99
+    "hedef": 33.3,
+    "stop": 66.7,
+    "ort": -2.29
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 20.0,
-    "stop": 80.0,
-    "ort": -2.76
+    "hedef": 40.0,
+    "stop": 60.0,
+    "ort": -1.86
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 10.0,
-    "stop": 90.0,
-    "ort": -3.94
+    "hedef": 20.0,
+    "stop": 80.0,
+    "ort": -3.44
    },
    "alt yarı": {
-    "n": 135,
-    "hedef": 5.9,
-    "stop": 67.4,
-    "ort": -2.23
+    "n": 136,
+    "hedef": 16.9,
+    "stop": 71.3,
+    "ort": -2.43
    },
    "tümü": {
-    "n": 269,
-    "hedef": 7.4,
-    "stop": 75.8,
-    "ort": -2.47
+    "n": 271,
+    "hedef": 17.0,
+    "stop": 76.0,
+    "ort": -2.42
    },
-   "ic": -0.241,
+   "ic": -0.19,
    "durum": "sonuçlandı"
   },
   {
    "gun": "2026-12-04",
    "saat": "18:17",
    "model": "eski",
-   "n": 264,
+   "n": 265,
    "puanlanan": 266,
    "rejim": "yatay",
    "en iyi 1": {
     "n": 1,
-    "hedef": 0.0,
+    "hedef": 100.0,
     "stop": 0.0,
-    "ort": 0.4
+    "ort": 1.79
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 33.3,
-    "stop": 33.3,
-    "ort": 0.27
+    "hedef": 100.0,
+    "stop": 0.0,
+    "ort": 5.85
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 40.0,
-    "stop": 40.0,
-    "ort": 0.21
+    "hedef": 80.0,
+    "stop": 20.0,
+    "ort": 2.72
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 30.0,
-    "stop": 40.0,
-    "ort": 0.08
+    "hedef": 80.0,
+    "stop": 20.0,
+    "ort": 1.46
    },
    "alt yarı": {
-    "n": 132,
-    "hedef": 4.5,
-    "stop": 84.8,
-    "ort": -2.78
+    "n": 133,
+    "hedef": 9.0,
+    "stop": 85.7,
+    "ort": -2.69
    },
    "tümü": {
-    "n": 264,
-    "hedef": 7.6,
-    "stop": 82.2,
-    "ort": -2.55
+    "n": 265,
+    "hedef": 15.8,
+    "stop": 80.0,
+    "ort": -2.35
    },
-   "ic": -0.017,
+   "ic": 0.034,
    "durum": "sonuçlandı"
   },
   {
    "gun": "2026-12-07",
    "saat": "18:17",
    "model": "yeni",
-   "n": 257,
+   "n": 258,
    "puanlanan": 259,
    "rejim": "dusus",
    "en iyi 1": {
@@ -389,81 +389,81 @@
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 0.0,
+    "hedef": 66.7,
     "stop": 0.0,
-    "ort": 2.06
+    "ort": 1.54
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 20.0,
+    "hedef": 60.0,
     "stop": 20.0,
-    "ort": 0.82
+    "ort": 0.18
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 20.0,
-    "stop": 10.0,
-    "ort": 1.2
+    "hedef": 50.0,
+    "stop": 20.0,
+    "ort": 0.36
    },
    "alt yarı": {
     "n": 129,
-    "hedef": 24.8,
-    "stop": 40.3,
-    "ort": 0.2
+    "hedef": 45.7,
+    "stop": 39.5,
+    "ort": -0.33
    },
    "tümü": {
-    "n": 257,
-    "hedef": 19.8,
-    "stop": 35.0,
-    "ort": 0.11
+    "n": 258,
+    "hedef": 42.2,
+    "stop": 39.5,
+    "ort": -0.53
    },
-   "ic": -0.032,
+   "ic": -0.052,
    "durum": "sonuçlandı"
   },
   {
    "gun": "2026-12-08",
    "saat": "18:17",
    "model": "yeni",
-   "n": 302,
+   "n": 304,
    "puanlanan": 305,
    "rejim": "yatay",
    "en iyi 1": {
     "n": 1,
-    "hedef": 0.0,
-    "stop": 100.0,
-    "ort": -2.96
+    "hedef": 100.0,
+    "stop": 0.0,
+    "ort": 1.09
    },
    "en iyi 3": {
     "n": 3,
     "hedef": 66.7,
     "stop": 33.3,
-    "ort": 2.21
+    "ort": -0.47
    },
    "en iyi 5": {
     "n": 5,
     "hedef": 80.0,
     "stop": 20.0,
-    "ort": 3.25
+    "ort": 0.61
    },
    "en iyi 10": {
     "n": 10,
     "hedef": 70.0,
     "stop": 10.0,
-    "ort": 3.17
+    "ort": 1.0
    },
    "alt yarı": {
-    "n": 151,
-    "hedef": 23.8,
-    "stop": 23.8,
-    "ort": 0.57
+    "n": 152,
+    "hedef": 56.6,
+    "stop": 26.3,
+    "ort": -0.0
    },
    "tümü": {
-    "n": 302,
-    "hedef": 24.2,
-    "stop": 19.9,
-    "ort": 0.74
+    "n": 304,
+    "hedef": 55.9,
+    "stop": 22.4,
+    "ort": 0.2
    },
-   "ic": 0.085,
+   "ic": 0.083,
    "durum": "sonuçlandı"
   },
   {
@@ -483,33 +483,33 @@
     "n": 3,
     "hedef": 33.3,
     "stop": 66.7,
-    "ort": -1.15
+    "ort": -2.1
    },
    "en iyi 5": {
     "n": 5,
     "hedef": 20.0,
     "stop": 80.0,
-    "ort": -1.95
+    "ort": -2.3
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 20.0,
-    "stop": 60.0,
-    "ort": -1.48
+    "hedef": 40.0,
+    "stop": 50.0,
+    "ort": -0.71
    },
    "alt yarı": {
     "n": 83,
-    "hedef": 20.5,
-    "stop": 44.6,
-    "ort": -0.62
+    "hedef": 42.2,
+    "stop": 39.8,
+    "ort": 0.15
    },
    "tümü": {
     "n": 166,
-    "hedef": 18.1,
-    "stop": 41.6,
-    "ort": -0.59
+    "hedef": 42.2,
+    "stop": 40.4,
+    "ort": -0.04
    },
-   "ic": 0.03,
+   "ic": 0.062,
    "durum": "sonuçlandı"
   },
   {
@@ -523,39 +523,39 @@
     "n": 1,
     "hedef": 100.0,
     "stop": 0.0,
-    "ort": 4.8
+    "ort": 2.38
    },
    "en iyi 3": {
     "n": 3,
     "hedef": 33.3,
     "stop": 33.3,
-    "ort": 0.26
+    "ort": -0.54
    },
    "en iyi 5": {
     "n": 5,
     "hedef": 20.0,
     "stop": 60.0,
-    "ort": -1.51
+    "ort": -2.0
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 10.0,
+    "hedef": 20.0,
     "stop": 60.0,
-    "ort": -1.75
+    "ort": -1.94
    },
    "alt yarı": {
     "n": 86,
-    "hedef": 22.1,
-    "stop": 58.1,
-    "ort": -1.25
+    "hedef": 27.9,
+    "stop": 66.3,
+    "ort": -1.49
    },
    "tümü": {
     "n": 171,
-    "hedef": 18.1,
-    "stop": 51.5,
-    "ort": -0.93
+    "hedef": 28.1,
+    "stop": 63.7,
+    "ort": -1.28
    },
-   "ic": 0.09,
+   "ic": 0.097,
    "durum": "sonuçlandı"
   },
   {
@@ -569,39 +569,39 @@
     "n": 1,
     "hedef": 100.0,
     "stop": 0.0,
-    "ort": 4.8
+    "ort": 3.73
    },
    "en iyi 3": {
     "n": 3,
     "hedef": 100.0,
     "stop": 0.0,
-    "ort": 4.8
+    "ort": 6.49
    },
    "en iyi 5": {
     "n": 5,
     "hedef": 80.0,
     "stop": 0.0,
-    "ort": 4.16
+    "ort": 5.03
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 60.0,
+    "hedef": 90.0,
     "stop": 0.0,
-    "ort": 3.39
+    "ort": 4.11
    },
    "alt yarı": {
     "n": 86,
-    "hedef": 44.2,
-    "stop": 22.1,
-    "ort": 1.58
+    "hedef": 81.4,
+    "stop": 14.0,
+    "ort": 2.34
    },
    "tümü": {
     "n": 171,
-    "hedef": 38.6,
-    "stop": 15.8,
-    "ort": 1.65
+    "hedef": 77.2,
+    "stop": 11.7,
+    "ort": 2.17
    },
-   "ic": -0.008,
+   "ic": -0.065,
    "durum": "sonuçlandı"
   },
   {
@@ -613,41 +613,41 @@
    "rejim": "yukselis",
    "en iyi 1": {
     "n": 1,
-    "hedef": 0.0,
-    "stop": 100.0,
-    "ort": -3.64
+    "hedef": 100.0,
+    "stop": 0.0,
+    "ort": -2.07
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 33.3,
-    "stop": 33.3,
-    "ort": 0.82
+    "hedef": 66.7,
+    "stop": 0.0,
+    "ort": -0.14
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 20.0,
-    "stop": 60.0,
-    "ort": -0.72
+    "hedef": 60.0,
+    "stop": 20.0,
+    "ort": -1.13
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 10.0,
-    "stop": 50.0,
-    "ort": -1.3
+    "hedef": 30.0,
+    "stop": 40.0,
+    "ort": -1.4
    },
    "alt yarı": {
     "n": 79,
-    "hedef": 7.6,
-    "stop": 62.0,
-    "ort": -2.11
+    "hedef": 24.1,
+    "stop": 67.1,
+    "ort": -1.41
    },
    "tümü": {
     "n": 157,
-    "hedef": 8.9,
-    "stop": 55.4,
-    "ort": -1.77
+    "hedef": 24.8,
+    "stop": 58.6,
+    "ort": -1.32
    },
-   "ic": 0.204,
+   "ic": 0.216,
    "durum": "sonuçlandı"
   },
   {
@@ -679,21 +679,21 @@
     "n": 10,
     "hedef": 0.0,
     "stop": 40.0,
-    "ort": -1.12
+    "ort": -0.98
    },
    "alt yarı": {
     "n": 86,
-    "hedef": 9.3,
-    "stop": 76.7,
-    "ort": -2.41
+    "hedef": 23.3,
+    "stop": 72.1,
+    "ort": -1.96
    },
    "tümü": {
     "n": 172,
-    "hedef": 7.0,
-    "stop": 61.0,
-    "ort": -1.77
+    "hedef": 20.3,
+    "stop": 62.2,
+    "ort": -1.55
    },
-   "ic": 0.387,
+   "ic": 0.26,
    "durum": "sonuçlandı"
   },
   {
@@ -711,35 +711,35 @@
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 0.0,
-    "stop": 100.0,
-    "ort": -3.88
+    "hedef": 33.3,
+    "stop": 66.7,
+    "ort": -2.42
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 40.0,
-    "stop": 60.0,
-    "ort": -0.41
+    "hedef": 60.0,
+    "stop": 40.0,
+    "ort": 0.47
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 30.0,
-    "stop": 40.0,
-    "ort": 0.12
+    "hedef": 60.0,
+    "stop": 30.0,
+    "ort": 0.46
    },
    "alt yarı": {
     "n": 85,
-    "hedef": 17.6,
-    "stop": 47.1,
-    "ort": -1.43
+    "hedef": 41.2,
+    "stop": 41.2,
+    "ort": -1.16
    },
    "tümü": {
     "n": 170,
-    "hedef": 16.5,
-    "stop": 34.7,
-    "ort": -0.4
+    "hedef": 50.6,
+    "stop": 30.0,
+    "ort": -0.27
    },
-   "ic": 0.376,
+   "ic": 0.358,
    "durum": "sonuçlandı"
   },
   {
@@ -759,33 +759,33 @@
     "n": 3,
     "hedef": 33.3,
     "stop": 66.7,
-    "ort": -0.87
+    "ort": -0.27
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 20.0,
+    "hedef": 40.0,
     "stop": 60.0,
-    "ort": -0.88
+    "ort": -0.48
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 10.0,
+    "hedef": 50.0,
     "stop": 40.0,
-    "ort": -0.0
+    "ort": 0.15
    },
    "alt yarı": {
     "n": 85,
-    "hedef": 23.5,
-    "stop": 49.4,
-    "ort": -0.83
+    "hedef": 41.2,
+    "stop": 47.1,
+    "ort": -1.05
    },
    "tümü": {
     "n": 170,
-    "hedef": 19.4,
-    "stop": 37.1,
-    "ort": -0.3
+    "hedef": 47.1,
+    "stop": 37.6,
+    "ort": -0.39
    },
-   "ic": 0.177,
+   "ic": 0.236,
    "durum": "sonuçlandı"
   },
   {
@@ -797,41 +797,41 @@
    "rejim": "yukselis",
    "en iyi 1": {
     "n": 1,
-    "hedef": 100.0,
-    "stop": 0.0,
-    "ort": 4.8
+    "hedef": 0.0,
+    "stop": 100.0,
+    "ort": -2.42
    },
    "en iyi 3": {
     "n": 3,
     "hedef": 33.3,
-    "stop": 33.3,
-    "ort": 0.17
+    "stop": 66.7,
+    "ort": -1.11
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 40.0,
-    "stop": 20.0,
-    "ort": 1.29
+    "hedef": 60.0,
+    "stop": 40.0,
+    "ort": 0.11
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 20.0,
-    "stop": 20.0,
-    "ort": 0.28
+    "hedef": 40.0,
+    "stop": 30.0,
+    "ort": -0.35
    },
    "alt yarı": {
     "n": 86,
-    "hedef": 22.1,
-    "stop": 67.4,
-    "ort": -1.65
+    "hedef": 45.3,
+    "stop": 52.3,
+    "ort": -0.77
    },
    "tümü": {
     "n": 171,
-    "hedef": 18.7,
-    "stop": 54.4,
-    "ort": -1.34
+    "hedef": 43.3,
+    "stop": 46.2,
+    "ort": -0.64
    },
-   "ic": 0.244,
+   "ic": 0.097,
    "durum": "sonuçlandı"
   },
   {
@@ -851,33 +851,33 @@
     "n": 3,
     "hedef": 33.3,
     "stop": 33.3,
-    "ort": -0.32
+    "ort": 3.49
    },
    "en iyi 5": {
     "n": 5,
     "hedef": 20.0,
     "stop": 40.0,
-    "ort": -0.99
+    "ort": 1.32
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 10.0,
+    "hedef": 20.0,
     "stop": 30.0,
-    "ort": -1.17
+    "ort": 0.03
    },
    "alt yarı": {
     "n": 80,
-    "hedef": 6.2,
-    "stop": 85.0,
-    "ort": -2.84
+    "hedef": 17.5,
+    "stop": 76.2,
+    "ort": -2.19
    },
    "tümü": {
     "n": 160,
-    "hedef": 7.5,
+    "hedef": 15.6,
     "stop": 74.4,
-    "ort": -2.35
+    "ort": -1.82
    },
-   "ic": 0.403,
+   "ic": 0.25,
    "durum": "sonuçlandı"
   },
   {
@@ -891,39 +891,39 @@
     "n": 1,
     "hedef": 100.0,
     "stop": 0.0,
-    "ort": 4.8
+    "ort": 18.3
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 66.7,
+    "hedef": 100.0,
     "stop": 0.0,
-    "ort": 3.8
+    "ort": 7.28
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 40.0,
+    "hedef": 80.0,
     "stop": 0.0,
-    "ort": 3.04
+    "ort": 4.8
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 30.0,
-    "stop": 10.0,
-    "ort": 1.85
+    "hedef": 40.0,
+    "stop": 20.0,
+    "ort": 1.99
    },
    "alt yarı": {
     "n": 83,
-    "hedef": 14.5,
-    "stop": 51.8,
-    "ort": -1.14
+    "hedef": 38.6,
+    "stop": 53.0,
+    "ort": -1.35
    },
    "tümü": {
     "n": 166,
-    "hedef": 14.5,
-    "stop": 35.5,
-    "ort": -0.3
+    "hedef": 40.4,
+    "stop": 41.0,
+    "ort": -0.61
    },
-   "ic": 0.319,
+   "ic": 0.295,
    "durum": "sonuçlandı"
   },
   {
@@ -937,39 +937,39 @@
     "n": 1,
     "hedef": 100.0,
     "stop": 0.0,
-    "ort": 4.8
+    "ort": 2.82
    },
    "en iyi 3": {
     "n": 3,
     "hedef": 66.7,
     "stop": 0.0,
-    "ort": 3.44
+    "ort": 2.1
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 60.0,
+    "hedef": 80.0,
     "stop": 0.0,
-    "ort": 3.69
+    "ort": 2.3
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 30.0,
+    "hedef": 50.0,
     "stop": 10.0,
-    "ort": 1.86
+    "ort": 1.14
    },
    "alt yarı": {
     "n": 80,
-    "hedef": 50.0,
+    "hedef": 78.8,
     "stop": 8.8,
-    "ort": 2.28
+    "ort": 1.73
    },
    "tümü": {
     "n": 160,
-    "hedef": 40.6,
+    "hedef": 68.1,
     "stop": 7.5,
-    "ort": 2.02
+    "ort": 1.55
    },
-   "ic": -0.113,
+   "ic": -0.179,
    "durum": "sonuçlandı"
   },
   {
@@ -983,39 +983,39 @@
     "n": 1,
     "hedef": 100.0,
     "stop": 0.0,
-    "ort": 4.8
+    "ort": 3.33
    },
    "en iyi 3": {
     "n": 3,
     "hedef": 33.3,
     "stop": 0.0,
-    "ort": 0.46
+    "ort": -0.03
    },
    "en iyi 5": {
     "n": 5,
     "hedef": 40.0,
     "stop": 0.0,
-    "ort": 1.37
+    "ort": 0.32
    },
    "en iyi 10": {
     "n": 10,
     "hedef": 20.0,
     "stop": 30.0,
-    "ort": -0.18
+    "ort": -0.61
    },
    "alt yarı": {
     "n": 40,
-    "hedef": 20.0,
-    "stop": 35.0,
-    "ort": -0.44
+    "hedef": 42.5,
+    "stop": 40.0,
+    "ort": -0.49
    },
    "tümü": {
     "n": 80,
-    "hedef": 21.2,
-    "stop": 30.0,
-    "ort": -0.21
+    "hedef": 38.8,
+    "stop": 36.2,
+    "ort": -0.48
    },
-   "ic": 0.111,
+   "ic": 0.053,
    "durum": "sonuçlandı"
   },
   {
@@ -1033,35 +1033,35 @@
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 0.0,
+    "hedef": 66.7,
     "stop": 0.0,
-    "ort": 1.4
+    "ort": 1.1
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 20.0,
-    "stop": 0.0,
-    "ort": 2.15
+    "hedef": 60.0,
+    "stop": 20.0,
+    "ort": 1.64
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 20.0,
-    "stop": 0.0,
-    "ort": 2.66
+    "hedef": 70.0,
+    "stop": 10.0,
+    "ort": 1.73
    },
    "alt yarı": {
     "n": 42,
-    "hedef": 31.0,
-    "stop": 31.0,
-    "ort": 0.69
+    "hedef": 50.0,
+    "stop": 42.9,
+    "ort": -0.31
    },
    "tümü": {
     "n": 83,
-    "hedef": 27.7,
-    "stop": 20.5,
-    "ort": 1.4
+    "hedef": 60.2,
+    "stop": 27.7,
+    "ort": 0.72
    },
-   "ic": 0.149,
+   "ic": 0.31,
    "durum": "sonuçlandı"
   },
   {
@@ -1073,41 +1073,41 @@
    "rejim": "dusus",
    "en iyi 1": {
     "n": 1,
-    "hedef": 0.0,
+    "hedef": 100.0,
     "stop": 0.0,
-    "ort": 1.72
+    "ort": 2.36
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 66.7,
+    "hedef": 100.0,
     "stop": 0.0,
-    "ort": 3.77
+    "ort": 2.94
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 60.0,
+    "hedef": 80.0,
     "stop": 0.0,
-    "ort": 3.52
+    "ort": 3.45
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 30.0,
+    "hedef": 70.0,
     "stop": 0.0,
-    "ort": 2.55
+    "ort": 2.43
    },
    "alt yarı": {
     "n": 41,
-    "hedef": 61.0,
+    "hedef": 85.4,
     "stop": 9.8,
-    "ort": 3.3
+    "ort": 2.16
    },
    "tümü": {
     "n": 82,
-    "hedef": 59.8,
+    "hedef": 86.6,
     "stop": 6.1,
-    "ort": 3.42
+    "ort": 2.63
    },
-   "ic": -0.107,
+   "ic": 0.2,
    "durum": "sonuçlandı"
   },
   {
@@ -1121,39 +1121,39 @@
     "n": 1,
     "hedef": 100.0,
     "stop": 0.0,
-    "ort": 4.8
+    "ort": 7.29
    },
    "en iyi 3": {
     "n": 3,
-    "hedef": 33.3,
+    "hedef": 100.0,
     "stop": 0.0,
-    "ort": 3.49
+    "ort": 3.65
    },
    "en iyi 5": {
     "n": 5,
-    "hedef": 40.0,
+    "hedef": 80.0,
     "stop": 20.0,
-    "ort": 2.49
+    "ort": 2.56
    },
    "en iyi 10": {
     "n": 10,
-    "hedef": 20.0,
+    "hedef": 70.0,
     "stop": 10.0,
-    "ort": 2.3
+    "ort": 2.11
    },
    "alt yarı": {
     "n": 43,
-    "hedef": 48.8,
+    "hedef": 86.0,
     "stop": 11.6,
-    "ort": 2.84
+    "ort": 1.93
    },
    "tümü": {
     "n": 85,
-    "hedef": 35.3,
+    "hedef": 74.1,
     "stop": 9.4,
-    "ort": 2.5
+    "ort": 1.74
    },
-   "ic": -0.184,
+   "ic": -0.048,
    "durum": "sonuçlandı"
   },
   {
@@ -1177,81 +1177,81 @@
   "en iyi 1": {
    "gun": 17,
    "n": 17,
-   "hedef": 41.2,
-   "stop": 35.3,
-   "ort": 0.82,
-   "gun_sd": 4.07
+   "hedef": 52.9,
+   "stop": 29.4,
+   "ort": 1.3,
+   "gun_sd": 5.62
   },
   "en iyi 3": {
    "gun": 17,
    "n": 51,
-   "hedef": 37.3,
-   "stop": 25.5,
-   "ort": 1.18,
-   "gun_sd": 2.26
+   "hedef": 56.9,
+   "stop": 23.5,
+   "ort": 1.25,
+   "gun_sd": 2.77
   },
   "en iyi 5": {
    "gun": 17,
    "n": 85,
-   "hedef": 36.5,
-   "stop": 27.1,
-   "ort": 1.14,
-   "gun_sd": 2.01
+   "hedef": 54.1,
+   "stop": 25.9,
+   "ort": 1.0,
+   "gun_sd": 2.11
   },
   "en iyi 10": {
    "gun": 17,
    "n": 170,
-   "hedef": 24.1,
-   "stop": 24.7,
-   "ort": 0.73,
-   "gun_sd": 1.76
+   "hedef": 46.5,
+   "stop": 25.3,
+   "ort": 0.56,
+   "gun_sd": 1.57
   },
   "alt yarı": {
    "gun": 17,
-   "n": 1365,
-   "hedef": 24.5,
-   "stop": 44.2,
-   "ort": -0.19,
-   "gun_sd": 1.84
+   "n": 1366,
+   "hedef": 46.9,
+   "stop": 42.7,
+   "ort": -0.25,
+   "gun_sd": 1.46
   },
   "tümü": {
    "gun": 17,
-   "n": 2723,
-   "hedef": 21.7,
-   "stop": 36.2,
-   "ort": 0.11,
-   "gun_sd": 1.62
+   "n": 2726,
+   "hedef": 46.2,
+   "stop": 37.5,
+   "ort": 0.0,
+   "gun_sd": 1.33
   }
  },
  "rejim": {
   "dusus": {
    "gun": 5,
-   "en_iyi3": 2.11,
-   "tumu": 0.9,
-   "fark": 1.22
+   "en_iyi3": 3.16,
+   "tumu": 0.68,
+   "fark": 2.49
   },
   "yatay": {
    "gun": 5,
-   "en_iyi3": 1.4,
-   "tumu": 0.29,
-   "fark": 1.1
+   "en_iyi3": 0.37,
+   "tumu": -0.07,
+   "fark": 0.44
   },
   "yukselis": {
    "gun": 7,
-   "en_iyi3": 0.37,
-   "tumu": -0.58,
-   "fark": 0.95
+   "en_iyi3": 0.5,
+   "tumu": -0.42,
+   "fark": 0.92
   }
  },
  "en_iyi3_fark": {
   "gun": 17,
-  "ort": 1.07,
-  "t": 2.61
+  "ort": 1.24,
+  "t": 2.0
  },
  "ic": {
   "gun": 17,
-  "ort": 0.125,
-  "t": 2.84
+  "ort": 0.128,
+  "t": 3.42
  },
  "gruplar": {
   "eski": {
@@ -1260,81 +1260,81 @@
     "en iyi 1": {
      "gun": 8,
      "n": 8,
-     "hedef": 12.5,
+     "hedef": 37.5,
      "stop": 62.5,
-     "ort": -2.63,
-     "gun_sd": 4.43
+     "ort": -0.93,
+     "gun_sd": 8.07
     },
     "en iyi 3": {
      "gun": 8,
      "n": 24,
-     "hedef": 29.2,
-     "stop": 62.5,
-     "ort": -1.29,
-     "gun_sd": 2.64
+     "hedef": 45.8,
+     "stop": 54.2,
+     "ort": -0.23,
+     "gun_sd": 4.66
     },
     "en iyi 5": {
      "gun": 8,
      "n": 40,
-     "hedef": 32.5,
-     "stop": 60.0,
-     "ort": -1.17,
-     "gun_sd": 1.45
+     "hedef": 47.5,
+     "stop": 52.5,
+     "ort": -0.39,
+     "gun_sd": 2.69
     },
     "en iyi 10": {
      "gun": 8,
      "n": 80,
-     "hedef": 23.8,
-     "stop": 66.2,
-     "ort": -1.84,
-     "gun_sd": 1.35
+     "hedef": 43.8,
+     "stop": 55.0,
+     "ort": -0.98,
+     "gun_sd": 2.45
     },
     "alt yarı": {
      "gun": 8,
-     "n": 1066,
-     "hedef": 14.1,
-     "stop": 45.4,
-     "ort": -0.82,
-     "gun_sd": 1.72
+     "n": 1070,
+     "hedef": 36.4,
+     "stop": 48.5,
+     "ort": -1.13,
+     "gun_sd": 1.33
     },
     "tümü": {
      "gun": 8,
-     "n": 2125,
-     "hedef": 19.2,
-     "stop": 51.9,
-     "ort": -0.91,
-     "gun_sd": 1.51
+     "n": 2138,
+     "hedef": 41.2,
+     "stop": 49.6,
+     "ort": -0.89,
+     "gun_sd": 1.27
     }
    },
    "rejim": {
     "dusus": {
      "gun": 4,
-     "en_iyi3": -2.58,
-     "tumu": -0.61,
-     "fark": -1.97
+     "en_iyi3": -1.5,
+     "tumu": -0.51,
+     "fark": -0.99
     },
     "yukselis": {
      "gun": 3,
-     "en_iyi3": -0.09,
-     "tumu": -0.77,
-     "fark": 0.68
+     "en_iyi3": -0.56,
+     "tumu": -0.91,
+     "fark": 0.35
     },
     "yatay": {
      "gun": 1,
-     "en_iyi3": 0.27,
-     "tumu": -2.55,
-     "fark": 2.82
+     "en_iyi3": 5.85,
+     "tumu": -2.35,
+     "fark": 8.2
     }
    },
    "en_iyi3_fark": {
     "gun": 8,
-    "ort": -0.38,
-    "t": -0.34
+    "ort": 0.66,
+    "t": 0.37
    },
    "ic": {
     "gun": 8,
-    "ort": -0.111,
-    "t": -3.99
+    "ort": -0.018,
+    "t": -0.37
    }
   },
   "yeni": {
@@ -1343,84 +1343,84 @@
     "en iyi 1": {
      "gun": 17,
      "n": 17,
-     "hedef": 41.2,
-     "stop": 35.3,
-     "ort": 0.82,
-     "gun_sd": 4.07
+     "hedef": 52.9,
+     "stop": 29.4,
+     "ort": 1.3,
+     "gun_sd": 5.62
     },
     "en iyi 3": {
      "gun": 17,
      "n": 51,
-     "hedef": 37.3,
-     "stop": 25.5,
-     "ort": 1.18,
-     "gun_sd": 2.26
+     "hedef": 56.9,
+     "stop": 23.5,
+     "ort": 1.25,
+     "gun_sd": 2.77
     },
     "en iyi 5": {
      "gun": 17,
      "n": 85,
-     "hedef": 36.5,
-     "stop": 27.1,
-     "ort": 1.14,
-     "gun_sd": 2.01
+     "hedef": 54.1,
+     "stop": 25.9,
+     "ort": 1.0,
+     "gun_sd": 2.11
     },
     "en iyi 10": {
      "gun": 17,
      "n": 170,
-     "hedef": 24.1,
-     "stop": 24.7,
-     "ort": 0.73,
-     "gun_sd": 1.76
+     "hedef": 46.5,
+     "stop": 25.3,
+     "ort": 0.56,
+     "gun_sd": 1.57
     },
     "alt yarı": {
      "gun": 17,
-     "n": 1365,
-     "hedef": 24.5,
-     "stop": 44.2,
-     "ort": -0.19,
-     "gun_sd": 1.84
+     "n": 1366,
+     "hedef": 46.9,
+     "stop": 42.7,
+     "ort": -0.25,
+     "gun_sd": 1.46
     },
     "tümü": {
      "gun": 17,
-     "n": 2723,
-     "hedef": 21.7,
-     "stop": 36.2,
-     "ort": 0.11,
-     "gun_sd": 1.62
+     "n": 2726,
+     "hedef": 46.2,
+     "stop": 37.5,
+     "ort": 0.0,
+     "gun_sd": 1.33
     }
    },
    "rejim": {
     "dusus": {
      "gun": 5,
-     "en_iyi3": 2.11,
-     "tumu": 0.9,
-     "fark": 1.22
+     "en_iyi3": 3.16,
+     "tumu": 0.68,
+     "fark": 2.49
     },
     "yatay": {
      "gun": 5,
-     "en_iyi3": 1.4,
-     "tumu": 0.29,
-     "fark": 1.1
+     "en_iyi3": 0.37,
+     "tumu": -0.07,
+     "fark": 0.44
     },
     "yukselis": {
      "gun": 7,
-     "en_iyi3": 0.37,
-     "tumu": -0.58,
-     "fark": 0.95
+     "en_iyi3": 0.5,
+     "tumu": -0.42,
+     "fark": 0.92
     }
    },
    "en_iyi3_fark": {
     "gun": 17,
-    "ort": 1.07,
-    "t": 2.61
+    "ort": 1.24,
+    "t": 2.0
    },
    "ic": {
     "gun": 17,
-    "ort": 0.125,
-    "t": 2.84
+    "ort": 0.128,
+    "t": 3.42
    }
   }
  },
- "ozet": "Yeni model (canlı kuralla eğitilmiş): 17 gün; en iyi 3 işlem başına +1,18%, tümü +0,11%, günlük fark +1,07 puan (t +2,61), sıra korelasyonu +0,125. Eski model (6 Aralık'ta değiştirildi): 8 gün; en iyi 3 işlem başına -1,29%, tümü -0,91%, günlük fark -0,38 puan (t -0,34), sıra korelasyonu -0,111",
- "yontem": "Her günün son taramasındaki model skoru, sonraki 2 işlem gününün 1 saatlik mumlarıyla canlı kuralla sınanır: saatlik kapanış stopun (%2,5) altındaysa stop, saatlik en yüksek +%5 ise hedef, yoksa 2. gün kapanışı; komisyon dahil. Skor sonuçtan önce arşive yazıldığı için ileri testtir. Hisseler aynı gün birbirine bağlı olduğundan istatistik gün bazındadır; birkaç gün anlamlı sonuç vermez. Model 06.12'de canlı kuralla yeniden eğitildi; eski ve yeni modelin günleri ayrı tutulur."
+ "ozet": "Yeni model (canlı kuralla eğitilmiş): 17 gün; en iyi 3 işlem başına +1,25%, tümü +0,00%, günlük fark +1,24 puan (t +2,00), sıra korelasyonu +0,128. Eski model (6 Aralık'ta değiştirildi): 8 gün; en iyi 3 işlem başına -0,23%, tümü -0,89%, günlük fark +0,66 puan (t +0,37), sıra korelasyonu -0,018",
+ "yontem": "Her günün son taramasındaki model skoru, sonraki 2 işlem gününün 1 saatlik mumlarıyla canlı kuralla sınanır: saatlik kapanış stopun (%2) altındaysa stop; +%2,5'tan sonra iz süren stop (zirveden %1, +%5 sonrası %2) ile kârla çıkış, iz başlamazsa 2. gün kapanışı; komisyon dahil. \"Hedef\" sütunu kârla (iz süren stopla) çıkış oranıdır. Skor sonuçtan önce arşive yazıldığı için ileri testtir. Hisseler aynı gün birbirine bağlı olduğundan istatistik gün bazındadır; birkaç gün anlamlı sonuç vermez. Model 06.12'de canlı kuralla yeniden eğitildi; eski ve yeni modelin günleri ayrı tutulur."
 }

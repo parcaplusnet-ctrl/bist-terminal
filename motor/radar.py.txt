@@ -407,7 +407,11 @@ def bist_saatlik(sembol, bas_ts):
     """BIST için TradingView ile aynı saat mumları: 15 dk mumlar saat başına (10:00-11:00 ... 17:00-18:10) toplanır.
     Açılış öncesi (09:30-09:59) 10:00 mumuna, kapanış seansı (18:00-18:10) 17:00 mumuna eklenir.
     Dönen zaman damgası t, mumun kapanışı t+3600 olacak şekilde ayarlıdır (17:00 mumu 18:10'da kapanır)."""
-    M = yahoo_mum(sembol, bas_ts, "15m"); S = {}
+    return _saatlik_topla(yahoo_mum(sembol, bas_ts, "15m"))
+
+def _saatlik_topla(M):
+    """15 dk mumları (t, h, l, c) TradingView saat mumlarına toplar (bist_saatlik ile aynı kural)."""
+    S = {}
     for t, h, l, c in M:
         d = datetime.datetime.fromtimestamp(t, IST); hr = min(max(d.hour, 10), 17)
         k = d.replace(hour=hr, minute=0, second=0, microsecond=0)
@@ -441,8 +445,43 @@ def vade_ts(bitis, piyasa):
     g, ay = bitis.split(".")
     return datetime.datetime(_yil(ay, g), int(ay), int(g), 18, 0, tzinfo=IST).timestamp() if piyasa == "bist" else None
 
-def sonuclandir(r, mumlar, piyasa, giris_alan="giris"):
-    """Giriş tarihinden SONRAKİ günlerin mumlarıyla (giriş günü kapanıştan girildiği için hariç) sonuç belirler."""
+def _iz_sonuc(r, m15, piyasa, gi, an=None):
+    """Çıkış kuralı "iz" (02.01.2027): 15 dk mumlarla. Döner: "Stop" | "Kâr korundu" | "Başarılı" (çıkış >= +%5) | "Başarısız" (iz başlamadan vade doldu) | None (bekliyor).
+    Sıra (her kapanmış 15 dk mumda): iz seviyesi varsa ve en düşük seviyeye değdiyse çık → iz yokken saat sonu kapanışı stopun altındaysa stop → zirveyi güncelle, iz seviyesini yükselt, mum yeni seviyenin altında kapandıysa çık."""
+    an = an or time.time(); st0 = r.get("stop"); bas = tarih_ts(r["tarama"]); vt = vade_ts(r["bitis"], piyasa) if r.get("bitis") else None
+    A = [m for m in m15 if m[0] >= bas and m[0] + 900 <= an]
+    if not A: return None
+    gs_ = lambda t: datetime.datetime.fromtimestamp(t, IST).strftime("%d.%m %H:%M"); sa_ = lambda d: min(max(d.hour, 10), 17)
+    def bitir(cik, t, stop=False):
+        dg = round(cik / gi - 1, 4); r["degisim"] = dg; r["kontrol_fiyat"] = round(cik, 4)
+        if stop: r["sonuc"] = "Stop"; r["stop_tarih"] = gs_(t); r["stop_cikis"] = round(cik, 4); return "Stop"
+        r["kar_koruma"] = {"fiyat": round(cik, 4), "zaman": gs_(t), "tur": "iz süren stop", "zirve": round(mx / gi - 1, 4)}
+        if dg >= 0.05: r["sonuc"] = "Başarılı"; r["hedef_tarih"] = gs_(t); return "Başarılı"
+        r["sonuc"] = "Kâr korundu"; return "Kâr korundu"
+    mx = gi; lvl = None; ekg = set()
+    for n, (t, h, l, c) in enumerate(A):
+        d = datetime.datetime.fromtimestamp(t, IST)
+        if vt and t >= vt:
+            if lvl is None:   # vade doldu, iz hiç başlamadı: vade kapanışından çıkış (eski "süre doldu")
+                son = A[n - 1][3] if n else c; r["degisim"] = round(son / gi - 1, 4); r["kontrol_fiyat"] = round(son, 4); r["sonuc"] = "Başarısız"; return "Başarısız"
+            ekg.add(d.date())
+            if len(ekg) > IZ["ek_gun"]: return bitir(A[n - 1][3], A[n - 1][0])   # uzatılmış süre de doldu: son kapanıştan çık
+        nx = A[n + 1] if n + 1 < len(A) else None; nd = datetime.datetime.fromtimestamp(nx[0], IST) if nx else None
+        saat_sonu = (sa_(nd) != sa_(d) or nd.date() != d.date()) if nd else ((d.minute == 45 and d.hour < 17) or d.hour >= 18)
+        if lvl is not None and l <= lvl: return bitir(min(lvl, h) * (1 - IZ["kayma"]), t)
+        if lvl is None and st0 and saat_sonu and c < st0: return bitir(c, t, stop=True)
+        mx = max(mx, h)
+        if mx >= gi * (1 + IZ["tetik"]):
+            lvl = max(lvl or 0, mx * (1 - (IZ["mesafe2"] if mx >= gi * (1 + IZ["tetik2"]) else IZ["mesafe"])))
+            if c < lvl: return bitir(c, t)
+    r["iz"] = {"aktif": lvl is not None, "zirve": round(mx / gi - 1, 4), "seviye": round(lvl, 4) if lvl else None, "seviye_yuzde": round(lvl / gi - 1, 4) if lvl else None}
+    if lvl is None and r.get("bitis") and bitis_gecti(r["bitis"], piyasa):
+        r["sonuc"] = "Başarısız"; return "Başarısız"
+    return None
+
+def sonuclandir(r, mumlar, piyasa, giris_alan="giris", m15=None):
+    """Giriş tarihinden SONRAKİ günlerin mumlarıyla (giriş günü kapanıştan girildiği için hariç) sonuç belirler.
+    m15 verilir ve kayıt "cikis_kural": "iz" taşırsa çıkış _iz_sonuc ile belirlenir (02.01.2027); aksi halde eski kural (saatlik kapanış stopu, +%5 hedef)."""
     gi = r.get(giris_alan) or r.get("fiyat"); st = r.get("stop"); hed = gi * 1.05; bas = tarih_ts(r["tarama"])
     M = [m for m in mumlar if m[0] >= bas]  # seçim anından sonra açılan saatlik mumlar
     vt = vade_ts(r["bitis"], piyasa) if r.get("bitis") else None
@@ -458,6 +497,10 @@ def sonuclandir(r, mumlar, piyasa, giris_alan="giris"):
         if max(h for h, c in gunler[gd]) >= hed: g = "Başarılı"; break
         if st and gunler[gd][-1][1] <= st: g = "Stop"; break
     r["golge_kapanis_stop"] = g or ("Başarısız" if r.get("bitis") and bitis_gecti(r["bitis"], piyasa) else "Bekliyor")
+    if m15 and r.get("cikis_kural") == "iz":
+        M2 = [m for m in mumlar if m[0] >= bas]   # iz etkinken vade sonrası da izlenir: en yüksek/en düşük tüm süreyi kapsar
+        if M2: r["max_degisim"] = round(max(m[1] for m in M2) / gi - 1, 4); r["min_degisim"] = round(min(m[2] for m in M2) / gi - 1, 4); r["degisim"] = round(M2[-1][3] / gi - 1, 4); r["kontrol_fiyat"] = round(M2[-1][3], 4)
+        return _iz_sonuc(r, m15, piyasa, gi)
     # Stop kuralı (kullanıcı talimatı 09.11): stop yalnızca 1 SAATLİK MUM stopun ALTINDA KAPANIRSA geçerlidir.
     # Fiyat gün içinde stopun altına inip saatlik mum stop üzerinde kapanırsa stop sayılmaz (iğne). Henüz kapanmamış son mum sayılmaz.
     # BIST saat mumları tam saatte başlar (10:00-11:00 ...); seçimden önce başlamış mum değerlendirilmez. Bu yüzden 10:16 taramasında stop olamaz, ilk karar 11:00 mumu kapanınca verilir.
@@ -486,10 +529,12 @@ def cmd_kontrol(a):
             if not r.get("tarama"):
                 r["tarama"] = V.get("kripto", {}).get("tarama", "") if ad == "kripto" else ""
             try:
-                mum = bist_saatlik(r["kod"] + ek, tarih_ts(r["tarama"]) - 3600) if ek == ".IS" else yahoo_mum(r["kod"] + ek, tarih_ts(r["tarama"]) - 3600)
+                m15 = None
+                if ek == ".IS": m15 = yahoo_mum(r["kod"] + ek, tarih_ts(r["tarama"]) - 3600, "15m"); mum = _saatlik_topla(m15)
+                else: mum = yahoo_mum(r["kod"] + ek, tarih_ts(r["tarama"]) - 3600)
             except Exception as e:
                 print("veri yok", r["kod"], e); continue
-            s = sonuclandir(r, mum, pz, ga)
+            s = sonuclandir(r, mum, pz, ga, m15=m15)
             if s: deg.append({"grup": ad, "kod": r["kod"], "tarama": r["tarama"], "sonuc": s, "giris": r.get(ga), "stop": r.get("stop"), "degisim": r.get("degisim"), "max_degisim": r.get("max_degisim")})
             time.sleep(.4)
     json.dump(V, open(a.veri, "w"), ensure_ascii=False)
@@ -649,7 +694,7 @@ def _lab_agirlik():
     try: return float(json.load(open("rules.json", encoding="utf-8")).get("lab_agirlik", 0.05))
     except Exception: return 0.05
 
-PORTFOY_MAX = 10   # sanal portföy üst sınırı (kullanıcı kuralı). Takip için elle sayı sınırı yoktur: sınırları model öğrenir (gunluk_n, kademe_yuzde)
+PORTFOY_MAX = 5   # 02.01.2027 kullanıcı kararı: aynı anda en fazla 5 hisse, hisse başına kasanın %20'si ve en çok 20.000 TL (kasa.pozisyon_orani 0,2, kasa.pozisyon_max_tl 20000): paranın tamamı çalışır. Önceki: 10 pozisyon, %10.
 
 GOLGE_GUN_MAX = 3; GOLGE_ACIK_MAX = 6
 
@@ -667,7 +712,7 @@ def _golge(V, B, KK, MJ, BAN, tarih, bitis):
         if bn + len(yeni) >= GOLGE_GUN_MAX or len(acik) + len(yeni) >= GOLGE_ACIK_MAX: break
         s = tum[kod]
         if not s.get("stop") or not s.get("fiyat"): continue
-        yeni.append({"tarama": tarih, "kod": kod, "giris": s["fiyat"], "stop": s["stop"], "bitis": bitis, "model": sk, "model_olcu": (MJ or {}).get("olcu", 1), "radar_puan": s.get("puan"), "radar_uygun": bool(s.get("uygun")),
+        yeni.append({"tarama": tarih, "kod": kod, "cikis_kural": "iz", "giris": s["fiyat"], "stop": s["stop"], "bitis": bitis, "model": sk, "model_olcu": (MJ or {}).get("olcu", 1), "radar_puan": s.get("puan"), "radar_uygun": bool(s.get("uygun")),
                      "radar_neden": (s.get("sebep") or "")[:140], "derinlik": s.get("derinlik"), "kontrol": None, "kontrol_fiyat": None, "degisim": None, "max_degisim": None, "min_degisim": None,
                      "hedef_tarih": None, "stop_tarih": None, "sonuc": "Bekliyor", "hata": None})
     L.extend(yeni); G["kayitlar"] = L[-300:]
@@ -726,7 +771,7 @@ def _model_secim(a, B, V, KK, MJ, K, BAN, ACIK0, SECA, tarih, ban_elenen):
         if hp < 0: HO[kod] = {"ts": an_, "tarih": tarih, "neden": str(k.get("haber", ""))[:200]}; el("olumsuz KAP/haber"); continue
         if kod in HO: el("olumsuz KAP/haber (kayıtlı %s)" % HO[kod].get("tarih")); continue
         s = dict(s); s["pk"] = dict(s.get("pk") or {}); s["pk"]["KAP"] = hp; s["haber"] = k.get("haber", ""); s["model"] = sk; s["sira"] = sira[kod]; s["model_lab"] = sk
-        # 07.12: stop, modelin eğitildiği kuralla aynı (sabit %2,5; saatlik kapanış). Radarın hisseye özel daha dar stopu model kuralıyla uyumsuzdu.
+        # 07.12: stop, modelin eğitildiği kuralla aynı (sabit STOP_TAVAN, 02.01'den beri %2; saatlik kapanış). Radarın hisseye özel daha dar stopu model kuralıyla uyumsuzdu.
         s["stop"] = round(s["fiyat"] * (1 - STOP_TAVAN), 4); s["stop_yuzde"] = -STOP_TAVAN; s["stop_neden"] = "model kuralı (sabit, saatlik kapanış)"; s["hedef"] = round(s["fiyat"] * 1.05, 4)
         gecen.append(s)
     secim_saati = simdi().hour in SECA["saat"] and simdi().strftime("%Y-%m-%d") not in YARIM["bist"]
@@ -847,7 +892,7 @@ def cmd_adaylar(a):
         if s.get("sektor_lab"): p["sektor_lab"] = s["sektor_lab"]
         if s.get("hareket"): p["hareket"] = s["hareket"]; p["neden"] = "Hareket laboratuvarı kuralı eşleşti (" + ", ".join(s["hareket"]) + "). " + p["neden"]
         p["kap" if a.piyasa == "bist" else "haber"] = s["haber"]; picks.append(p)
-        hist.append({"trend_devam": bool(p.get("trend_devam")), "model": hist_model, "model_olcu": ((MJ or {}).get("olcu", 1) if hist_model is not None else None), "tarama": tarih, "kod": s["kod"], "giris": s["fiyat"], "stop": s["stop"], "bitis": bitis, "kontrol": None, "kontrol_fiyat": None, "degisim": None,
+        hist.append({"trend_devam": bool(p.get("trend_devam")), "cikis_kural": "iz", "model": hist_model, "model_olcu": ((MJ or {}).get("olcu", 1) if hist_model is not None else None), "tarama": tarih, "kod": s["kod"], "giris": s["fiyat"], "stop": s["stop"], "bitis": bitis, "kontrol": None, "kontrol_fiyat": None, "degisim": None,
                      "max_degisim": None, "min_degisim": None, "hedef_tarih": None, "stop_tarih": None, "sonuc": "Bekliyor", "hata": None, "lab_skor": (s.get("lab") or {}).get("skor", 0), "hareket": s.get("hareket") or [], "sektor_lab": s.get("sektor_lab"),
                      "likit_mn": s.get("likit_mn"), "kapasite_tl": s.get("kapasite_tl"), "derinlik": s.get("derinlik")})
     izl = [{"kod": s["kod"], "fiyat": s["fiyat"], "skor": s["puan"], "model": s.get("model"), "neden": (s.get("kk_neden") or "eşik üstü, ilk 10 dışında") + ": " + (", ".join(s["why"][:2]) or s["sebep"]) + (f"; {s['haber']}" if s["haber"] else "")} for s in izle]
@@ -1210,7 +1255,7 @@ def _dm(s):
 
 def cmd_kasa(a):
     """Sanal kasa: history kayitlarindaki sonuc ve fiyatlara gore acik pozisyonlari gunceller (satis), yeni secimleri alir.
-    Kural: pozisyon = alim anindaki guncel toplam kasa degerinin %10'u (bilesik), en fazla 10 pozisyon, alim yalniz 10:00-18:00 taramalarinda, komisyon %0,1 (alis+satis).
+    Kural (02.01.2027): pozisyon = alim anindaki guncel toplam kasa degerinin %20'si, en cok 20.000 TL (kasa.pozisyon_orani, kasa.pozisyon_max_tl), en fazla 5 pozisyon (PORTFOY_MAX), alim yalniz 10:00-18:00 taramalarinda, komisyon %0,1 (alis+satis).
     Cikis fiyati: hedef -> hedef; stop -> stop_cikis (yoksa kontrol_fiyat); kar korundu -> kar_koruma.fiyat; sure doldu/erken -> kontrol_fiyat."""
     d = json.load(open(a.veri)); K = d.get("kasa")
     for x_ in d.get("learning", []):  # öğrenme madde numaraları her zaman sayı (metin gelirse düzeltilir)
@@ -1234,12 +1279,13 @@ def cmd_kasa(a):
         r_ = H.get((p_["kod"], p_["tarama"])) or {}
         f_ = r_.get("kontrol_fiyat") if r_.get("kontrol_fiyat") is not None else (p_["giris"] * (1 + r_["degisim"]) if r_.get("degisim") is not None else None)
         if f_ is not None: p_["deger"] = round(p_["adet"] * f_, 2)
+        if (r_.get("iz") or {}).get("aktif") and r_["iz"].get("seviye"): p_["stop"] = r_["iz"]["seviye"]; p_["iz"] = {"zirve": r_["iz"].get("zirve"), "seviye_yuzde": r_["iz"].get("seviye_yuzde")}   # 02.01: iz süren stop etkin: gösterilen stop, yükselen iz seviyesidir
     olaylar = []
     for p_ in K["acik"]:
         r = H.get((p_["kod"], p_["tarama"]))
         if r and r["sonuc"] != "Bekliyor":
             sn = r["sonuc"]
-            if sn == "Başarılı": cik, tur, zaman = p_["hedef"], "hedef", r.get("hedef_tarih") or r.get("kontrol")
+            if sn == "Başarılı": cik, tur, zaman = ((r.get("kar_koruma") or {}).get("fiyat") if r.get("cikis_kural") == "iz" else None) or p_["hedef"], "hedef", r.get("hedef_tarih") or r.get("kontrol")
             elif sn == "Stop": cik, tur, zaman = r.get("stop_cikis") or r.get("kontrol_fiyat") or p_["stop"], "stop", r.get("stop_tarih") or r.get("kontrol")
             elif sn == "Kâr korundu":
                 kk = r.get("kar_koruma") or {}; cik = kk.get("fiyat") or r.get("kontrol_fiyat"); tur, zaman = "kâr korundu", kk.get("zaman") or r.get("kontrol")
@@ -1266,7 +1312,7 @@ def cmd_kasa(a):
             if ilk_ and saat < 720: hareket.append({"islem": "atlandı", "kod": x["kod"], "tarama": x["tarama"], "neden": "ilk kez seçilen hisse 10:00-11:59 arası alınmaz (canlı veride isabet %40, stop %52)"}); continue
             if any(p_["kod"] == x["kod"] for p_ in K["acik"]): hareket.append({"islem": "atlandı", "kod": x["kod"], "tarama": x["tarama"], "neden": "zaten açık pozisyon"}); continue
             if len(K["acik"]) >= PORTFOY_MAX: hareket.append({"islem": "takipte", "kod": x["kod"], "tarama": x["tarama"], "neden": "portföy dolu, alım kararı verilmedi: takipte bekliyor (daha iyi olursa değiştirilir)"}); continue
-            eq = K["nakit"] + sum((q.get("deger") or q.get("maliyet") or 0) for q in K["acik"]); poz = round(eq * K.get("pozisyon_orani", .1), 2)  # bilesik: guncel toplam degerin %10'u
+            eq = K["nakit"] + sum((q.get("deger") or q.get("maliyet") or 0) for q in K["acik"]); poz = round(min(eq * K.get("pozisyon_orani", .1), K.get("pozisyon_max_tl") or 1e18), 2)  # bilesik: guncel toplam degerin %10'u
             kap = x.get("kapasite_tl")  # likidite kapasitesi: pozisyon günlük cironun %1'ini aşmaz; sığ hisse alınmaz
             if x.get("derinlik") == "Sığ": hareket.append({"islem": "atlandı", "kod": x["kod"], "tarama": x["tarama"], "neden": "sığ hisse (günlük ciro eşik altı)"}); continue
             kisit = bool(kap and poz > kap)
@@ -1306,7 +1352,7 @@ def cmd_kasa(a):
                 if hw and hw.get("sonuc") == "Bekliyor": hw["sonuc"] = "Erken kapandı"; hw["kontrol_fiyat"] = fw; hw["degisim"] = round(fw / w["giris"] - 1, 4)
                 h = {"kod": w["kod"], "tarama": w["tarama"], "adet": w["adet"], "giris": w["giris"], "cikis": fw, "tur": "değiştirildi", "alindi": w.get("alindi"), "maliyet": w["maliyet"], "kar_tl": kt, "kar_yuzde": round(kt / w["maliyet"], 4), "kapanis": zm_ if (zm_ := hm_.strftime("%d.%m %H:%M")) else ""}
                 K["kapanan"].append(h); hareket.append(dict(h, islem="sat", neden=f"takipteki {r_['kod']} (skor {SK[r_['kod']]}) portföydeki {w['kod']} (skor {SK[w['kod']]}) hissesinden daha iyi"))
-            eq = K["nakit"] + sum((q.get("deger") or q.get("maliyet") or 0) for q in K["acik"]); poz = round(eq * K.get("pozisyon_orani", .1), 2)
+            eq = K["nakit"] + sum((q.get("deger") or q.get("maliyet") or 0) for q in K["acik"]); poz = round(min(eq * K.get("pozisyon_orani", .1), K.get("pozisyon_max_tl") or 1e18), 2)
             kap = r_.get("kapasite_tl"); kisit = bool(kap and poz > kap)
             if kisit: poz = float(kap)
             adet = int(poz / (fy * (1 + kom))); mal = round(adet * fy * (1 + kom), 2)
@@ -1501,7 +1547,11 @@ def _oz_ozellikler(M, extra=(), canli=False, bas=None):
     return out
 
 # ---------------------------------------------------------------- Kalite kapısı (öğrenilmiş sıralama modeli, MOTOR.md §16)
-STOP_TAVAN = 0.025   # 17.11: %3 → %2,5 (ileri doğru test: sabit %2-2,5 stop, %3'e göre işlem başına ortalama getiriyi artırıyor; MOTOR.md §16). Veri destekledikçe adım adım daraltılır, alt sınır %1.
+# 02.01.2027 çıkış kuralı "iz" (kullanıcı kararı; MOTOR.md "02.01 Stop ve çıkış"): sabit +%5 satışı kalktı. Fiyat +%2,5'a ulaşınca iz süren stop başlar: zirvenin %1 altı;
+# zirve +%5'i geçince mesafe %2'ye açılır (büyük yürüyüş erken kesilmesin). İz etkinken vade dolsa da pozisyon taşınır (vadeden sonra en çok 8 işlem günü). İz başlamadan önce eski kural: saatlik kapanış stopu.
+# İz seviyesi 15 dk mumlarla izlenir; seviyeye değince o seviyeden (kayma payıyla) çıkılır. Yalnız "cikis_kural": "iz" taşıyan kayıtlara uygulanır (02.01 öncesi açık kayıtlar eski kuralla sonuçlanır).
+IZ = {"tetik": 0.025, "mesafe": 0.01, "tetik2": 0.05, "mesafe2": 0.02, "ek_gun": 8, "kayma": 0.0015}
+STOP_TAVAN = 0.02   # 02.01.2027: %2,5 → %2 (MOTOR.md "02.01 Stop denetimi": sistemin 316 gerçek seçimi 15 dk mumlarla yeniden oynatıldı; saatlik kapanış onayı korunarak seviye %2 olunca işlem başına +0,13 puan, model seçimlerinde +0,34; değdiği an satış, 15-30 dk onayı, sert stop ve daha geniş stop hepsi daha kötü). 17.11: %3 → %2,5. Alt sınır %1; %2 altı sınamada ek kazanç vermedi.
 
 _SERI = {}
 def _oz_seri(M):

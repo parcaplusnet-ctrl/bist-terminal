@@ -417,3 +417,28 @@ Kullanıcı talebi (25.12): "Sistemi baştan sona analiz et, hatalar varsa gider
 
 - 2027 listesi, Borsa İstanbul'un 2027 tatil duyurusunu aktaran haberlerle karşılaştırıldı (resmî site bu ortamdan açılmıyor). Tam gün kapalı 11 gün: 01.01, 09-11.03 (Ramazan Bayramı), 23.04, 17-19.05 (Kurban Bayramı, 15-16.05 hafta sonu), 15.07, 30.08, 29.10. Motor ve sayfadaki liste bununla aynı.
 - Yarım gün 2 gün: 08.03 ve 28.10 (seans öğlen kapanır). `YARIM` eklendi: bu günlerde seçim saatleri kapanıştan sonraya düştüğü için yeni seçim yapılmaz; gün işlem günü sayılmaya devam eder.
+
+## 02.01.2027 Stop ve çıkış kuralı: stop %2, sabit +%5 satışı yerine iz süren stop (kullanıcı kararı)
+
+**Neden.** Kasa 50 günde +%3,4 yaptı; aynı sürede aylık %3 faiz +%5,05 getirirdi. 37 stopun ortalama kaybı -%4,07 idi (stop seviyesi %2,5), kazananlar ise +%5'te satılıyordu (ISCTR, ASELS gibi yürüyen hisselerde kârın çoğu masada kaldı). Kullanıcı: "kâr marjını %2,5'a çekelim, %2,5'a gelen hisseyi satmak yerine iz süren stopla takip edelim".
+
+**Sınama.** Sistemin gerçek seçimleri (history 316 + gölge 36 kayıt) Yahoo 15 dk mumlarıyla yeniden oynatıldı (canlı sonuçla uyum 300/304). İşlem başına net getiri, komisyon dahil:
+- Canlı kural (saatlik kapanış stopu %2,5, hedef +%5): +%0,46. Saatlik kapanış %2,0: +%0,60 (fark +0,13, t 2,3; Aralık model seçimlerinde +0,34, t 3,1). %3 ve üstü daha kötü; %2 altı ek kazanç vermiyor. Bir yıllık saatlik veride 212 bin hisse-günde de yön aynı (dar stop az farkla iyi, geniş stop belirgin kötü).
+- Fiyat stopa DEĞDİĞİ AN satış (%1,5-%5), 15 ve 30 dk kapanış onayı, ek sert stop (%3,5-%7), başabaş stopu: hepsi canlı kuraldan kötü ya da farksız (değdiği an satışta stop oranı %46 → %56, hedef %45 → %37). Stop kaybını büyüten saatlik kapanışı beklemek ama bekleme iğnelerde kurtarıyor; net etkisi olumlu.
+- Sabit hedef +%2,5: kârlı işlem %48 → %62 ama işlem başına +%0,22 (fark -0,38, t -2,6). Tek başına uygulanmadı.
+- İz süren stop (+%2,5'ta başlar, zirveden %1; +%5 sonrası %2; iz etkinken vade +8 gün): +%0,95 (fark +0,36, t 1,6), kârlı işlem %48 → %59, stop %48 → %37. Dönemlere göre fark: 06-12 Kasım +0,07, 13-20 Kasım +1,00, Aralık model seçimleri +0,13, kasanın son 34 seçimi +0,50. Hiçbir dönemde eski kuraldan kötü değil; kazanç trendli dönemlerde büyük, istatistik henüz kesin değil.
+- Örnekler (eski → yeni): ISCTR 21.12 +%4,8 → +%16,6; ASELS 28.12 +%4,8 → +%6,5; UFUK 24.12 -%3,0 → -%2,5.
+
+**Kural (radar.py `STOP_TAVAN = 0.02`, `IZ`, `_iz_sonuc`).**
+1. Stop: alışın %2 altı; kapanmış 1 saatlik mum bu seviyenin altında kapanırsa o kapanıştan satılır (iğne sayılmaz). Yalnız iz başlamadan önce geçerlidir.
+2. Fiyat +%2,5'a ulaşınca satılmaz; iz süren stop başlar: zirvenin %1 altı. Zirve +%5'i geçince mesafe %2 olur. Seviye yalnız yükselir. 15 dk mumda fiyat seviyeye değerse o seviyeden (binde 1,5 kayma payıyla) satılır.
+3. İz başlamadıysa vade 2 işlem günü (kapanıştan çıkış, "süre doldu"). İz etkinse vade dolsa da pozisyon taşınır, vadeden sonra en çok 8 işlem günü.
+4. Sonuç adları: stop → "Stop"; iz süren stopla çıkış +%5 ve üstüyse "Başarılı", altındaysa "Kâr korundu" (`kar_koruma: {fiyat, zaman, tur, zirve}`); `degisim` gerçekleşen çıkış yüzdesidir. Kasa "Başarılı"da da gerçek çıkış fiyatını kullanır. Açık kayıtta `iz: {aktif, zirve, seviye, seviye_yuzde}` tutulur; kasadaki açık pozisyonun "stop"u etkin iz seviyesidir.
+5. Yalnız `cikis_kural: "iz"` taşıyan kayıtlara uygulanır (02.01'den sonraki seçimler, history ve gölge). Önceki açık kayıtlar (BTCIM 30.12) eski kuralla sonuçlanır. ABD ve kripto eski kuraldadır.
+6. `kontrol` komutu BIST kayıtları için 15 dk mumları bir kez indirir, saatlik mumları onlardan toplar (`_saatlik_topla`).
+
+**Model ve ölçümler.** `egit.py` etiketi aynı kuralı saatlik mumlarla benzetir (`oyna_iz`, ölçü 4); eski sabit hedef kuralı "çıkış kıyası" tablosunda ölçülmeye devam eder. `model_canli.py` de aynı kuralı kullanır; iz etkin olup henüz kapanmamış hisseler kilitlenen iz seviyesinden sayılır (geçici). "Hedef" sütunları artık "kârla çıkış" anlamındadır. Öğrenme aşaması kuralı, kalite kapısı eşiği ve yasaklı liste DEĞİŞMEDİ; sayaç aynı kayıtlarla sürer.
+
+**Gerçek işlemde.** Kural, aracı kurumda "iz süren stop" emriyle uygulanabilir; sanal kasa 15 dk mumlarla aynı şeyi geriye dönük hesaplar. Sistem saatte bir çalıştığı için çıkışlar sayfaya en geç bir saat gecikmeyle düşer, fiyat ise iz seviyesidir.
+
+**Açık kalanlar.** Boştaki nakde para piyasası fonu getirisi ve günde 3 hisseye kadar alım (canlı sınamada ilk 3: işlem başına +%1,18) ayrıca ele alınacak.

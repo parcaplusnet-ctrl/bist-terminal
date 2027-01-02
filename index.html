@@ -397,18 +397,18 @@ tr.grp td{background:rgba(226,208,170,.05);color:var(--acc);font:600 12px var(--
   </div>
   <div class="sh" style="border-top:1px solid var(--line)"><h2 style="font-size:14px">Kapanan işlemler</h2><p id="ksHT">—</p></div>
   <div class="tw kay ksKW" tabindex="0" aria-label="Kapanan işlemler, kaydırılabilir"><table id="ksH"></table></div>
-  <div class="note">Kasa gerçek para değildir: 100.000 ₺ ile başlayan sanal bir portföy, sistemin seçimlerini kendi kurallarıyla sınar. Her yeni seçime kasanın %10'u yatırılır, en fazla 10 pozisyon açılır. Alım yalnızca seans saatlerinde yapılır. Hedefte (+%5) ya da stopta satılır, komisyon dahildir.</div>
+  <div class="note">Kasa gerçek para değildir: 100.000 ₺ ile başlayan sanal bir portföy, sistemin seçimlerini kendi kurallarıyla sınar. Her yeni seçime 20.000 ₺ yatırılır, aynı anda en fazla 5 pozisyon açılır; böylece paranın tamamı çalışabilir. Alım yalnızca seans saatlerinde yapılır. Stopta (saatlik kapanış -%2) ya da iz süren stopla (kâr +%2,5'u geçtikten sonra zirvenin %1-2 altı) satılır, komisyon dahildir.</div>
  </section>
  </div>
 
  <div class="view" data-view="secim" hidden>
- <div class="vh"><h2>Seçimler</h2><p>Sistemin takibe aldığı hisseler ve sonuçları. Her seçim için hedef +%5, stop -%2,5, süre 2 işlem günüdür.</p></div>
+ <div class="vh"><h2>Seçimler</h2><p>Sistemin takibe aldığı hisseler ve sonuçları. Stop: saatlik mum alışın %2 altında kapanırsa satılır. Kâr: fiyat +%2,5'a ulaşınca satılmaz, iz süren stop başlar (zirvenin %1 altı, +%5'ten sonra %2 altı) ve hisse yükseldikçe stop da yükselir. İz başlamazsa süre 2 işlem günüdür.</p></div>
 
 
  <section class="kpis" aria-label="Özet">
   <div class="k"><small>Takibe alınan</small><b id="kAll">—</b><em id="kAllL">toplam seçim</em></div>
   <div class="k"><small>Takipte</small><b id="kOpen" style="color:var(--acc)">—</b><em id="kOpenL">açık seçim</em></div>
-  <div class="k"><small>Hedefe ulaştı</small><b id="kHit" class="up">—</b><em>+%5 gördü</em></div>
+  <div class="k"><small>Hedefe ulaştı</small><b id="kHit" class="up">—</b><em>+%5 ve üstü</em></div>
   <div class="k"><small>Stop</small><b id="kStop" class="dn">—</b><em>stopta kapandı</em></div>
   <div class="k"><small>Süresi doldu</small><b id="kExp" style="color:var(--warn)">—</b><em>ne hedef ne stop</em></div>
   <div class="k"><small>Genel isabet</small><b id="kRate">—</b><em id="kRateL">sonuçlananlar</em></div>
@@ -836,7 +836,7 @@ function hrkLab(H){const sek=$("hrkSek");if(!sek)return;if(!H){sek.hidden=true;r
 function ozLab(O){if(!O)return;const m=(O.model||{}).ileri_test||{};txt($("ozTag"),`eğitim ${(O.model||{}).egitim||"—"}`);{const ck=(O.model||{}).canli_kiyas,KQ=(D&&D.kalite_kapisi)||{},dg=KQ.dogrulama||{},vg=v=>v==null?"—":(v>0?"+":"")+String(v).replace(".",",")+"%";
   if(KQ.olcu>=2){txt($("ozM10L"),"Model en iyi 3 · işlem başına net");txt($("ozM10"),vg(dg.ev));$("ozM10").className=cls(dg.ev);
    txt($("ozTab"),`hedef %${String(dg.hedef).replace(".",",")} · stop %${String(dg.stop).replace(".",",")} · taban ${vg(KQ.taban_ev)}`+(KQ.test_gun?` · ${KQ.test_gun} gün ileri test`:"")+(ck?` · CANLI isabet ${P0(ck.isabet)} (n=${ck.n})`:""));
-   $("ozTab").title="İleri doğru test, canlı kuralla: saatlik kapanış stopu %2,5, +%5 hedef, 2 işlem günü, komisyon dahil. Taban: aynı günlerde alınabilir tüm hisselerin ortalaması. "+(ck?ck.not||"":"")}
+   $("ozTab").title="İleri doğru test, canlı kuralla: saatlik kapanış stopu %2, +%2,5 sonrası iz süren stop, komisyon dahil. Taban: aynı günlerde alınabilir tüm hisselerin ortalaması. "+(ck?ck.not||"":"")}
   else{txt($("ozM10L"),"Model · eski ölçü");txt($("ozM10"),"—");txt($("ozTab"),"model canlı kuralla yeniden eğitiliyor"+(ck?` · CANLI isabet ${P0(ck.isabet)} (n=${ck.n})`:""))}}
  if(LC&&(LC.ozellikler||[]).length)return;const S={kullaniliyor:["Kullanılıyor","ok"],test:["Test","new"],elendi:["Elendi","bad"]};
  table($("ozT"),[["Özellik","l"],["Durum","l"],"+%5 oranı","Stop oranı","Fark (puan)","Örnek"],(O.ozellikler||[]).slice().sort((a,b)=>(b.fark??-9)-(a.fark??-9)).map(o=>r=>{cell(r,o.aciklama||o.ad,"l wrapt");const s=S[o.durum]||[o.durum,""];cell(r,el("span","ch "+s[1],s[0]),"l");cell(r,P0(o.oran),"num");cell(r,P0(o.stop),"num");cell(r,F0(o.fark),"num "+cls(o.fark));cell(r,o.ornek==null?"—":o.ornek.toLocaleString("tr-TR"),"num")}))}
@@ -973,8 +973,8 @@ let MC=null;
 function mkCiz(){if(!MC||!$("mkT"))return;const B=MC.bantlar||{},F=MC.en_iyi3_fark,I=MC.ic||{};
  txt($("mkTag"),`${MC.aktif?(MC.aktif==="eski"?"tablo: eski model · ":"tablo: yeni model · "):""}${MC.gun||0} gün sonuçlandı${MC.bekleyen?` · ${MC.bekleyen} gün bekliyor`:""} · ${MC.zaman||""}`);
  const O=["en iyi 1","en iyi 3","en iyi 5","en iyi 10","alt yarı","tümü"].filter(k=>B[k]);
- if(!O.length){table($("mkT"),[["Dilim","l"],"Gün","Örnek","Hedef %5","Stop %2,5","Ort. getiri"],[]);table($("mkG"),[["Gün","l"]],[]);txt($("mkN"),(MC.durum||"Henüz sonuçlanan gün yok.")+" Model skoru her taramada arşive yazılıyor; ilk sonuç skorun yazıldığı günden sonraki 2 işlem günü tamamlanınca gelir.");return}
- table($("mkT"),[[(MC.aktif==="eski"?"Eski model":"Yeni model")+" · skor dilimi","l"],"Gün","Örnek","Hedef %5","Stop %2,5","Ort. getiri"],O.map(k=>r=>{const b=B[k];cell(r,k,"l");cell(r,b.gun,"num");cell(r,b.n,"num");cell(r,pc(b.hedef),"num");cell(r,pc(b.stop),"num");cell(r,f2(b.ort),"num "+cls(b.ort))}));
+ if(!O.length){table($("mkT"),[["Dilim","l"],"Gün","Örnek","Kârla çıkış","Stop","Ort. getiri"],[]);table($("mkG"),[["Gün","l"]],[]);txt($("mkN"),(MC.durum||"Henüz sonuçlanan gün yok.")+" Model skoru her taramada arşive yazılıyor; ilk sonuç skorun yazıldığı günden sonraki 2 işlem günü tamamlanınca gelir.");return}
+ table($("mkT"),[[(MC.aktif==="eski"?"Eski model":"Yeni model")+" · skor dilimi","l"],"Gün","Örnek","Kârla çıkış","Stop","Ort. getiri"],O.map(k=>r=>{const b=B[k];cell(r,k,"l");cell(r,b.gun,"num");cell(r,b.n,"num");cell(r,pc(b.hedef),"num");cell(r,pc(b.stop),"num");cell(r,f2(b.ort),"num "+cls(b.ort))}));
  table($("mkG"),[["Gün","l"],["Model","l"],"Puanlanan","En iyi 1","En iyi 3","Tümü","Sıra korelasyonu"],(MC.gunler||[]).slice().reverse().map(g=>r=>{cell(r,g.gun+" "+(g.saat||""),"l");cell(r,g.model||"eski","l");cell(r,g.puanlanan,"num");if(g.durum!=="sonuçlandı"){const c=cell(r,g.durum,"l wrapt");c.colSpan=4;return}
   cell(r,f2(g["en iyi 1"].ort),"num "+cls(g["en iyi 1"].ort));cell(r,f2(g["en iyi 3"].ort),"num "+cls(g["en iyi 3"].ort));cell(r,f2(g["tümü"].ort),"num "+cls(g["tümü"].ort));cell(r,f2(g.ic),"num "+cls(g.ic))}));
  txt($("mkN"),(MC.ozet?MC.ozet+". ":"")+(F&&F.t!=null?`En iyi 3 ile tümü arasındaki günlük fark t değeri ${num(F.t)} (2 üstü anlamlı). `:"")+(I.ort!=null?`Ortalama günlük sıra korelasyonu ${f2(I.ort)} (${I.gun} gün). `:"")+(MC.rejim&&Object.keys(MC.rejim).length?"Rejim bazında en iyi 3 eksi tümü (günlük ortalama getiri farkı): "+Object.entries(MC.rejim).map(([k,v])=>`${{dusus:"düşüş",yatay:"yatay",yukselis:"yükseliş"}[k]||k} ${f2(v.fark)} (${v.gun} gün)`).join(", ")+". ":"")+(MC.yontem||""))}
@@ -1645,7 +1645,7 @@ const TUR=[
  [".meta","Durum çubuğu","Son tarama saati, fiyatların güncellenme saati (15 dakika gecikmeli) ve bir sonraki tarama burada. Tarama sürerken canlı tarama paneli açılır. Ses düğmesi açıkken yeni alım (yumuşak, çan gibi yükselen ton), satış/hedef (acil uyarı) ve stop (daha sert siren) farklı seslerle duyurulur; düğmeye basınca üçü örnek çalar."],
  [".vnav","Üç görünüm","Sayfa üç bölümdür. Özet: sistemin durumu ve sanal kasa. Seçimler: takipteki hisseler ve sonuçları. Öğrenme: sistemin kendini nasıl sınadığı. Telefonda bu çubuk ekranın altındadır."],
  ["#hero","Durum paneli","Üç soruya tek bakışta yanıt: sistem öneri verecek kadar kanıt topladı mı, piyasa şu an yeni seçime uygun mu ve model şu an hangi hisseleri öne çıkarıyor. Hisse koduna dokununca ayrıntı penceresi açılır."],
- ["#kasaC .kasa","Kasa · sanal portföy","100.000 ₺ ile başlayan sanal portföy. Her yeni seçime kasanın güncel değerinin %10'u yatırılır (bileşik getiri), en fazla 10 pozisyon açılır, komisyon dahildir."],
+ ["#kasaC .kasa","Kasa · sanal portföy","100.000 ₺ ile başlayan sanal portföy. Her yeni seçime 20.000 ₺ yatırılır, aynı anda en fazla 5 pozisyon açılır, komisyon dahildir."],
  ["#kasaC .ksL","Açık pozisyonlar","Portföydeki hisseler: lot, alış, anlık fiyat, stop-alış-hedef çubuğu ve kâr/zarar. Bugün alınanlar mavi YENİ etiketi ve sarı çizgiyle ayrılır."],
  ["#kasaC .ksR","Son hareketler","Son 10 alım ve satış. Alım mavi, hedef yeşil, stop kırmızı etiketlidir; süre dolumu ve diğer kapatmalar turuncudur."],
  ["#kasaC .ksKW","Kapanan işlemler","Satılan pozisyonların tamamı. İlk 10 işlem görünür, gerisi kaydırılır."],
