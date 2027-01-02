@@ -612,6 +612,18 @@ def _kalite_kapisi(a, B, V):
     V["kalite_kapisi"] = {"surum": mj.get("surum"), "evren": len(out), "gunluk_n": dg.get("gunluk_n"), "kademe_yuzde": dg.get("kademe_yuzde"), "dogrulama": (dg.get("top") or {}).get("3"), "olcu": mj.get("olcu", 1), "taban_ev": dg.get("taban_ev"), "test_gun": dg.get("gun"),
                           "tarama": simdi().strftime("%d.%m %H:%M"),   # 31.12 kullanıcı isteği: listenin saati ve o andaki fiyat terminalde yazılır
                           "en_iyi": [[k_, v_, fy_.get(k_)] for k_, v_ in sorted(out.items(), key=lambda kv: -kv[1])[:15]]}
+    # 02.01.2027 kullanıcı isteği: model listesindeki hissenin listeye İLK ve SON girdiği tarama saati terminalde yazılır ("almak için geç mi kaldık").
+    # model_izi = {kod: [[tarama, sıra, fiyat, skor], ...]}: hissenin ilk 5'te göründüğü her tarama; son 4 gün, hisse başına en çok 40 kayıt.
+    try:
+        mi_ = V.get("model_izi") or {}; tl_ = V["kalite_kapisi"]["tarama"]; sn_ = time.time() - 4 * 86400
+        for n_, (k_, v_, f_) in enumerate(V["kalite_kapisi"]["en_iyi"][:5]):
+            L_ = mi_.setdefault(k_, [])
+            if not L_ or L_[-1][0] != tl_: L_.append([tl_, n_ + 1, f_, v_])
+        def _taze(x):
+            try: return tarih_ts(x[0]) >= sn_
+            except Exception: return False
+        V["model_izi"] = {k_: L2 for k_, L2 in ((k_, [x for x in L_ if _taze(x)][-40:]) for k_, L_ in mi_.items()) if L2}
+    except Exception as e: print("UYARI: model izi", e)
     iz = {p_["kod"] for p_ in (V.get("kasa") or {}).get("acik", [])} | {h["kod"] for h in V.get("history", []) if h.get("sonuc") == "Bekliyor"}
     V["kalite_kapisi"]["skor"] = {k: out[k] for k in iz if k in out}   # portföy ve takip hisselerinin güncel model skoru (kasa değiştirme kararı için)
     return out, mj
